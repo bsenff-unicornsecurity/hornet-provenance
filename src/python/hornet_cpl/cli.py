@@ -61,6 +61,7 @@ from .chain import (
     verify_bundle,
     verify_scoped_bundle,
 )
+from .export_inventory import verify_export_inventory
 from .pel import (
     EMPTY_HASH,
     canonicalize,
@@ -93,6 +94,7 @@ HELP: str = (
     "  verify-chain --bundle F|- --keys F|- [--artifact F|-] [--max-LIMIT N]...\n"
     "               [--accept-profile chained-only] [--build-info] [--json]\n"
     "               [--scope-extension X --scope-field F --scope-value V [--required-signer S]]\n"
+    "               [--verify-export-inventory]\n"
     "      verify a bundle (CPL 5.4) and print the CPL 4.6 report; LIMIT is one of\n"
     "      bundle-bytes, records, record-bytes, input-refs, nesting-depth (CPL 4.4);\n"
     "      --accept-profile chained-only accepts unsigned records that declare it (CPL 3.14)\n"
@@ -146,7 +148,7 @@ _FLAG_OPTIONS: Mapping[str, tuple[str, ...]] = {
     "emit": (),
     "verify": ("--require-signature", "--json"),
     "bundle": (),
-    "verify-chain": ("--json", "--build-info"),
+    "verify-chain": ("--json", "--build-info", "--verify-export-inventory"),
 }
 
 # Number of positional arguments each command takes.
@@ -692,7 +694,7 @@ def _cmd_bundle(options: dict[str, str]) -> int:
         keys = parse_strict(data)
     name = options.get("--name")
     if name is None:
-        name = out.rsplit("/", 1)[-1]
+        name = os.path.basename(out)
         if name.endswith(_BUNDLE_SUFFIX) and len(name) > len(_BUNDLE_SUFFIX):
             name = name[: -len(_BUNDLE_SUFFIX)]
     try:
@@ -702,7 +704,8 @@ def _cmd_bundle(options: dict[str, str]) -> int:
     try:
         fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
         with os.fdopen(fd, "wb") as handle:
-            os.fchmod(handle.fileno(), 0o644)
+            if os.name != "nt":
+                os.fchmod(handle.fileno(), 0o644)
             handle.write(canonicalize(bundle) + b"\n")
     except OSError:
         raise CliError(f"cannot write {out}") from None
@@ -738,7 +741,16 @@ def _cmd_verify_chain(options: dict[str, str], flags: set[str]) -> int:
         accept = ["chained-only"]
     scope = None
     scope_options = ("--scope-extension", "--scope-field", "--scope-value")
-    if "--required-signer" in options or any(option in options for option in scope_options):
+    scope_requested = "--required-signer" in options or any(
+        option in options for option in scope_options
+    )
+    inventory_requested = "--verify-export-inventory" in flags
+    if inventory_requested:
+        if accept is not None:
+            raise CliError("--verify-export-inventory cannot be combined with --accept-profile")
+        if scope_requested:
+            raise CliError("--verify-export-inventory cannot be combined with scope options")
+    if scope_requested:
         if not all(option in options for option in scope_options):
             raise CliError(
                 "scope policy requires --scope-extension, --scope-field and --scope-value"
@@ -762,7 +774,16 @@ def _cmd_verify_chain(options: dict[str, str], flags: set[str]) -> int:
     bundle_bytes = _read_file(options["--bundle"])
     keys_bytes = _read_file(keys_arg)
     artifact_bytes = _read_file(artifact_arg) if artifact_arg is not None else None
-    if scope is None:
+    members: tuple[str, ...]
+    if inventory_requested:
+        inventory = verify_export_inventory(
+            bundle_bytes, keys_bytes, artifact=artifact_bytes, limits=limits or None
+        )
+        outcome = inventory.to_dict()
+        report = outcome["chain"]
+        summary = dict(outcome, chain=dict(report, records=len(report["records"])))
+        members = ("valid", "chain", "inventory")
+    elif scope is None:
         report = verify_bundle(
             bundle_bytes, keys_bytes, artifact_bytes, limits or None, accept
         ).to_dict()

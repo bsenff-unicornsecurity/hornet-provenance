@@ -85,6 +85,10 @@ def build_tool(name: str) -> str:
         return "python-build"
     if name.endswith(".tgz"):
         return "npm"
+    if name.startswith(("hornet-verification-worker-", "hornet-cpl-vendor-")) and name.endswith(
+        ".zip"
+    ):
+        return "git"
     raise rc.ChainError(f"unknown artifact type: {name}")
 
 

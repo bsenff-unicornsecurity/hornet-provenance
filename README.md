@@ -26,6 +26,12 @@ claimed.
 - **PEL** (Provenance Encoding Layer): canonical bytes, hashing, signing and verification.
   Spec: [docs/specs/PEL.md](docs/specs/PEL.md).
 
+## Evaluate HORNET Provenance
+
+- **Try an offline receipt chain** with the quickstart below.
+- **Try the hosted verifier locally** with the [Cloudflare Worker example](examples/verification-worker/README.md).
+- **Evaluate from an agent or CI** with [AGENTS.md](AGENTS.md) and the [versioned OpenAPI contract](examples/verification-worker/openapi.json).
+
 ## Quickstart (5 minutes, no services)
 
 You need Python 3.10 or later. From a clone of this repository, install the Python SDK and

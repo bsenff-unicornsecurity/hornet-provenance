@@ -9,6 +9,7 @@ or signer alone would accept the bundle.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import subprocess
@@ -48,6 +49,9 @@ def run_cli(
 
 def main() -> int:
     """Require an identical scoped JSON report and rejecting exit status."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--no-rust", action="store_true", help="Compare Python and TypeScript only")
+    options = parser.parse_args()
     fixture = json.loads(FIXTURE.read_text("utf-8"))
     commands = {
         "Python": [sys.executable, "-m", "hornet_cpl.cli"],
@@ -64,6 +68,8 @@ def main() -> int:
             "--",
         ],
     }
+    if options.no_rust:
+        del commands["Rust"]
     with tempfile.TemporaryDirectory(prefix="hcpl-scope-") as work:
         directory = Path(work)
         paths = {key: directory / key for key in ("bundle", "keys", "artifact")}
@@ -100,7 +106,8 @@ def main() -> int:
                     f"{implementation} scope report differs from the shared expectation"
                     f"\nexpected: {expected}\nactual: {report}"
                 )
-    print("scope CLI interop: all three SDKs rejected the mixed tenant with the same report")
+    implementations = "Python and TypeScript" if options.no_rust else "all three SDKs"
+    print(f"scope CLI interop: {implementations} rejected the mixed tenant with the same report")
     return 0
 
 

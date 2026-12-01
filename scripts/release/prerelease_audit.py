@@ -219,13 +219,13 @@ def check_links(root: Path) -> Result:
             else:
                 dest = (path.parent / target).resolve()
             if not dest.exists():
-                problems.append(f"{rel}: missing {target}")
+                problems.append(f"{rel.as_posix()}: missing {target}")
                 continue
             if anchor and dest.suffix == ".md" and dest.is_file():
                 anchor_name = anchor[1:]
                 dest_text = dest.read_text(encoding="utf-8", errors="replace")
                 if anchor_name not in _slugs(dest_text):
-                    problems.append(f"{rel}: no anchor {target}#{anchor_name}")
+                    problems.append(f"{rel.as_posix()}: no anchor {target}#{anchor_name}")
     if problems:
         return Result(name, "FAIL", f"{len(problems)} broken: " + "; ".join(problems[:20]))
     return Result(name, "PASS", f"{count} relative links in {len(files)} files")

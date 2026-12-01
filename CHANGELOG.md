@@ -12,6 +12,14 @@ remains `0.2`.
 
 ### Added
 
+- Python, TypeScript, and Rust can verify a signed export inventory offline
+  through the SDK and CLI, with a shared complete-versus-incomplete example.
+- The tag build produces the canonical vendor ZIP and digest notes and cites
+  the exact commit's successful SDK CI run.
+
+- A packaged Cloudflare Worker example offers a browser demo, a versioned OpenAPI
+  contract, and agent recipes for exact-byte verification with pinned trust.
+
 - Reproducible vendor snapshot tooling builds a source ZIP and npm tarball
   from an exact revision, verifies extracted files, and emits artifact digests.
 - Frozen signed CPL v0.2 and external Ed25519 bundles guard compatibility

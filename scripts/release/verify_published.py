@@ -191,6 +191,10 @@ def download(version: str, into: Path, github_repo: str) -> None:
             str(into),
             "--pattern",
             "*.provenance.json",
+            "--pattern",
+            "hornet-verification-worker-*.zip",
+            "--pattern",
+            "hornet-cpl-vendor-*.zip",
         ],
     ):
         proc = subprocess.run(command, capture_output=True, text=True, check=False)
@@ -213,7 +217,13 @@ def find_artifacts(directory: Path) -> list[Path]:
         path
         for path in directory.iterdir()
         if path.is_file()
-        and path.name.endswith(ARTIFACT_SUFFIXES)
+        and (
+            path.name.endswith(ARTIFACT_SUFFIXES)
+            or (
+                path.name.startswith(("hornet-verification-worker-", "hornet-cpl-vendor-"))
+                and path.suffix == ".zip"
+            )
+        )
         and BUNDLE_SUFFIX not in path.name
     ]
     return sorted(found, key=lambda path: path.name)

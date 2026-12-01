@@ -15,7 +15,7 @@ authors = [
 ]
 keywords = ["ai", "provenance", "llm", "attribution", "traceability"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",

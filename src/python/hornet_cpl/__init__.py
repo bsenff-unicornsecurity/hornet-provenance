@@ -29,6 +29,14 @@ from .chain import (
     verify_bundle,
 )
 from .emitter import EMPTY_HASH, CPLEmitter
+from .export_inventory import (
+    EXPORT_INVENTORY,
+    ExportInventoryReport,
+    InventoryEntry,
+    InventoryResult,
+    build_export_inventory,
+    verify_export_inventory,
+)
 from .record import CPL_VERSION, CPLRecord
 from .signing import (
     ED25519_L,
@@ -114,6 +122,7 @@ __all__ = [
     "DEFAULT_PAGE_SIZE",
     "ED25519_L",
     "EMPTY_HASH",
+    "EXPORT_INVENTORY",
     "SIGNING_AVAILABLE",
     "SMALL_ORDER_ENCODINGS",
     "CPLEmitter",
@@ -125,10 +134,13 @@ __all__ = [
     "Context",
     "DirectoryRecordStore",
     "ExecutionEnvironment",
+    "ExportInventoryReport",
     "Finding",
     "InputRef",
     "Integrity",
     "InvalidKeyFileError",
+    "InventoryEntry",
+    "InventoryResult",
     "KeyResolver",
     "MemoryRecordStore",
     "Operation",
@@ -148,6 +160,7 @@ __all__ = [
     "VerificationResult",
     "b64url_decode",
     "b64url_encode",
+    "build_export_inventory",
     "build_info",
     "chain",
     "check_record_model",
@@ -176,5 +189,6 @@ __all__ = [
     "validator",
     "verify_bundle",
     "verify_ed25519",
+    "verify_export_inventory",
     "verify_signature",
 ]

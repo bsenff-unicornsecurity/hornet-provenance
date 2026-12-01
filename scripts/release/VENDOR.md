@@ -4,6 +4,11 @@ Run this from a HORNET checkout with Python 3.10 or newer and Git. The npm
 build uses Linux, Node 22.14.0, and npm 10.9.2. Dependency versions and
 integrity checks come from the committed package lock. npm needs access to
 the registry or an appropriate cache to install the locked dependencies.
+The builder rejects other Node and npm versions, including newer patch builds,
+because the output needs to be reproducible byte for byte. Install Node 22.14.0
+using the [official Node release](https://nodejs.org/en/blog/release/v22.14.0)
+or your version manager. Verify `node --version` prints `v22.14.0` and
+`npm --version` prints `10.9.2` before starting.
 
 ```sh
 commit=$(git rev-parse HEAD)
@@ -20,8 +25,9 @@ modes. Its stored entries avoid a compressor-dependent ZIP digest.
 The npm tarball embeds the same commit in its build metadata. It appears
 both in the output directory and under `hcpl/packages/`.
 
-Publish the ZIP and tarball with the generated `VENDOR-RELEASE.md` through
-the approved release channel. The notes contain the exact source commit and
+The release workflow builds these files from the reviewed tag and includes
+the ZIP, npm tarball, and `VENDOR-RELEASE.md` in the release assets. The notes
+contain the exact source commit and
 the SHA-256 digests of the archive, extracted manifest and npm tarball. For a
 source-only local build with no npm install, append `--source-only`.
 

@@ -53,6 +53,7 @@ HELP_TEXT = (
     "  verify-chain --bundle F|- --keys F|- [--artifact F|-] [--max-LIMIT N]...\n"
     "               [--accept-profile chained-only] [--build-info] [--json]\n"
     "               [--scope-extension X --scope-field F --scope-value V [--required-signer S]]\n"
+    "               [--verify-export-inventory]\n"
     "      verify a bundle (CPL 5.4) and print the CPL 4.6 report; LIMIT is one of\n"
     "      bundle-bytes, records, record-bytes, input-refs, nesting-depth (CPL 4.4);\n"
     "      --accept-profile chained-only accepts unsigned records that declare it (CPL 3.14)\n"
@@ -566,11 +567,12 @@ def test_emit_signing_key_errors(ws: Path) -> None:
         "invalid value for --signer-id",
     )
     if SIGNING_AVAILABLE:
-        _err(
-            ws,
-            ["emit", "--spec", "sA.json", "--sign-key", "loose.key", "--signer-id", "s"],
-            "invalid private key file loose.key",
-        )
+        if os.name != "nt":
+            _err(
+                ws,
+                ["emit", "--spec", "sA.json", "--sign-key", "loose.key", "--signer-id", "s"],
+                "invalid private key file loose.key",
+            )
         _err(
             ws,
             ["emit", "--spec", "sA.json", "--sign-key", "missing.key", "--signer-id", "s"],
@@ -657,7 +659,8 @@ def test_keygen_creates_files(ws: Path) -> None:
     # The private key file: one line of unpadded base64url (43 chars) plus LF, mode 0o600.
     seed = private_path.read_text(encoding="ascii")
     assert seed.endswith("\n") and len(seed) == 44, seed
-    assert stat.S_IMODE(private_path.stat().st_mode) == 0o600
+    if os.name != "nt":
+        assert stat.S_IMODE(private_path.stat().st_mode) == 0o600
     from hornet_cpl import signing
 
     seed_b64url = seed.strip()
@@ -692,7 +695,8 @@ def test_keygen_creates_files(ws: Path) -> None:
         "public_key": public_key2,
     }
     assert (ws / "h.json").read_bytes() == pel.canonicalize([entry2]) + b"\n"
-    assert stat.S_IMODE((ws / "h.key").stat().st_mode) == 0o600
+    if os.name != "nt":
+        assert stat.S_IMODE((ws / "h.key").stat().st_mode) == 0o600
 
 
 @pytest.mark.skipif(not SIGNING_AVAILABLE, reason="cryptography not available")
