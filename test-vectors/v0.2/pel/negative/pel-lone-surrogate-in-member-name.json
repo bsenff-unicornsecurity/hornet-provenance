@@ -1,0 +1,11 @@
+{
+  "id": "pel-lone-surrogate-in-member-name",
+  "description": "A lone surrogate escape in a member name.",
+  "input": {
+    "utf8": "{\"\\ud800\":1}"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "lone_surrogate"
+  }
+}

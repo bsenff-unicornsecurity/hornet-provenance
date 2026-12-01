@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-e2-utf16-member-order",
+  "description": "PEL 2.4 E2: object members sorted by UTF-16 code units.",
+  "input": {
+    "utf8": "{\"\u20ac\":1,\"\\r\":2,\"\u00f6\":3,\"\ud83d\ude00\":4,\"\\ufb33\":5,\"a\":{\"z\":null,\"b\":[true,false]}}"
+  },
+  "expected": {
+    "canonical_hex": "7b225c72223a322c2261223a7b2262223a5b747275652c66616c73655d2c227a223a6e756c6c7d2c22c3b6223a332c22e282ac223a312c22f09f9880223a342c22efacb3223a357d",
+    "error_code": null
+  }
+}

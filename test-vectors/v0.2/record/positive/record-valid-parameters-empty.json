@@ -1,0 +1,21 @@
+{
+  "id": "record-valid-parameters-empty",
+  "description": "parameters {} hashes to H({})",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:00000016-0000-4000-8000-000000000016\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"local_llm\",\n    \"producer_id\": \"ollama:qwen3:30b\",\n    \"producer_version\": \"q4_k_m\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"user_input\",\n      \"ref_id\": \"request:22\",\n      \"hash\": \"sha256:a04ff1de0af691c84a21196c7bd0f66e723b5e9ee78a6f3663efc7990830c55f\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"generate\",\n    \"parameters\": {},\n    \"parameters_hash\": \"sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:22b297b9e099ac54cc94849a34aa99ae407ea0d0636cae8cb5796828631f0d3b\",\n    \"record_hash\": \"sha256:0e4cd9747b900cba99476c2db86175e5c6c2f6ee6cd00bdb48cceac11642c2c4\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"example-signer\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"cyvlAniGfNbvYcD0CJh_Zsl1iAI1F61V_3VDSkcdqjGviiL8JIXP1E9iGJybVb6UiH51eaELZCazGiwaEz9CDw\"\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": true,
+    "error_code": null,
+    "error_path": null,
+    "record_hash": "sha256:0e4cd9747b900cba99476c2db86175e5c6c2f6ee6cd00bdb48cceac11642c2c4",
+    "signed": true,
+    "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+    "warnings": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "record-valid-unknown-extensions-warn",
+  "description": "unknown extensions are warnings, in document order",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:0000001d-0000-4000-8000-00000000001d\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"local_llm\",\n    \"producer_id\": \"ollama:qwen3:30b\",\n    \"producer_version\": \"q4_k_m\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"user_input\",\n      \"ref_id\": \"request:29\",\n      \"hash\": \"sha256:7e34b5f3df5ae3ae05308150d5d98bb01ccae2765352c1488c1ac38f17971892\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"generate\",\n    \"parameters\": {\n      \"temperature\": 0.2,\n      \"max_tokens\": 512\n    },\n    \"parameters_hash\": \"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:5918c37b5e5ac55f69761c532027d6a521358cdb5777f6cfa00854e556ce3f8f\",\n    \"record_hash\": \"sha256:1f582320d7c55d63fdf62843a47e0cd05ed0799eca98ec6c5ff941922ee6fcbc\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"example-signer\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"a_rCsuArGZVMhf0cth7S0HUqkDf6nLYsJc2z0UKWz1laS9YoyLwxlGyUPCbmNA_a4KgH4OdT6eIIZSPVFmbyAQ\"\n    }\n  },\n  \"extensions\": {\n    \"x-zeta-note\": {\n      \"k\": [\n        1\n      ]\n    },\n    \"x-alpha-note\": \"a\",\n    \"x-hcpl-retroactive\": {\n      \"source\": \"s\",\n      \"recorded_at\": \"2026-03-02T00:00:00.000Z\"\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": true,
+    "error_code": null,
+    "error_path": null,
+    "record_hash": "sha256:1f582320d7c55d63fdf62843a47e0cd05ed0799eca98ec6c5ff941922ee6fcbc",
+    "signed": true,
+    "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+    "warnings": [
+      {
+        "code": "unknown_extension",
+        "path": "/extensions/x-alpha-note"
+      },
+      {
+        "code": "unknown_extension",
+        "path": "/extensions/x-zeta-note"
+      }
+    ]
+  }
+}

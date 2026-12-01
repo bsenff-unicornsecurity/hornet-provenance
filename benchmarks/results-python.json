@@ -1,0 +1,76 @@
+{
+  "machine": {
+    "date_utc": "2026-09-24T05:04:45Z",
+    "python": "CPython 3.12.3",
+    "os": "Linux 6.8.0-139-generic",
+    "machine": "x86_64",
+    "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logical_cpus": 16,
+    "memory": "91.7 GiB",
+    "cryptography": "50.0.0"
+  },
+  "method": {
+    "chain": "linear; each record references the previous one and one user_input",
+    "content_bytes": 1029,
+    "verify_input": "bundle as JCS bytes + key file + artifact bytes",
+    "repeat": 3,
+    "timer": "time.perf_counter, single process, single thread"
+  },
+  "emit_only_records_per_s": 11118.375492167732,
+  "sizes": [
+    {
+      "records": 1000,
+      "emit_sign_seconds": 0.24856441898737103,
+      "emit_sign_records_per_s": 4023.101955114532,
+      "record_bytes_mean": 1465.731,
+      "record_bytes_min": 1305,
+      "record_bytes_max": 1466,
+      "collect_seconds": 0.017108022002503276,
+      "bundle_bytes": 1466890,
+      "verify_bundle_seconds_median": 0.4080662940395996,
+      "verify_bundle_seconds_all": [
+        0.4208983189892024,
+        0.4080662940395996,
+        0.4069996220059693
+      ],
+      "verify_records_per_s": 2450.5822083481316,
+      "verify_us_per_record": 408.0662940395996
+    },
+    {
+      "records": 10000,
+      "emit_sign_seconds": 2.4931052640313283,
+      "emit_sign_records_per_s": 4011.0620856137025,
+      "record_bytes_mean": 1466.8731,
+      "record_bytes_min": 1305,
+      "record_bytes_max": 1467,
+      "collect_seconds": 0.2611575130140409,
+      "bundle_bytes": 14678890,
+      "verify_bundle_seconds_median": 4.111219097976573,
+      "verify_bundle_seconds_all": [
+        4.144386343075894,
+        4.100411236053333,
+        4.111219097976573
+      ],
+      "verify_records_per_s": 2432.368541224602,
+      "verify_us_per_record": 411.1219097976573
+    },
+    {
+      "records": 100000,
+      "emit_sign_seconds": 25.566781886969693,
+      "emit_sign_records_per_s": 3911.3252673761717,
+      "record_bytes_mean": 1467.88731,
+      "record_bytes_min": 1305,
+      "record_bytes_max": 1468,
+      "collect_seconds": 3.4152392980176955,
+      "bundle_bytes": 146888890,
+      "verify_bundle_seconds_median": 42.592412661993876,
+      "verify_bundle_seconds_all": [
+        42.592412661993876,
+        42.51743957202416,
+        42.85839884693269
+      ],
+      "verify_records_per_s": 2347.8360052900252,
+      "verify_us_per_record": 425.92412661993876
+    }
+  ]
+}

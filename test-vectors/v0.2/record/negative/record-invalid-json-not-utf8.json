@@ -1,0 +1,21 @@
+{
+  "id": "record-invalid-json-not-utf8",
+  "description": "record bytes not UTF-8",
+  "input": {
+    "base64": "eyJjcGxfdmVyc2lvbiI6Iv8ifQ=="
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": false,
+    "error_code": "invalid_json",
+    "error_path": "",
+    "record_hash": null,
+    "signed": false,
+    "key_id": null,
+    "warnings": []
+  }
+}

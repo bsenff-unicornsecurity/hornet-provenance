@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-e5-utf8-output",
+  "description": "PEL 2.4 E5: non-ASCII emitted as raw UTF-8.",
+  "input": {
+    "utf8": "{\"k\":\"\u00e9\"}"
+  },
+  "expected": {
+    "canonical_hex": "7b226b223a22c3a9227d",
+    "error_code": null
+  }
+}

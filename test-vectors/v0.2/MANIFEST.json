@@ -1,0 +1,2647 @@
+{
+  "corpus": "hornet-cpl-conformance",
+  "cpl_version": "0.2",
+  "generator": "test-vectors/generate.py",
+  "counts": {
+    "chain/negative": 56,
+    "chain/positive": 22,
+    "pel/negative": 45,
+    "pel/positive": 26,
+    "record/negative": 161,
+    "record/positive": 66
+  },
+  "vectors": [
+    {
+      "id": "chain-artifact-mismatch-empty-artifact",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-artifact-mismatch-empty-artifact.json",
+      "sha256": "sha256:9665585478493a8b14b789aa6f7d2ecf223e10d4d4fde1d46bd63c717956f321"
+    },
+    {
+      "id": "chain-artifact-mismatch-substituted",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-artifact-mismatch-substituted.json",
+      "sha256": "sha256:ad74931abe160653978619b44fab18357a67e10e99f5ebbeb99412fdc1a63e92"
+    },
+    {
+      "id": "chain-cycle-detected-before-hash",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-cycle-detected-before-hash.json",
+      "sha256": "sha256:1961f1830bd827ac043c651ddcea8e09b84677f98fccb44a447b07e05afb7ee4"
+    },
+    {
+      "id": "chain-cycle-detected-self-loop",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-cycle-detected-self-loop.json",
+      "sha256": "sha256:e088a9379b8dd14522b66afe788cdc5583e6ad1815aa43bd59ac64da5ce3a08e"
+    },
+    {
+      "id": "chain-cycle-detected-two-cycle",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-cycle-detected-two-cycle.json",
+      "sha256": "sha256:850e2fa7698fc10d74aa9aea3e7c3f07dbfbb20d9a363569ec0877d2013d5ace"
+    },
+    {
+      "id": "chain-duplicate-key-subject",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-duplicate-key-subject.json",
+      "sha256": "sha256:2a2d816202e3f8933e34c37f7d6c195d43092d3b8245399867192efb8fe4a21e"
+    },
+    {
+      "id": "chain-duplicate-record-id-before-missing",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-duplicate-record-id-before-missing.json",
+      "sha256": "sha256:33b71a0293d61b3ce54b336f70eecd8d39bf2aac64dba10178e4ac1f3c761aeb"
+    },
+    {
+      "id": "chain-duplicate-record-id-xyyx",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-duplicate-record-id-xyyx.json",
+      "sha256": "sha256:c1ba483bf3a09d2eb8d4e5cec2e68257d087cb9ba396a722b765d0ac67c6b056"
+    },
+    {
+      "id": "chain-input-hash-mismatch-before-order",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-input-hash-mismatch-before-order.json",
+      "sha256": "sha256:9015548adbcf1a9f227aaf8243624bb8300cab1eb2808fece5cb3de99719e5e4"
+    },
+    {
+      "id": "chain-input-hash-mismatch-input-hash-mismatch-superseded-parent",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-input-hash-mismatch-input-hash-mismatch-superseded-parent.json",
+      "sha256": "sha256:6755772b23d31947f5c083b5d47231346eb40f3f8692a2537d17ec825575caac"
+    },
+    {
+      "id": "chain-input-hash-mismatch-substituted",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-input-hash-mismatch-substituted.json",
+      "sha256": "sha256:7e45a2a79f36fd114e94c8af30b6a8b535323547ceb1d49f2f9b2d3222740972"
+    },
+    {
+      "id": "chain-integer-out-of-range-seed",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-integer-out-of-range-seed.json",
+      "sha256": "sha256:68f0852b6df17819de8ab2108f427c850c726cbb6ee61dd1345b55f35535fa39"
+    },
+    {
+      "id": "chain-invalid-bundle-content-hash",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-bundle-content-hash.json",
+      "sha256": "sha256:2988861e652da7e568ec932a6ce19c4c4173a23d57400d55d08a2ffb763fa482"
+    },
+    {
+      "id": "chain-invalid-bundle-document-order",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-bundle-document-order.json",
+      "sha256": "sha256:679ac3be6560e6ab62b6030d340c66600864e9093492f5ff7702516ffc981f26"
+    },
+    {
+      "id": "chain-invalid-bundle-keys-duplicate",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-bundle-keys-duplicate.json",
+      "sha256": "sha256:d71cc626cfc9a02cc5b5ac0cf62053c1f51b2504b5ac2bc5ea5df0fce5145793"
+    },
+    {
+      "id": "chain-invalid-bundle-keys-entry",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-bundle-keys-entry.json",
+      "sha256": "sha256:30feafa30c336bcfc388dcc0482012bcf51d6c05dce931d812322630ac9e2c24"
+    },
+    {
+      "id": "chain-invalid-bundle-keys-not-array",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-bundle-keys-not-array.json",
+      "sha256": "sha256:94147bd664e27dcc2900aa6a4e40311173de651b91f34b52865ca50e57a7598f"
+    },
+    {
+      "id": "chain-invalid-bundle-name-empty",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-bundle-name-empty.json",
+      "sha256": "sha256:99240940dec4228535d2df61d66c9dfdb210432acdc536225fbd05f9e00c2d0a"
+    },
+    {
+      "id": "chain-invalid-bundle-record-not-object",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-bundle-record-not-object.json",
+      "sha256": "sha256:9e1eece9f525032590b95bd8a74a9559a153701faec45dccf9bb0dd922bbf220"
+    },
+    {
+      "id": "chain-invalid-bundle-records-empty",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-bundle-records-empty.json",
+      "sha256": "sha256:1f2666e00f19befad6c9666f99d28c51a536b1dbc8488529ccec5a9099c8b72e"
+    },
+    {
+      "id": "chain-invalid-bundle-subject-missing",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-bundle-subject-missing.json",
+      "sha256": "sha256:3d78937cf9de1f61c7bf74f1f7bc5c75e76d1e921d5d4c0b57070905ab2d1dc0"
+    },
+    {
+      "id": "chain-invalid-bundle-top-level-array",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-bundle-top-level-array.json",
+      "sha256": "sha256:f4c30d12bd714415d0cbdffa8fe7cda48e2d56d2abdbdb20bc0eadcda4d3aa60"
+    },
+    {
+      "id": "chain-invalid-bundle-unknown-member",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-bundle-unknown-member.json",
+      "sha256": "sha256:aa1a2e280eac6fc9c4100d553d9011518f903d37f2e30621ff3f28d9d8c82147"
+    },
+    {
+      "id": "chain-invalid-json-bundle-bom",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-json-bundle-bom.json",
+      "sha256": "sha256:476f3218351fa8b115c365cfa0b5847c89c59902952fda715b41aa87f9cb38ec"
+    },
+    {
+      "id": "chain-invalid-json-bundle",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-json-bundle.json",
+      "sha256": "sha256:219269b3fbc68ad3a2eea5aee6636767999cbef3e6bc46412f992bb07d00b8e8"
+    },
+    {
+      "id": "chain-invalid-key-file-garbage",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-key-file-garbage.json",
+      "sha256": "sha256:035e65fa673bffd47ddab74bad06f02ebc4a9d08f932ffe4219c94d67b01fb1e"
+    },
+    {
+      "id": "chain-invalid-key-file-small-order",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-invalid-key-file-small-order.json",
+      "sha256": "sha256:811bb42d60004e32bc51746c1cbe3c2fd6d39e25b0b8621aa32596630cd89c24"
+    },
+    {
+      "id": "chain-key-outside-validity-expired-mid-chain",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-key-outside-validity-expired-mid-chain.json",
+      "sha256": "sha256:522830a66ed23e8f4a5014664f4e3e1d9f7e1390585cdb7d22630abcef6880ce"
+    },
+    {
+      "id": "chain-limit-exceeded-before-record-errors",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-limit-exceeded-before-record-errors.json",
+      "sha256": "sha256:d6f4f6c26dde68ed71995fc4c04b80862787d5608fff016395f796c5a223c2fd"
+    },
+    {
+      "id": "chain-limit-exceeded-bundle-bytes",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-limit-exceeded-bundle-bytes.json",
+      "sha256": "sha256:c240ead32803538d5774549eebdd72b367e093d5642e7d0da9e1a8e3d9c67665"
+    },
+    {
+      "id": "chain-limit-exceeded-bundle-depth",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-limit-exceeded-bundle-depth.json",
+      "sha256": "sha256:23bacd1bcc1a5babd2d933c572daf0a18595c6cd799b45cfbd0525231c836b1f"
+    },
+    {
+      "id": "chain-limit-exceeded-max-input-refs",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-limit-exceeded-max-input-refs.json",
+      "sha256": "sha256:51ac84dad5827c42d8598664d2d31ad4dc82cd5df1d7307be9532d48e8f0a97b"
+    },
+    {
+      "id": "chain-limit-exceeded-max-record-bytes",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-limit-exceeded-max-record-bytes.json",
+      "sha256": "sha256:002509cba74b0f9a132921c23f7fba4adc6257aec74d75b557f28943f2087a88"
+    },
+    {
+      "id": "chain-limit-exceeded-max-records",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-limit-exceeded-max-records.json",
+      "sha256": "sha256:282bea3078d2865595d26b53f6b135817776b3c6b20725b9633ee0510d77d581"
+    },
+    {
+      "id": "chain-lone-surrogate-name",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-lone-surrogate-name.json",
+      "sha256": "sha256:4b1cecb5ce65791a8acb0fb074e7ddfacb0b017a7afde45fe42bd9b3e56990f9"
+    },
+    {
+      "id": "chain-missing-ancestor-before-cycle",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-missing-ancestor-before-cycle.json",
+      "sha256": "sha256:63b9fe5151d75c590f6bb246f141e8fcca5c39b497cfa9e25f2c20dc9e47c4ff"
+    },
+    {
+      "id": "chain-missing-ancestor-dropped",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-missing-ancestor-dropped.json",
+      "sha256": "sha256:86656be7c601e2b4d28df10de9678b47076c24fe7809fd68acadf145b5beb6e1"
+    },
+    {
+      "id": "chain-not-topological-before-orphan",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-not-topological-before-orphan.json",
+      "sha256": "sha256:45b12f9d0d985a2dc7d8b61c2fc3dcf3804471583024960d3dd8f530dcfd00b1"
+    },
+    {
+      "id": "chain-not-topological-child-first",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-not-topological-child-first.json",
+      "sha256": "sha256:f43a0b13e83dc829b0f9704e0f5e692fc9049dcd95f765326f369e4d6230cbc3"
+    },
+    {
+      "id": "chain-number-not-finite-nan",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-number-not-finite-nan.json",
+      "sha256": "sha256:16068c0728ad9a01f4f7e21a61ebe3c813a42b2c46c3197207e385071d89295b"
+    },
+    {
+      "id": "chain-orphan-record-added",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-orphan-record-added.json",
+      "sha256": "sha256:b6d0a7dace849a3e0ed387846956d91555fe99f242b2494f2ef7b786816696f8"
+    },
+    {
+      "id": "chain-orphan-record-before-subject",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-orphan-record-before-subject.json",
+      "sha256": "sha256:7560f075c1f3c38ffe4c773718fb35f7c1d5f3bafb89385bfac5e80d9ca70e7a"
+    },
+    {
+      "id": "chain-profile-not-accepted-profile-chained-only-default-verifier",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-profile-not-accepted-profile-chained-only-default-verifier.json",
+      "sha256": "sha256:383424970eb9edb3679ecc130bde9425f1b894db2a70656803cd69c2f753f41a"
+    },
+    {
+      "id": "chain-profile-not-accepted-profile-signed-only-listed",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-profile-not-accepted-profile-signed-only-listed.json",
+      "sha256": "sha256:306ba6eab1d11fe457d8979e09760572748946908838a95220c66214d9b5e703"
+    },
+    {
+      "id": "chain-record-hash-mismatch-parent-rewritten",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-record-hash-mismatch-parent-rewritten.json",
+      "sha256": "sha256:2ebd671530286879eb21c5d83adb3f1929c358c3b770ac155031168270fec273"
+    },
+    {
+      "id": "chain-signature-invalid-forgery-in-chain",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-signature-invalid-forgery-in-chain.json",
+      "sha256": "sha256:d27551907b410a1d6074bdc23b4a1c604ecc09c35f92902a16ca5d47a95cc555"
+    },
+    {
+      "id": "chain-signature-missing-profile-stripped-signature",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-signature-missing-profile-stripped-signature.json",
+      "sha256": "sha256:de37ffaa6c3d003e6648c3421e663dbe6790b7da7a992a8e6f3111d20ffd034f"
+    },
+    {
+      "id": "chain-signature-missing-profile-undeclared-not-downgraded",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-signature-missing-profile-undeclared-not-downgraded.json",
+      "sha256": "sha256:df75605bbe397f78a97b445c0e31bed6c190be76deca80bcd0e267e945f336d3"
+    },
+    {
+      "id": "chain-signature-missing-unsigned-mid-chain",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-signature-missing-unsigned-mid-chain.json",
+      "sha256": "sha256:b7ae9df86d676f4f95cae6418199204a6f70e923297bdb1bed2112ff6af4f247"
+    },
+    {
+      "id": "chain-signer-mismatch-lowest-index",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-signer-mismatch-lowest-index.json",
+      "sha256": "sha256:35b738d6143325ee0c415216983814d4f5d8aed1a4e4f0c70a5d345b0cf7b4d7"
+    },
+    {
+      "id": "chain-subject-mismatch-before-artifact",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-subject-mismatch-before-artifact.json",
+      "sha256": "sha256:e95cf44138e4621c912be39ad233c2648aecfbe6c26f4796923083a73eb63221"
+    },
+    {
+      "id": "chain-subject-mismatch-terminal",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-subject-mismatch-terminal.json",
+      "sha256": "sha256:99b75699ab6c9c8fed72f7554afb87c4621998e0e14703bb3e0b5edd3a8ce387"
+    },
+    {
+      "id": "chain-unknown-key-untrusted-mid-chain",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-unknown-key-untrusted-mid-chain.json",
+      "sha256": "sha256:2612b2015f955bbc015881b0a95fc141bfa55c180bf8e8899039692d92d10975"
+    },
+    {
+      "id": "chain-unsupported-bundle-version-absent",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-unsupported-bundle-version-absent.json",
+      "sha256": "sha256:7c16e4353687dbe30da2bc9d3699988f3d8b60825ff41028613ccd5a7b64c272"
+    },
+    {
+      "id": "chain-unsupported-bundle-version-number",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-unsupported-bundle-version-number.json",
+      "sha256": "sha256:3fad5e8c25de3bb55bcbe6cf4b1d4b85ccccb5594313d480ac3f241cc410328e"
+    },
+    {
+      "id": "chain-unsupported-bundle-version-v01",
+      "kind": "chain",
+      "polarity": "negative",
+      "path": "chain/negative/chain-unsupported-bundle-version-v01.json",
+      "sha256": "sha256:8d5b7c5c4ec0413ce5f6c5e066855a4068c296170edd95dd3f036cd97cae81b8"
+    },
+    {
+      "id": "chain-valid-diamond-other-order",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-diamond-other-order.json",
+      "sha256": "sha256:a183351a5eefc70d96c8197354111f76ce92edc1567535374b1e9757ee0dbdd9"
+    },
+    {
+      "id": "chain-valid-diamond",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-diamond.json",
+      "sha256": "sha256:7ad18799b4ea4b610953813f0ff7a5339618486c3b4029e2e22abd3525cc61ae"
+    },
+    {
+      "id": "chain-valid-double-diamond",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-double-diamond.json",
+      "sha256": "sha256:68c1ba611bad72d0d212a00c476dae2e9658469c582f9281437a979f88b21a30"
+    },
+    {
+      "id": "chain-valid-fan-in-12",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-fan-in-12.json",
+      "sha256": "sha256:fb5700875ec00dbb70f8fe9d7109798b4702b6513b6935ffc8410a1fe25feae4"
+    },
+    {
+      "id": "chain-valid-hmac-and-mixed-inputs",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-hmac-and-mixed-inputs.json",
+      "sha256": "sha256:186bcbe5b46e2e4ac77d4410848a693a19f5d99554b17d4e0a03a522de1b7671"
+    },
+    {
+      "id": "chain-valid-identical-content-siblings",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-identical-content-siblings.json",
+      "sha256": "sha256:29180960779485781c13e14b9901dce4b48e4ad7f99a89c05b6d57d2737e4d58"
+    },
+    {
+      "id": "chain-valid-informational-keys",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-informational-keys.json",
+      "sha256": "sha256:d1a1f86ec6a313385bc987eabba94d88955cbf5fb9d0faa1074d6b530a105570"
+    },
+    {
+      "id": "chain-valid-lease-lifecycle",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-lease-lifecycle.json",
+      "sha256": "sha256:b8536403a5c48434c1d26b54ea84aee8039ba7ff4b02fc37f97ed1f7d959166e"
+    },
+    {
+      "id": "chain-valid-limits-at-boundary",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-limits-at-boundary.json",
+      "sha256": "sha256:e767c5dcfe66af8940b342247357a1083d063bae119cb7c2329c126b0f299e43"
+    },
+    {
+      "id": "chain-valid-linear-3",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-linear-3.json",
+      "sha256": "sha256:23e768362fa3448b3e7c1e4f4531afde5d6258bb47e9a699e3249cdc85f56017"
+    },
+    {
+      "id": "chain-valid-linear-64",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-linear-64.json",
+      "sha256": "sha256:92b0d805621ebebbac8a12b9bffe7e34caef7650ce4ad375ff49bcc80bfc6d7c"
+    },
+    {
+      "id": "chain-valid-pretty-printed",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-pretty-printed.json",
+      "sha256": "sha256:cd264d52d4b5169d8e2a6da4ff9dbe1e4e21be230012ac3f416c34fb65febda8"
+    },
+    {
+      "id": "chain-valid-profile-chained-digest-only-terminal",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-profile-chained-digest-only-terminal.json",
+      "sha256": "sha256:8f87a7eb67d0738b3ece8b137ac86fe915ecfbf73d4e1c2e47ed13bccc739b1e"
+    },
+    {
+      "id": "chain-valid-profile-chained-only-accepted",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-profile-chained-only-accepted.json",
+      "sha256": "sha256:b56327b73f02eda1b658dfb267c96eddbfa1b54ea881715afc0a0533b59a1a90"
+    },
+    {
+      "id": "chain-valid-record-warnings",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-record-warnings.json",
+      "sha256": "sha256:b65380da6de0f3f441ed42e274cc8043ae824f8aebc3f5f27d9bde551a4a6d37"
+    },
+    {
+      "id": "chain-valid-retroactive-ancestor",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-retroactive-ancestor.json",
+      "sha256": "sha256:a1703a04499be98bbe303be0270263d6c321ed5232141b56e6bbd767254995ef"
+    },
+    {
+      "id": "chain-valid-review-loop-relations",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-review-loop-relations.json",
+      "sha256": "sha256:2dd9b2b3f2efb3050829cc56f22dc6bb06c5887acb88a5fa406c0c1e1aafe9b8"
+    },
+    {
+      "id": "chain-valid-single-root",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-single-root.json",
+      "sha256": "sha256:11cb5fe0094caf0616c3545eac7c6be963e62209193c336876a340ad2359003a"
+    },
+    {
+      "id": "chain-valid-spec-example-artifact",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-spec-example-artifact.json",
+      "sha256": "sha256:e4c0d4795b5c48d7930b9c705d19924c92f9487b94c2956dad3551e0d96662ff"
+    },
+    {
+      "id": "chain-valid-spec-example",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-spec-example.json",
+      "sha256": "sha256:fb73e4952ea631ca68795f95a1e10e4d56aea74e775ac54597b9d4e9769a55c3"
+    },
+    {
+      "id": "chain-valid-unresolved-record-not-an-edge",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-unresolved-record-not-an-edge.json",
+      "sha256": "sha256:d5b5afbace976d140676913c15f7841bb125a99244f9fdcc176b8ddcdd7b44ad"
+    },
+    {
+      "id": "chain-valid-validity-window",
+      "kind": "chain",
+      "polarity": "positive",
+      "path": "chain/positive/chain-valid-validity-window.json",
+      "sha256": "sha256:20f352335354956650535de13e30c0342fd79b826fe304f226ef9e146ac352cc"
+    },
+    {
+      "id": "pel-duplicate-key-after-unescape",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-duplicate-key-after-unescape.json",
+      "sha256": "sha256:06d4784e158b0dc10c6df71f96a0d3281fdb6a430204611a49421049e2a577fd"
+    },
+    {
+      "id": "pel-duplicate-key-nested",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-duplicate-key-nested.json",
+      "sha256": "sha256:ada898c264da284a3ced9c44cfd9608d1f46dafff575f474ff7e519ee79629b0"
+    },
+    {
+      "id": "pel-duplicate-key-rank-duplicate-before-nan",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-duplicate-key-rank-duplicate-before-nan.json",
+      "sha256": "sha256:c875f3ed1b7269e6f0a1772e478e89bc80a255d66f1aedb7d6bbc149b31b360e"
+    },
+    {
+      "id": "pel-duplicate-key-raw-repeat",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-duplicate-key-raw-repeat.json",
+      "sha256": "sha256:e4ec9645f746a842a1ed221b901bd08622d91c7f61f7536c6ef7259d796a3bcc"
+    },
+    {
+      "id": "pel-integer-out-of-range-exponent-form",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-integer-out-of-range-exponent-form.json",
+      "sha256": "sha256:91fed8e920f5c70a31d5b2a13c2d7ff018c73715336f021397d7993ad3412938"
+    },
+    {
+      "id": "pel-integer-out-of-range-fraction-form",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-integer-out-of-range-fraction-form.json",
+      "sha256": "sha256:e1e2812bcf75845efd5e5958cdacd29688db546b00e8c70dd22d012f9bc32152"
+    },
+    {
+      "id": "pel-integer-out-of-range-just-below-1e21",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-integer-out-of-range-just-below-1e21.json",
+      "sha256": "sha256:dce9273872bf26dca91c197a82e3626f2f0be96a8cb923ff3090a660ac26e424"
+    },
+    {
+      "id": "pel-integer-out-of-range-long-integer",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-integer-out-of-range-long-integer.json",
+      "sha256": "sha256:d2c4486f9f182e2c70ed241e267f999bc7db54bcec8bc16210f491b0dccecae9"
+    },
+    {
+      "id": "pel-integer-out-of-range-max-plus-one",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-integer-out-of-range-max-plus-one.json",
+      "sha256": "sha256:b961132962efa817e39a06620f3330db6e1ed033595b1ecd96e1a8dec3684480"
+    },
+    {
+      "id": "pel-integer-out-of-range-min-minus-one",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-integer-out-of-range-min-minus-one.json",
+      "sha256": "sha256:29845c9ac1a80d92f37272ee02f9bfe35fc92789c7a5e84e57421aa9c3b548ba"
+    },
+    {
+      "id": "pel-integer-out-of-range-negative-exponent-form",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-integer-out-of-range-negative-exponent-form.json",
+      "sha256": "sha256:8fbbffab3e1108586abcb25f1af6e6d78f2cd7c5bb5d9fca9cfa43ad0c583493"
+    },
+    {
+      "id": "pel-integer-out-of-range-rank-integral-double-before-surrogate",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-integer-out-of-range-rank-integral-double-before-surrogate.json",
+      "sha256": "sha256:c3fc6c8f41666b6f93b05c2621fd28ad55ef7d894c92791482b1f54e279b5c07"
+    },
+    {
+      "id": "pel-integer-out-of-range-rank-range-before-surrogate",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-integer-out-of-range-rank-range-before-surrogate.json",
+      "sha256": "sha256:e8eeba691863a017310a7baac3aad19a856953924a969d5a7c921c0e9f183f5d"
+    },
+    {
+      "id": "pel-integer-out-of-range-rounds-past-max",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-integer-out-of-range-rounds-past-max.json",
+      "sha256": "sha256:cd55435149fb17c581c6e0280d5608dd1c04313058f648f09a91d1668bdef5d7"
+    },
+    {
+      "id": "pel-invalid-json-bad-utf8",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-bad-utf8.json",
+      "sha256": "sha256:0da8ed420086949c8431f09e0a21672122112235b74783ff447c40ed5d673939"
+    },
+    {
+      "id": "pel-invalid-json-bom",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-bom.json",
+      "sha256": "sha256:ed73d4b20e87eeaf7f16fb6acb3f17468c0d5af9938d0f5060332e9903c543c2"
+    },
+    {
+      "id": "pel-invalid-json-depth-257-non-ascii-digit",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-depth-257-non-ascii-digit.json",
+      "sha256": "sha256:e4bcbe8953bd1d9a294ac8e3c9bc054010b706f96e8fbdaa8c6271029b03e4b7"
+    },
+    {
+      "id": "pel-invalid-json-depth-257-raw-control",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-depth-257-raw-control.json",
+      "sha256": "sha256:7127c8d4489200dddcb2a0dab2012fe167d24232102d52e2c4d1cad92647d676"
+    },
+    {
+      "id": "pel-invalid-json-empty",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-empty.json",
+      "sha256": "sha256:cedd935a691030d943adeb066835c07e78c28458c40249a0a73e08ba11055ccc"
+    },
+    {
+      "id": "pel-invalid-json-form-feed-prefix-array",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-form-feed-prefix-array.json",
+      "sha256": "sha256:4e9f445de0d7a5a69a275b6ddeb039ce2a0c00d5798cf183d71c206e0573a654"
+    },
+    {
+      "id": "pel-invalid-json-form-feed-prefix",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-form-feed-prefix.json",
+      "sha256": "sha256:23e3552555de2a74a288da9ef2996a055966c0cbf34697ab75225d58475f6779"
+    },
+    {
+      "id": "pel-invalid-json-leading-zero",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-leading-zero.json",
+      "sha256": "sha256:da582bda4b02b7774ed60a780024ca53f3a58faba782d7dec49f214d2bcf55c5"
+    },
+    {
+      "id": "pel-invalid-json-line-separator-trailer",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-line-separator-trailer.json",
+      "sha256": "sha256:877a3587f946d27570ba9670d7477570046c33847823f57640f3d2cfc81fccb2"
+    },
+    {
+      "id": "pel-invalid-json-nbsp-trailer",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-nbsp-trailer.json",
+      "sha256": "sha256:4a3ba0eeae48cf7b9cceda2946d55ec8590909c3cd3023662a0c30a58fa3d9b1"
+    },
+    {
+      "id": "pel-invalid-json-overlong-utf8",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-overlong-utf8.json",
+      "sha256": "sha256:0cb15e5dc781ea5a79b68427ba86cd9ee45b839bed7ce83e29e2bd5fb24a6daa"
+    },
+    {
+      "id": "pel-invalid-json-raw-control",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-raw-control.json",
+      "sha256": "sha256:d2708347146b22062e2e7e8b4464f8e034cf8c3b2e4f9b56553a598eebbac230"
+    },
+    {
+      "id": "pel-invalid-json-single-quotes",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-single-quotes.json",
+      "sha256": "sha256:a52401a64097f114d0d82b28f4808516edded0d1db0fb4af5be5445a6c3ed6f7"
+    },
+    {
+      "id": "pel-invalid-json-trailing-comma",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-trailing-comma.json",
+      "sha256": "sha256:412933a83bd2a981c340f959441bfe3a261ba48a19243434b64181d3af3dd8b0"
+    },
+    {
+      "id": "pel-invalid-json-two-texts",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-two-texts.json",
+      "sha256": "sha256:858a2681d8325ed2cc050ff0e464342af9af76f0e0ada5853a4d4c097d513ed7"
+    },
+    {
+      "id": "pel-invalid-json-unclosed-deep",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-unclosed-deep.json",
+      "sha256": "sha256:e6bb79c833d908ba4dbd776be0ad01d6e86981aba6112197adc12f3bf5b16b72"
+    },
+    {
+      "id": "pel-invalid-json-utf8-surrogate",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-invalid-json-utf8-surrogate.json",
+      "sha256": "sha256:e9ff1a54716db15851aa89d02b59bcf4b9f3a9044e8f09364374ee4d9f9d2087"
+    },
+    {
+      "id": "pel-limit-exceeded-depth-257-objects",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-limit-exceeded-depth-257-objects.json",
+      "sha256": "sha256:20fe64ef6f7a4a46e8719650dd7fbf802c03869f05450dfead93f809c0c0263b"
+    },
+    {
+      "id": "pel-limit-exceeded-depth-257-with-nan",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-limit-exceeded-depth-257-with-nan.json",
+      "sha256": "sha256:7c20c5b588e5f8d51cb76a57582245567d3967a2034084c8cae586d9dc24a997"
+    },
+    {
+      "id": "pel-limit-exceeded-depth-257",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-limit-exceeded-depth-257.json",
+      "sha256": "sha256:f6cffe6e5bde6d780a302b53091243c27e95928e5628f122a2769fb41730be96"
+    },
+    {
+      "id": "pel-lone-surrogate-high",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-lone-surrogate-high.json",
+      "sha256": "sha256:1b5d232bf0a730d231904b3358fe67acd58c1cd199ca7c9d0e7b2a13c5226dcc"
+    },
+    {
+      "id": "pel-lone-surrogate-in-member-name",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-lone-surrogate-in-member-name.json",
+      "sha256": "sha256:87737c21b9979b03b1fb680787454a5ffa01f9c919153ee51968a3d642a1315d"
+    },
+    {
+      "id": "pel-lone-surrogate-low",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-lone-surrogate-low.json",
+      "sha256": "sha256:e5e40d28f008d3af2056a65297288fc4bf930fca8c66bfdf02f8c2e0f3451066"
+    },
+    {
+      "id": "pel-lone-surrogate-reversed-pair",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-lone-surrogate-reversed-pair.json",
+      "sha256": "sha256:b8cdc1ae07729f861a157a29a7416f370db683bed4096804463d2a31788f23c2"
+    },
+    {
+      "id": "pel-number-not-finite-infinity",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-number-not-finite-infinity.json",
+      "sha256": "sha256:c2b226d5a5939cea9829e5e92929c2f14889c50cb33ab85969d8f593bf70ec34"
+    },
+    {
+      "id": "pel-number-not-finite-minus-infinity",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-number-not-finite-minus-infinity.json",
+      "sha256": "sha256:59fec91e5b6cef6b18a84ad8901f3b3122efed975657a79c65ef61da373d9511"
+    },
+    {
+      "id": "pel-number-not-finite-nan",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-number-not-finite-nan.json",
+      "sha256": "sha256:1c8e66e38c04f07810ea38af0e2db23f655b0b9aa631a564c65bdb7b29875105"
+    },
+    {
+      "id": "pel-number-not-finite-negative-overflow",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-number-not-finite-negative-overflow.json",
+      "sha256": "sha256:b1ba98e8e64779dcd045a9f41e6423c1d411bde68f0f71ac455158429e3092da"
+    },
+    {
+      "id": "pel-number-not-finite-overflow",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-number-not-finite-overflow.json",
+      "sha256": "sha256:5a7b33f1c7391b51974e693e546297100f609456101e8a2b773b6f7da9cf8923"
+    },
+    {
+      "id": "pel-number-not-finite-rank-before-integral-double",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-number-not-finite-rank-before-integral-double.json",
+      "sha256": "sha256:d29a9c429f70ea584bbcc5e6b2406587f27cc8af5ccb9fca77135baccc69e100"
+    },
+    {
+      "id": "pel-number-not-finite-rank-nan-before-range",
+      "kind": "pel",
+      "polarity": "negative",
+      "path": "pel/negative/pel-number-not-finite-rank-nan-before-range.json",
+      "sha256": "sha256:592a84922c6ecfa89cf93eb5abc0f19b134f0867a39bea2679e4e83dcf99cab7"
+    },
+    {
+      "id": "pel-valid-boundary-1e-7",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-boundary-1e-7.json",
+      "sha256": "sha256:1bced2a224c5916b568b928ab05c1719b6a26ffbc2b629e566174fc88a737cf4"
+    },
+    {
+      "id": "pel-valid-boundary-1e21",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-boundary-1e21.json",
+      "sha256": "sha256:ddcf320a4bbe47fed77470ada20affff68758407fbfa3967913dc7b80399331f"
+    },
+    {
+      "id": "pel-valid-control-chars",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-control-chars.json",
+      "sha256": "sha256:62a81da58348a17afcfcf3e46afb00f1ff4ecca8939075e5a5cd577291b1f9eb"
+    },
+    {
+      "id": "pel-valid-depth-256-empty",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-depth-256-empty.json",
+      "sha256": "sha256:911552c114c73713b4f9ead9cb8caec76f01b3d0222386c2d09d8688dac02553"
+    },
+    {
+      "id": "pel-valid-depth-256",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-depth-256.json",
+      "sha256": "sha256:3cd52709850c28409f2bd13fdeb7f27e641063af8dfc283795421bec80d6983f"
+    },
+    {
+      "id": "pel-valid-e1-numbers",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-e1-numbers.json",
+      "sha256": "sha256:9199d10c72065446f04fbfd0688f222e51cdd7c27cf6ef69f00e63de9b26502e"
+    },
+    {
+      "id": "pel-valid-e2-utf16-member-order",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-e2-utf16-member-order.json",
+      "sha256": "sha256:4e4bb5fc6e279a4c2a97a34cd1c9fcc5676a84f6807ba2f81c44733f04e97d7c"
+    },
+    {
+      "id": "pel-valid-e3-string-escapes",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-e3-string-escapes.json",
+      "sha256": "sha256:e68a30313324e106145aebf6e853deeb0b10763c6ed6acba85e319bada3841e4"
+    },
+    {
+      "id": "pel-valid-e4-booleans",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-e4-booleans.json",
+      "sha256": "sha256:9ee0b6c8c2e38da3cee5542c2a09f3e1537d674974b9c0d8b0ce3be364e8bef4"
+    },
+    {
+      "id": "pel-valid-e5-utf8-output",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-e5-utf8-output.json",
+      "sha256": "sha256:a6452bdb19409198a211fac209e9665358a7177dd466d5c1efb07550ae0e4f33"
+    },
+    {
+      "id": "pel-valid-e6-max-integer",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-e6-max-integer.json",
+      "sha256": "sha256:79a6e2a3b98d58051d8477ced0d8198ef1cc5b06661f16c47ab4acaff20ab72d"
+    },
+    {
+      "id": "pel-valid-escaped-ascii",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-escaped-ascii.json",
+      "sha256": "sha256:8455af8718696ae1c1c2a01682ed2b467274fc4648241ba064d9e0819638a795"
+    },
+    {
+      "id": "pel-valid-exp-plus",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-exp-plus.json",
+      "sha256": "sha256:7fb65069c574c3ed8dca2d326f9516bcbc98f8f582536336d77c76733ddf57c2"
+    },
+    {
+      "id": "pel-valid-exp-uppercase",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-exp-uppercase.json",
+      "sha256": "sha256:fb5871ec98feea6c6c0fcba871ecece7eff57460d1cf909521c8a8e0772fde54"
+    },
+    {
+      "id": "pel-valid-int-as-double",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-int-as-double.json",
+      "sha256": "sha256:4b1210944e62583af15991c274f0dc34db091daac3e3575c439fe880f23bfad5"
+    },
+    {
+      "id": "pel-valid-large-double",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-large-double.json",
+      "sha256": "sha256:40f09324b455b25c9c27437525ae278a5f6c69ee3872cb8afd4b621bb00e0e07"
+    },
+    {
+      "id": "pel-valid-neg-zero-int",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-neg-zero-int.json",
+      "sha256": "sha256:2a78236635fec98d2f2d791b56bbece13469f5df6800696894ed0d5a9c47aa02"
+    },
+    {
+      "id": "pel-valid-negative-exp-double",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-negative-exp-double.json",
+      "sha256": "sha256:5317a4c6a8a45d0ac38498ae1e0d691383b3a2dfe912366ecb403d24bcf5fb48"
+    },
+    {
+      "id": "pel-valid-raw-line-separator",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-raw-line-separator.json",
+      "sha256": "sha256:f6f8acdaad1abbefaf0f488fb9aab1b94243c7e8a1415623430b024879090596"
+    },
+    {
+      "id": "pel-valid-round-to-even",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-round-to-even.json",
+      "sha256": "sha256:a09ac7fd5b56fcc3e50cd130793d37e2075af5303e822bff455a3b3a3dbce3b1"
+    },
+    {
+      "id": "pel-valid-shortest-roundtrip",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-shortest-roundtrip.json",
+      "sha256": "sha256:a082cd5319dcc34435f31380db60fc1b15a62240a7af7e40303cf7894ce2f099"
+    },
+    {
+      "id": "pel-valid-small-exp",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-small-exp.json",
+      "sha256": "sha256:ce73952b7a57073ef9eaa577602883bfd8da9a8abb5bca0ff1fc9632e2559280"
+    },
+    {
+      "id": "pel-valid-surrogate-pair",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-surrogate-pair.json",
+      "sha256": "sha256:c5decd4dd34ccf0aa63a3e185a2f71e5bc0d8c914fc0fd8ba945a4713a370c66"
+    },
+    {
+      "id": "pel-valid-top-level-scalar",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-top-level-scalar.json",
+      "sha256": "sha256:f74b1fd58960d1a5cc2263c8d32d60b1be7ca51ff954706dee05bd89dd4b4609"
+    },
+    {
+      "id": "pel-valid-trailing-zeros",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-trailing-zeros.json",
+      "sha256": "sha256:18f374b5b0f332b2e739f1423e36bc199b7a52fe22640830268a929c1128c991"
+    },
+    {
+      "id": "pel-valid-whitespace",
+      "kind": "pel",
+      "polarity": "positive",
+      "path": "pel/positive/pel-valid-whitespace.json",
+      "sha256": "sha256:490694ef2d13d0144abcc8119d37f02a65aeddc4beb4f14c02d0358b166fb593"
+    },
+    {
+      "id": "record-content-hash-mismatch-bom-added",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-content-hash-mismatch-bom-added.json",
+      "sha256": "sha256:cc7350bc119f1aca167f5006d05fa71bbfd61554c6b5a90b9f58be9122e6ec46"
+    },
+    {
+      "id": "record-content-hash-mismatch-empty",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-content-hash-mismatch-empty.json",
+      "sha256": "sha256:a3ff349b295902476bc999b134ca7bcef2064d0718d272fcbb1526422117ac5f"
+    },
+    {
+      "id": "record-content-hash-mismatch-profile-digest-only-wrong-content",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-content-hash-mismatch-profile-digest-only-wrong-content.json",
+      "sha256": "sha256:9b3c680aef9def55ffab97b9d8d9090d0c6df3c11471a2cf6317ffd7448d77c7"
+    },
+    {
+      "id": "record-content-hash-mismatch-trailing-newline",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-content-hash-mismatch-trailing-newline.json",
+      "sha256": "sha256:d6b2aaac6e17283b048df0740a5a6b9073ec1f94e39863d53d6bfad72038ef80"
+    },
+    {
+      "id": "record-duplicate-input-ref-xyyx",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-duplicate-input-ref-xyyx.json",
+      "sha256": "sha256:c85bd565d53cc593b69ee552730b4acf4ebc8fd9bbc84639539541aaa1ad90ae"
+    },
+    {
+      "id": "record-duplicate-key-record-id",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-duplicate-key-record-id.json",
+      "sha256": "sha256:665077471653029e40a7b6ded1d00767173c1a8c4027824481eeeb2152e98160"
+    },
+    {
+      "id": "record-integer-out-of-range-seed",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-integer-out-of-range-seed.json",
+      "sha256": "sha256:462bfe1b26a37380b69678f554fd046e7f52c81f6304724abb4acfc0502978c2"
+    },
+    {
+      "id": "record-invalid-field-context-element",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-context-element.json",
+      "sha256": "sha256:247029ae8bd865b0d8cda0e256b0a21acabb8ddd481b21433aa85f289ed2a444"
+    },
+    {
+      "id": "record-invalid-field-description-type",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-description-type.json",
+      "sha256": "sha256:03c3c28b98bebf79cb3bc5cd3d798ec196e7b280db839b0aa3d5d18967c2dcfb"
+    },
+    {
+      "id": "record-invalid-field-environment-extension",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-environment-extension.json",
+      "sha256": "sha256:9131e47e3400964ce17e609f74f6c0e7ce3a581550ebbd3c2593c396a235188f"
+    },
+    {
+      "id": "record-invalid-field-extension-name",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-extension-name.json",
+      "sha256": "sha256:69742d0a7f53be19381d949be605f1c67bb78e7eb6151673da22527111e3884d"
+    },
+    {
+      "id": "record-invalid-field-extensions-empty",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-extensions-empty.json",
+      "sha256": "sha256:6e4a2261256d6e89e01080f6ce7ea9d21d7830422ca60e7d7e52a1fb1a116ae9"
+    },
+    {
+      "id": "record-invalid-field-hash-alg",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-hash-alg.json",
+      "sha256": "sha256:312e592702c87c45d50cf4219d739fa2c72901ced3e4483a2706f423d444f1f6"
+    },
+    {
+      "id": "record-invalid-field-hmac-without-key-id",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-hmac-without-key-id.json",
+      "sha256": "sha256:65952243f20ec132b6e92b9a2d01c9194890dfe58482f144103d1d414e0888f3"
+    },
+    {
+      "id": "record-invalid-field-input-hash-uppercase",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-input-hash-uppercase.json",
+      "sha256": "sha256:3d2a5dda179219272abcf0ce39b0ddcefb4e7abe8aed08fc8afebe91327c24ca"
+    },
+    {
+      "id": "record-invalid-field-input-refs-null",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-input-refs-null.json",
+      "sha256": "sha256:11baa96e35594db31cc748056758f573a3bb3c339b5bd53079c188cbbdac2fb2"
+    },
+    {
+      "id": "record-invalid-field-iteration-before-relations",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-iteration-before-relations.json",
+      "sha256": "sha256:3c469bf48cd0a9af0a5fa27f1c6d57ea718b110562d4d411814fc747d5bfb463"
+    },
+    {
+      "id": "record-invalid-field-iteration-fraction",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-iteration-fraction.json",
+      "sha256": "sha256:24b538e8b3c624bd048cebd01491800ed228e538992b9c08be258a81382fe08c"
+    },
+    {
+      "id": "record-invalid-field-iteration-loop-id-empty",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-iteration-loop-id-empty.json",
+      "sha256": "sha256:1cc74c17915cd96545e18dc40076af3f3a031e3f38ca3b23db9a7908728dcab9"
+    },
+    {
+      "id": "record-invalid-field-iteration-not-object",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-iteration-not-object.json",
+      "sha256": "sha256:ac2f8d7596e324f1829ab4dd6078363c25b52207411b750de296eb022f031eaf"
+    },
+    {
+      "id": "record-invalid-field-iteration-zero",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-iteration-zero.json",
+      "sha256": "sha256:47f4290d98a72b50941ff5d413ffc3cc926bcf80554463ef219e00d92d69eada"
+    },
+    {
+      "id": "record-invalid-field-key-id-in-sha256-mode",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-key-id-in-sha256-mode.json",
+      "sha256": "sha256:5fcc1346ed0746a679bc72e26c9f716aab9e0e05d844c38223ef5de6fc23e006"
+    },
+    {
+      "id": "record-invalid-field-max-tokens-zero",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-max-tokens-zero.json",
+      "sha256": "sha256:5e54e0236fc3f1db614abac12a5c72222f5ab9db253b11ac56cff0a5f1ffab61"
+    },
+    {
+      "id": "record-invalid-field-producer-type",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-producer-type.json",
+      "sha256": "sha256:df51592fd1d89d484789041315985e16a5fbe838491beb236992991da2d1c07a"
+    },
+    {
+      "id": "record-invalid-field-profile-chained-only-signed",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-profile-chained-only-signed.json",
+      "sha256": "sha256:b45704131326692e31ef945d2841fc48f8bd11e2185a83814af7e0a65a3a2e18"
+    },
+    {
+      "id": "record-invalid-field-profile-content-unknown",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-profile-content-unknown.json",
+      "sha256": "sha256:b95957a46ef87ecc2747a50e15738109c4e9964422fb06b755db32f514d587a6"
+    },
+    {
+      "id": "record-invalid-field-profile-empty",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-profile-empty.json",
+      "sha256": "sha256:703a506c851f78b42dd71a46a9ca9db402ad576dd46b18f8bdd2c6afea01560f"
+    },
+    {
+      "id": "record-invalid-field-profile-not-object",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-profile-not-object.json",
+      "sha256": "sha256:42c6cae0d6e02bf001d5c2120171fa039dbbd57c86b36529529853aacdd23fc0"
+    },
+    {
+      "id": "record-invalid-field-profile-reason-empty",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-profile-reason-empty.json",
+      "sha256": "sha256:49202a1db95c80cde6397e875b001942ff470b6068aaff6794f9d2ac8809fd90"
+    },
+    {
+      "id": "record-invalid-field-profile-reason-without-digest-only",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-profile-reason-without-digest-only.json",
+      "sha256": "sha256:6eee97ae0911ec086dd03a659b233b807aaa7aeaa8a98c6b719d73d41971cedf"
+    },
+    {
+      "id": "record-invalid-field-profile-signing-unknown",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-profile-signing-unknown.json",
+      "sha256": "sha256:91b0ca35ab6cd5a0d1e65752a82e0f9bc191557a2728de5de0d8bbbce5df2f69"
+    },
+    {
+      "id": "record-invalid-field-record-id-uppercase",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-record-id-uppercase.json",
+      "sha256": "sha256:e97c3e380792fbadde8fa1a1e1dc93cfcb320004611e6f980c47cba1aee5a002"
+    },
+    {
+      "id": "record-invalid-field-relations-bare-value",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-relations-bare-value.json",
+      "sha256": "sha256:5aeb2010c148550d503a9d6a2f45ae11ff822d578e9185884c0ea2002ca7fb50"
+    },
+    {
+      "id": "record-invalid-field-relations-empty",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-relations-empty.json",
+      "sha256": "sha256:cc3aeefa25e21a1067cd38c691452947a78e6b344f604a4ac4a1705c4f9ac298"
+    },
+    {
+      "id": "record-invalid-field-relations-escaped-name",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-relations-escaped-name.json",
+      "sha256": "sha256:9e7fccf4fde28c8a6d8b6ee615e5bb1a11d27d664f35f6662d909e2026345b42"
+    },
+    {
+      "id": "record-invalid-field-relations-non-record-input",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-relations-non-record-input.json",
+      "sha256": "sha256:b24d0fba05b996beb3bcfd20f7ff5f201a4f0b93781bf8ba1982b114c219e4ba"
+    },
+    {
+      "id": "record-invalid-field-relations-not-a-parent",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-relations-not-a-parent.json",
+      "sha256": "sha256:569befbaaa54e8939e9bb80db0eb320c7c6f53d68f46c9060f1ea169a2e1a7f1"
+    },
+    {
+      "id": "record-invalid-field-relations-not-object",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-relations-not-object.json",
+      "sha256": "sha256:b9e3835a262979d2472a25bff4db5e4c09c72c524edcfed037301a1da20e26ab"
+    },
+    {
+      "id": "record-invalid-field-relations-null-value",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-relations-null-value.json",
+      "sha256": "sha256:57a69033a4654eed0b9ae521fe2e83b2e64909ce5634ea2ba271eae9006f9aba"
+    },
+    {
+      "id": "record-invalid-field-seed-fraction",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-seed-fraction.json",
+      "sha256": "sha256:7e56e8772e9a2cfb5a35a0b20756a4f0df27a533dc38301e81b0f6e0438eae0a"
+    },
+    {
+      "id": "record-invalid-field-sha256-prefix-in-hmac-mode",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-sha256-prefix-in-hmac-mode.json",
+      "sha256": "sha256:30d01d8e93839521fee262a6a5d73a5dc048887c42f726df50afad85894186c8"
+    },
+    {
+      "id": "record-invalid-field-signer-id-empty",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-signer-id-empty.json",
+      "sha256": "sha256:1afa85d85141f2599bdbbca6b1bf54d6ed182999f5956fe8815071ed349c6caa"
+    },
+    {
+      "id": "record-invalid-field-stop-sequences",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-stop-sequences.json",
+      "sha256": "sha256:2e0f3fa0890bd58f6dcf5a63c290e8934d7ee635e3f368e3bd307c4439bd1987"
+    },
+    {
+      "id": "record-invalid-field-temperature-bool",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-temperature-bool.json",
+      "sha256": "sha256:96ef0f004778c7410d608e4f5f8df28cee8526bbf97e56039d2b06eca2824917"
+    },
+    {
+      "id": "record-invalid-field-temperature-range",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-temperature-range.json",
+      "sha256": "sha256:e55c84fac2b1a5ae08bff323d57efe65dcbaf77d979a85d972298e21b3c48eee"
+    },
+    {
+      "id": "record-invalid-field-timestamp-token-short",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-timestamp-token-short.json",
+      "sha256": "sha256:74ae9cfa2a2e17b50589f3f20d434e8fe64180248ecda2dc8a1d536c97f01ba2"
+    },
+    {
+      "id": "record-invalid-field-top-k-negative",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-top-k-negative.json",
+      "sha256": "sha256:4d4d7c5a3c285311392b6b62d8f063bcd211bfc41460c2e6d0d7c794eba699b0"
+    },
+    {
+      "id": "record-invalid-field-top-level-array",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-top-level-array.json",
+      "sha256": "sha256:91d624747eabf1964798a34523f2ac7af4d9784bc71429a49d9bf870ce21d94f"
+    },
+    {
+      "id": "record-invalid-field-transition-from-empty",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-transition-from-empty.json",
+      "sha256": "sha256:a6e21bdae27b818dac35a99ed527f6dcfd5f07e15fa033898b806377f47893b4"
+    },
+    {
+      "id": "record-invalid-field-transition-not-object",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-transition-not-object.json",
+      "sha256": "sha256:054b09fe31afaf837fa80d6612b74b5d25719670abbd895bdc41a1148bce6dba"
+    },
+    {
+      "id": "record-invalid-field-transition-sequence-fraction",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-transition-sequence-fraction.json",
+      "sha256": "sha256:4ec98e920b420ba5c5f8a227e6c702211d9b8fbec9ad772d5c05ac5bc044ff88"
+    },
+    {
+      "id": "record-invalid-field-transition-sequence-string",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-transition-sequence-string.json",
+      "sha256": "sha256:0768b504718dfecb473b048532010ced3d20d97c6cc3a346c8bcaee77feaa671"
+    },
+    {
+      "id": "record-invalid-field-transition-sequence-zero",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-transition-sequence-zero.json",
+      "sha256": "sha256:ed6bbd50566250ce00d027bf62d21a3d1da65415cb26ed271944dce89870893e"
+    },
+    {
+      "id": "record-invalid-field-transition-subject-id-empty",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-transition-subject-id-empty.json",
+      "sha256": "sha256:d199c25bf7fd69a72bb43d2fc1bd42d67d90a973e662e8c0755cf8f1d3ad7d48"
+    },
+    {
+      "id": "record-invalid-field-transition-subject-not-referenced",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-transition-subject-not-referenced.json",
+      "sha256": "sha256:8145bea40d07af05df103c18b1a295d6986a7e733c6e729a8db1181d3b2da3f3"
+    },
+    {
+      "id": "record-invalid-field-transition-subject-type-bare",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-transition-subject-type-bare.json",
+      "sha256": "sha256:b95ff79191ad1302a51df1eaf5b5ad07410bb1b27eea98b1354dc54a7a1aa81f"
+    },
+    {
+      "id": "record-invalid-field-transition-subject-type-mismatch",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-transition-subject-type-mismatch.json",
+      "sha256": "sha256:cd96cf6d4a328ef645a94fcfc406c177711a80595a30b70b56605e4406bdb408"
+    },
+    {
+      "id": "record-invalid-field-transition-to-number",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-transition-to-number.json",
+      "sha256": "sha256:67c04eacbd464ae8f6a31b121bec39a4a0f1cc24646bd33d74289830d414b8d4"
+    },
+    {
+      "id": "record-invalid-field-with-warnings",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-field-with-warnings.json",
+      "sha256": "sha256:52c9e55e56dc5d9b23f8af80d9d2ac3a9ff0ff7545f49642890e2eaa966e3e68"
+    },
+    {
+      "id": "record-invalid-json-bom",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-json-bom.json",
+      "sha256": "sha256:8823783642bd85609e9a28963c56e81fc7b8efc0621a79dee73eaf68c843ab2b"
+    },
+    {
+      "id": "record-invalid-json-not-utf8",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-json-not-utf8.json",
+      "sha256": "sha256:e017145ab163307c5c1d63f3b30698da8163c30e9b8487e5c6ebd671efd33251"
+    },
+    {
+      "id": "record-invalid-json-trailing-text",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-json-trailing-text.json",
+      "sha256": "sha256:21d48016c95e739c5ab475621000b1fc2c473b1e03e4612540ba57f7b5176284"
+    },
+    {
+      "id": "record-invalid-json-truncated",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-json-truncated.json",
+      "sha256": "sha256:d654f22ad8c1e01fe3f3f0dcf0a6aca1d8efefe9701abe890840c40c2ac5948b"
+    },
+    {
+      "id": "record-invalid-key-file-bad-bound",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-bad-bound.json",
+      "sha256": "sha256:7018796a305fd95ead45b93a6dddcc2c4cce52c9fa009a45c161a54d8b74a9c2"
+    },
+    {
+      "id": "record-invalid-key-file-before-parse",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-before-parse.json",
+      "sha256": "sha256:7a18cc51ae3bdd962b9f483d32c6d551fecdfbf5312d88fde96de1271871eecc"
+    },
+    {
+      "id": "record-invalid-key-file-bom",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-bom.json",
+      "sha256": "sha256:ff6b1b34d88dcc012bed467fd81e0787b903abf41a77659add3ee7e9048fd09a"
+    },
+    {
+      "id": "record-invalid-key-file-deep",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-deep.json",
+      "sha256": "sha256:3d9bb61ab6239ee32454368a9eb34e42335ed964098651b5b66a6510bd03a171"
+    },
+    {
+      "id": "record-invalid-key-file-duplicate-key-id",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-duplicate-key-id.json",
+      "sha256": "sha256:e6159db59ecd85a9f8e681fdaf9c667cdb0112fde4bc558a16eebb649c74c2b8"
+    },
+    {
+      "id": "record-invalid-key-file-duplicate-member",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-duplicate-member.json",
+      "sha256": "sha256:3bacb88464912936e1b8de655a0701e4e139e71b6dfad51dddf971a2c566aab9"
+    },
+    {
+      "id": "record-invalid-key-file-extra-member",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-extra-member.json",
+      "sha256": "sha256:d7f9538773e62a59db464835300add9d886b2ad95449a924e34d788c56aec549"
+    },
+    {
+      "id": "record-invalid-key-file-forgery-small-order",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-forgery-small-order.json",
+      "sha256": "sha256:87ca86ed3cd152e2bb240c24a6c6fa93effb2a28af715b4a6d8904e16347911a"
+    },
+    {
+      "id": "record-invalid-key-file-form-feed-prefix",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-form-feed-prefix.json",
+      "sha256": "sha256:a2f7fb92491f7a746fe89d231fb75da2d076be0132095d54a243f068d02fa93a"
+    },
+    {
+      "id": "record-invalid-key-file-key-id-mismatch",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-key-id-mismatch.json",
+      "sha256": "sha256:ccd53ff81ffe4e93a94bdbe1191ef007101ba50a34082624e41f1e8b4206e56c"
+    },
+    {
+      "id": "record-invalid-key-file-missing-public-key",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-missing-public-key.json",
+      "sha256": "sha256:2de2b7a5f59b0239ec86f9362579f5ec24151812eb85b72210e27ac4467eba1b"
+    },
+    {
+      "id": "record-invalid-key-file-nbsp-trailer",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-nbsp-trailer.json",
+      "sha256": "sha256:bd1de9e8da35e99097e53d218afe700078aef4c8209d8d2baecad1abf522d2c2"
+    },
+    {
+      "id": "record-invalid-key-file-not-array",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-not-array.json",
+      "sha256": "sha256:4e68b43340b774982106912870e9bf30b0ad679027e9c663457028403129ae46"
+    },
+    {
+      "id": "record-invalid-key-file-not-json",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-not-json.json",
+      "sha256": "sha256:4c0680d3f00515c537b8d239ffbf754ce6c8027152f05217ee8ab2add35c5f8e"
+    },
+    {
+      "id": "record-invalid-key-file-null-signer-id",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-null-signer-id.json",
+      "sha256": "sha256:c85b1c12d30a1588322836b498535ed482a79b84bcd28d6f2a8918deac78a97a"
+    },
+    {
+      "id": "record-invalid-key-file-padded-public-key",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-padded-public-key.json",
+      "sha256": "sha256:2e4c4781f2a8ac2a334210a1e4a45c5a60fdc40ff6686fd4d3fc1dfb14a5e5f4"
+    },
+    {
+      "id": "record-invalid-key-file-small-order-00000000-00",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-small-order-00000000-00.json",
+      "sha256": "sha256:081e6e5831ddbfd29ca5065df0febe9a6f98e3df8192c244cdef44a8d039ac2e"
+    },
+    {
+      "id": "record-invalid-key-file-small-order-00000000-80",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-small-order-00000000-80.json",
+      "sha256": "sha256:cb3d3ba2b46bcdb774cf650119b4a133ffab223237e16851c46f355a923d5062"
+    },
+    {
+      "id": "record-invalid-key-file-small-order-01000000-00",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-small-order-01000000-00.json",
+      "sha256": "sha256:e4dee5b80f7f6baa3955170e3a5c7a74dcbc943152afb07d1fed460c87b5bc83"
+    },
+    {
+      "id": "record-invalid-key-file-small-order-01000000-80",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-small-order-01000000-80.json",
+      "sha256": "sha256:3aa46f1a5eee7cd6c4b18a80a8df412ac2113cd42a39d1e0653d1aec7a0f9967"
+    },
+    {
+      "id": "record-invalid-key-file-small-order-26e8958f-05",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-small-order-26e8958f-05.json",
+      "sha256": "sha256:6b3371527b76010f8ccc088a20b61ddb2f6bfa1d34968fb8712a4a9cd46929d1"
+    },
+    {
+      "id": "record-invalid-key-file-small-order-26e8958f-85",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-small-order-26e8958f-85.json",
+      "sha256": "sha256:b20cb2802e95984ca02c0c62edd7c39f3cbc0ceee78c46b32fafb930406faee3"
+    },
+    {
+      "id": "record-invalid-key-file-small-order-c7176a70-7a",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-small-order-c7176a70-7a.json",
+      "sha256": "sha256:dc9c2ff565e88e71b9a4f9a98972e26cccf336e0f1d0dc77fd033a01b86f2228"
+    },
+    {
+      "id": "record-invalid-key-file-small-order-c7176a70-fa",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-small-order-c7176a70-fa.json",
+      "sha256": "sha256:203603a6c3ef61f7eddff7084cbf0e7d25cd99d598558713c1bafec82d600eb9"
+    },
+    {
+      "id": "record-invalid-key-file-small-order-ecffffff-7f",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-small-order-ecffffff-7f.json",
+      "sha256": "sha256:b7a8f32115da29d322d4ff8363f2a60e7583a0ace0329644430a4ea965de5bb9"
+    },
+    {
+      "id": "record-invalid-key-file-small-order-ecffffff-ff",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-small-order-ecffffff-ff.json",
+      "sha256": "sha256:948873f2ec03c6ae1747d56aea810fa75895845ee641ef0c0905631eef178182"
+    },
+    {
+      "id": "record-invalid-key-file-small-order-edffffff-7f",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-small-order-edffffff-7f.json",
+      "sha256": "sha256:72b0764f898b386afce093259cc005b234b0b9156d762a4ce0e8fc640e62156f"
+    },
+    {
+      "id": "record-invalid-key-file-small-order-edffffff-ff",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-small-order-edffffff-ff.json",
+      "sha256": "sha256:3097477f7f65b0b712190a167cfe4e488a68ef78ca57557800cf312ca19d16ed"
+    },
+    {
+      "id": "record-invalid-key-file-small-order-eeffffff-7f",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-small-order-eeffffff-7f.json",
+      "sha256": "sha256:6f6e39b36d1538bac123f2a2aa05d6b6d41b8e508916ebf1ea43c8531742b5c0"
+    },
+    {
+      "id": "record-invalid-key-file-small-order-eeffffff-ff",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-small-order-eeffffff-ff.json",
+      "sha256": "sha256:4f0ddbec6f9644ad2859c317f8fcdf84a54fda672ffc88311d4c1bd467c3020a"
+    },
+    {
+      "id": "record-invalid-key-file-window-inverted",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-window-inverted.json",
+      "sha256": "sha256:8644bb654cb05efeb3550c5e2e295964b0980947fc1bd13ce2b47a959e7134a3"
+    },
+    {
+      "id": "record-invalid-key-file-wrong-algorithm",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-key-file-wrong-algorithm.json",
+      "sha256": "sha256:4d772659f0a85ffbe89c316d259be1c32194b7b71dd7a8754badd3dbc75e4414"
+    },
+    {
+      "id": "record-invalid-timestamp-feb-30",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-timestamp-feb-30.json",
+      "sha256": "sha256:e53d2e696c7c0dbffa8557684e2124645ebfc1aa2bb831824b9107253f85e9bb"
+    },
+    {
+      "id": "record-invalid-timestamp-no-millis",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-timestamp-no-millis.json",
+      "sha256": "sha256:296cab10e07e9aafb6caa772dec88e190f4d23e35041151c256c50374ebd0396"
+    },
+    {
+      "id": "record-invalid-timestamp-offset",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-timestamp-offset.json",
+      "sha256": "sha256:8181b68d2d31c2d07d1efddd1210a265160286b4ad950d4a41e39ae0657ccf02"
+    },
+    {
+      "id": "record-invalid-timestamp-recorded-at",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-timestamp-recorded-at.json",
+      "sha256": "sha256:2fd999e6a3cc551ab3eb4c9700421b22b03db7d5bbad96c73bf134b407341ead"
+    },
+    {
+      "id": "record-invalid-timestamp-second-60",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-timestamp-second-60.json",
+      "sha256": "sha256:1f0aa63217a040666ac648d7e0944754b70e12d60fc3f2ae321be82201637803"
+    },
+    {
+      "id": "record-invalid-timestamp-signed-at",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-invalid-timestamp-signed-at.json",
+      "sha256": "sha256:f5e9124e51c8bc1fa1ad1920302a7568caa2e5a514ddf3b799739af597f1b0e7"
+    },
+    {
+      "id": "record-key-outside-validity-expired",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-key-outside-validity-expired.json",
+      "sha256": "sha256:927e40c228c94714dba4970bf35ab16d90fa387a9174af61929d3aab22180102"
+    },
+    {
+      "id": "record-key-outside-validity-not-yet-valid",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-key-outside-validity-not-yet-valid.json",
+      "sha256": "sha256:c6d4a7afd6ecfd7c28ecb738b0d2886e8817e0340df2e677b6ec019036443568"
+    },
+    {
+      "id": "record-limit-exceeded-depth-257",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-limit-exceeded-depth-257.json",
+      "sha256": "sha256:68800e566ed6859275adca79f48b5d4f5e2442bc059cbe154d7ec80dad4bdf55"
+    },
+    {
+      "id": "record-lone-surrogate-description",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-lone-surrogate-description.json",
+      "sha256": "sha256:c147918ea7f687c4dce3a917784f3f844f053dd6df9fe349b219122a3b98ecee"
+    },
+    {
+      "id": "record-malformed-signature-empty",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-malformed-signature-empty.json",
+      "sha256": "sha256:026ab62f0f063a9efbba93d5d333954753cf049df73ed3fad83f23e7833d3b53"
+    },
+    {
+      "id": "record-malformed-signature-padding",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-malformed-signature-padding.json",
+      "sha256": "sha256:29fbcac297f518edda6e47838539f2f8c8d203863d998822ae0df8f8048fdd8e"
+    },
+    {
+      "id": "record-malformed-signature-short",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-malformed-signature-short.json",
+      "sha256": "sha256:fdc0a6253b85c1c04e71c05b682a86e5f5f08c188a2d5e98206093d108b4807d"
+    },
+    {
+      "id": "record-malformed-signature-standard-alphabet",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-malformed-signature-standard-alphabet.json",
+      "sha256": "sha256:9be5335a8ac8e2b0a1f8167fcfecefc58027029de9a75ee1eb37c9d876df980a"
+    },
+    {
+      "id": "record-malformed-signature-trailing-bits",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-malformed-signature-trailing-bits.json",
+      "sha256": "sha256:a87676872177e4c698ac39b5371da4219135433a66f65b557918dbed8d965fab"
+    },
+    {
+      "id": "record-missing-field-before-unknown",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-missing-field-before-unknown.json",
+      "sha256": "sha256:1cddc4ea3bc750883fbbd36ec3f8a4d2489c1886ae9a13260bf3273e2a43e7b1"
+    },
+    {
+      "id": "record-missing-field-input-refs",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-missing-field-input-refs.json",
+      "sha256": "sha256:58219e7372686504b22ecb98e17cacc4dbe14462b31fa4db14dd8adae2c383bf"
+    },
+    {
+      "id": "record-missing-field-iteration-loop-id-missing",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-missing-field-iteration-loop-id-missing.json",
+      "sha256": "sha256:3786e9241088a90e6c1dde7625f834802851cadb48e535718278951ae11fb5a5"
+    },
+    {
+      "id": "record-missing-field-iteration-number-missing",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-missing-field-iteration-number-missing.json",
+      "sha256": "sha256:ef9589eaf50ffec5f7e623e3595243ed3ace41eae7f9e50fac7491baa669fc9a"
+    },
+    {
+      "id": "record-missing-field-key-id",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-missing-field-key-id.json",
+      "sha256": "sha256:76c8f817162e87a767f8d51858bff6d723abf9c83769c0332ce5b932af42d5dc"
+    },
+    {
+      "id": "record-missing-field-producer-version",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-missing-field-producer-version.json",
+      "sha256": "sha256:7b8a8740824fa744a238aea7792947822eba5e39c460280e742506b11a1e92e5"
+    },
+    {
+      "id": "record-missing-field-retroactive-no-recorded-at",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-missing-field-retroactive-no-recorded-at.json",
+      "sha256": "sha256:c147ba20344f5a65ded01b837ed1f82d2ce5d052509d4361d5a8e5f09f08d485"
+    },
+    {
+      "id": "record-missing-field-transition-before-invalid",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-missing-field-transition-before-invalid.json",
+      "sha256": "sha256:32526879950cd1aa92d26d01ac8dc1476ce81cbef318109adb38e0b83bf950a2"
+    },
+    {
+      "id": "record-missing-field-transition-from-missing",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-missing-field-transition-from-missing.json",
+      "sha256": "sha256:9c585269b74fcb9e5b1072dfcad314942cf44f9b141209537d4faf46c56e6736"
+    },
+    {
+      "id": "record-missing-field-transition-subject-id-missing",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-missing-field-transition-subject-id-missing.json",
+      "sha256": "sha256:d32d8a3f619c323945eb8a6e15491358413fd5b47b30ff791eeb2058469654f6"
+    },
+    {
+      "id": "record-missing-field-transition-subject-type-missing",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-missing-field-transition-subject-type-missing.json",
+      "sha256": "sha256:46ddd50047628247e68b6d3b31023805a819c6d72379c5cfe563ebaad2310841"
+    },
+    {
+      "id": "record-missing-field-transition-to-missing",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-missing-field-transition-to-missing.json",
+      "sha256": "sha256:449f2fb41cceef6a49350a37a6b580b0d97bcec796a26281388228ed240cfac6"
+    },
+    {
+      "id": "record-number-not-finite-overflow",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-number-not-finite-overflow.json",
+      "sha256": "sha256:0db0d5db57d6bcb3301d797b9ae919314fc3a6d2a1c9528887199778fd1104c8"
+    },
+    {
+      "id": "record-number-not-finite-temperature-nan",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-number-not-finite-temperature-nan.json",
+      "sha256": "sha256:689b7a8e9809edb8dabcbabdb1ba7fb5ece8217310166f0564d2c49c5e7838f2"
+    },
+    {
+      "id": "record-parameters-hash-mismatch-absent-parameters",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-parameters-hash-mismatch-absent-parameters.json",
+      "sha256": "sha256:47d7db3d55cef48b5d596ef8b8390ad802a0212ad51db51cd36cfef1a32ac262"
+    },
+    {
+      "id": "record-parameters-hash-mismatch-temperature",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-parameters-hash-mismatch-temperature.json",
+      "sha256": "sha256:5aa5d9aef2848c1d2b1d379498de5fae6ead8f06b838e41bbb237f59ae785646"
+    },
+    {
+      "id": "record-profile-not-accepted-profile-chained-only-signature-required",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-profile-not-accepted-profile-chained-only-signature-required.json",
+      "sha256": "sha256:c13d9f3e96a74b498e99ad487e2ed6a91ec17611a46e7b28d2bf084d9d63fed8"
+    },
+    {
+      "id": "record-record-hash-mismatch-content-hash",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-record-hash-mismatch-content-hash.json",
+      "sha256": "sha256:8d65eb875d5069b71ee9ef57b40309b7fd77f3339e5567846bb929488a7950ee"
+    },
+    {
+      "id": "record-record-hash-mismatch-context",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-record-hash-mismatch-context.json",
+      "sha256": "sha256:7856efab20cc3e7992bf3d16d08dd25fe98c3b1fd8b292a32dbcbabc2cbeb2f7"
+    },
+    {
+      "id": "record-record-hash-mismatch-extensions",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-record-hash-mismatch-extensions.json",
+      "sha256": "sha256:be6f2dd4fab83c1d14a2bd16774442c4c9762a83789a2dff5236349820b42621"
+    },
+    {
+      "id": "record-record-hash-mismatch-input-hash",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-record-hash-mismatch-input-hash.json",
+      "sha256": "sha256:7ffa6a2c817c219fcbeb118a0575ee5dc8f4347e5aca11183adec71fa89fa100"
+    },
+    {
+      "id": "record-record-hash-mismatch-producer-id",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-record-hash-mismatch-producer-id.json",
+      "sha256": "sha256:3356ef955685569c4cf1f04289f3856f1486a3b3ef832abbe540aff50e7ddc2a"
+    },
+    {
+      "id": "record-record-hash-mismatch-record-id",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-record-hash-mismatch-record-id.json",
+      "sha256": "sha256:a1e4f4129dd8ffc63cefda67cf5973ad38b3463d7c1e24ae5797d5ef80e650c0"
+    },
+    {
+      "id": "record-record-hash-mismatch-timestamp",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-record-hash-mismatch-timestamp.json",
+      "sha256": "sha256:af1a1d7e349e1b312c4ebe4e280975613d20f5a5c7348341c7a3bd007b734e45"
+    },
+    {
+      "id": "record-signature-invalid-bit-flip",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-signature-invalid-bit-flip.json",
+      "sha256": "sha256:ba50dda66dc91ab9799158d4cd32d5eeb1561517cc9233510be8367d096a69f3"
+    },
+    {
+      "id": "record-signature-invalid-mixed-order",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-signature-invalid-mixed-order.json",
+      "sha256": "sha256:e5d7cb8f62619253256e4d4410aceeb53b7262f21cc42daf371144b68499a254"
+    },
+    {
+      "id": "record-signature-invalid-non-canonical-r",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-signature-invalid-non-canonical-r.json",
+      "sha256": "sha256:7708dbb95cd36b3c2733dd0317c57a1e30ee1cc2d0af0b9f715b193f2a16a481"
+    },
+    {
+      "id": "record-signature-invalid-s-plus-l",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-signature-invalid-s-plus-l.json",
+      "sha256": "sha256:0d8bba86dbfb9cf18c4ecd33fa454b3ef0ab42f6ff0f68c4e867d9e580669117"
+    },
+    {
+      "id": "record-signature-invalid-signed-at-changed",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-signature-invalid-signed-at-changed.json",
+      "sha256": "sha256:8ac58113477380826e00ec5e39fbc72e15696f55e1759cd4bde98afb69d02aeb"
+    },
+    {
+      "id": "record-signature-invalid-small-order-r",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-signature-invalid-small-order-r.json",
+      "sha256": "sha256:3fdbc5e92e3e74d35008de0022716f1ca3912aac90ca2dcaaaff8c5b4ea31bbd"
+    },
+    {
+      "id": "record-signature-invalid-stale-after-rehash",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-signature-invalid-stale-after-rehash.json",
+      "sha256": "sha256:974dfa48f3f39cf3f6b280c17a343fec00d452188bc2836d6dc9e75949c7acd6"
+    },
+    {
+      "id": "record-signature-invalid-with-timestamp-token",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-signature-invalid-with-timestamp-token.json",
+      "sha256": "sha256:387fed67b6fd2232fe5e4e8b8cc68cf02c1e621fe740f0963dee6a5f247df883"
+    },
+    {
+      "id": "record-signature-invalid-wrong-key",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-signature-invalid-wrong-key.json",
+      "sha256": "sha256:0de767dc0ee63be53609a71ec3c3b2af28a4c2f5278554b4d112479f809498b2"
+    },
+    {
+      "id": "record-signature-missing-profile-signed-stripped",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-signature-missing-profile-signed-stripped.json",
+      "sha256": "sha256:92096fd22770663ce814936b87cee8a116645d38d9d35712b84f2a666dcc6d25"
+    },
+    {
+      "id": "record-signature-missing-unsigned",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-signature-missing-unsigned.json",
+      "sha256": "sha256:95de45c08f897662d49bcfb1633daaa65989694f5ef0a3fe6c127ea40a44c5f1"
+    },
+    {
+      "id": "record-signer-mismatch-swapped",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-signer-mismatch-swapped.json",
+      "sha256": "sha256:fc5db67b792fbd4232a6bd60bd16153b6046a651cb8168110afcf3d5fea52bba"
+    },
+    {
+      "id": "record-unknown-field-certificate-chain",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unknown-field-certificate-chain.json",
+      "sha256": "sha256:80607fb43dae6896bd146379ee0d24f497292e240d4ce76ea7be9e9493a4a69c"
+    },
+    {
+      "id": "record-unknown-field-document-order",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unknown-field-document-order.json",
+      "sha256": "sha256:a640eca5bf634c08363111fc6139d2dd8522ba9a821e1d8d9eae2e0eae8f74fc"
+    },
+    {
+      "id": "record-unknown-field-iteration-unknown-member",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unknown-field-iteration-unknown-member.json",
+      "sha256": "sha256:e9ff58839f19da257a8f28ba2ebb5f1b42c613b2dc101324e53b5df8a1e53d53"
+    },
+    {
+      "id": "record-unknown-field-parent-hashes",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unknown-field-parent-hashes.json",
+      "sha256": "sha256:31c5c3f78988c56fb301934f525bcb9557b5ff2b72a9e21eed8d12a8140ef628"
+    },
+    {
+      "id": "record-unknown-field-profile-unknown-member",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unknown-field-profile-unknown-member.json",
+      "sha256": "sha256:8ae1bf499d6a2adb127611c6860e6542ba66d36af965568584c0086321163e37"
+    },
+    {
+      "id": "record-unknown-field-retroactive-extra",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unknown-field-retroactive-extra.json",
+      "sha256": "sha256:1082915bf96765eae7eefd1223b5556e276289584bc782a182a7535b99ba6c13"
+    },
+    {
+      "id": "record-unknown-field-transition-actor",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unknown-field-transition-actor.json",
+      "sha256": "sha256:c833ac6d31ba179c7fab60d3f19209dee42b37618e55a87892adebd9c8dc7827"
+    },
+    {
+      "id": "record-unknown-key-forgery-small-order-untrusted",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unknown-key-forgery-small-order-untrusted.json",
+      "sha256": "sha256:6886f47b08b3db2c690093e0522d989ab26016094b807fcf5745b91d9f86534d"
+    },
+    {
+      "id": "record-unknown-key-no-trust-store",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unknown-key-no-trust-store.json",
+      "sha256": "sha256:24995563deff058246e0391e215460efa92151d3121843ead477e57097d8f537"
+    },
+    {
+      "id": "record-unknown-key-not-in-file",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unknown-key-not-in-file.json",
+      "sha256": "sha256:c09929e4aa280b6f0d5fac21c99a9a345cc12e62370baa4e3c1aa2571ed1630b"
+    },
+    {
+      "id": "record-unsupported-algorithm-ecdsa-p256",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unsupported-algorithm-ecdsa-p256.json",
+      "sha256": "sha256:8c3958ee7204798d691906637bb3ea979e84b237e8aedb5f634cd529ec8d79fc"
+    },
+    {
+      "id": "record-unsupported-algorithm-ed25519",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unsupported-algorithm-ed25519.json",
+      "sha256": "sha256:43b58189e31823eb0163304ea4cdaf1874062a3832a8634f73f237776a067ad9"
+    },
+    {
+      "id": "record-unsupported-algorithm-ml-dsa-65",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unsupported-algorithm-ml-dsa-65.json",
+      "sha256": "sha256:ff435f608622da476605dd5825c34e5b12be0cf773962d3369effa34c7d7ef52"
+    },
+    {
+      "id": "record-unsupported-version-number",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unsupported-version-number.json",
+      "sha256": "sha256:e6a8d0baf3ad4cd13f2bf779f55735a9a62cdc56bf6e152f141bef07d1534c41"
+    },
+    {
+      "id": "record-unsupported-version-v01",
+      "kind": "record",
+      "polarity": "negative",
+      "path": "record/negative/record-unsupported-version-v01.json",
+      "sha256": "sha256:239327d258d1ef32e7bc5481bab6cdfe53c1d0731a963d08e69d4648ee643074"
+    },
+    {
+      "id": "record-valid-binary-content",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-binary-content.json",
+      "sha256": "sha256:677e1551475c4712d95b3ed17f04a297a42a4a914fb73b0b8b6f5d31905fbcb8"
+    },
+    {
+      "id": "record-valid-context-full",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-context-full.json",
+      "sha256": "sha256:1d25d051e497ecbf588443f02770306f42c1c0c16b6b383657b18df7b558f979"
+    },
+    {
+      "id": "record-valid-depth-256",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-depth-256.json",
+      "sha256": "sha256:7f90bdb5ae4be7c2cea159e3a7403b2e736ce81d3006f2d4a52e1dc1670aeffe"
+    },
+    {
+      "id": "record-valid-empty-content",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-empty-content.json",
+      "sha256": "sha256:0734cacd9b6f8e28bc9bd08cc18ec74d30432ad1f7d8f712af6a16e52595fa3c"
+    },
+    {
+      "id": "record-valid-escaped-member-name",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-escaped-member-name.json",
+      "sha256": "sha256:259039b830065c72d0d688e33985b3c0e6c693a0675e376f2d43337a94d77827"
+    },
+    {
+      "id": "record-valid-example-a-content",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-example-a-content.json",
+      "sha256": "sha256:e6ea4a220f9b8f22ca0778fd464fb3f9cbdad4d4f62f678e91008319d46c193b"
+    },
+    {
+      "id": "record-valid-example-a",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-example-a.json",
+      "sha256": "sha256:f33e4e475bd712f37a5190f9467edeb7b7944ecb787e63e8ce8d2a03e3aa7058"
+    },
+    {
+      "id": "record-valid-example-b-reordered",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-example-b-reordered.json",
+      "sha256": "sha256:fb53fed35784d28eed5a9c1f964ff1b0d765e4930c84fe7ed791704e3c33106c"
+    },
+    {
+      "id": "record-valid-example-b",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-example-b.json",
+      "sha256": "sha256:695d07c41976d6f11748448507ad13a8e6923e05194e3daae76035a043fd2b71"
+    },
+    {
+      "id": "record-valid-extension-vocabulary",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-extension-vocabulary.json",
+      "sha256": "sha256:db30d0b32d5b5b3994d2c7cac03b1d6238204146eb94b4049485c22f610275fa"
+    },
+    {
+      "id": "record-valid-generated",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-generated.json",
+      "sha256": "sha256:e03ae840e574ea5bcc25cff5a45d29e8d0b66cca9699870bbe73776ddeaec610"
+    },
+    {
+      "id": "record-valid-hmac-prompt-hashes",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-hmac-prompt-hashes.json",
+      "sha256": "sha256:e7a13bdd5e4e5efabb6c22fb78e9cad8d526a716803b5e9a45383af9ce478ea7"
+    },
+    {
+      "id": "record-valid-iteration-first-pass",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-iteration-first-pass.json",
+      "sha256": "sha256:6da04499a6bf88b8594203e9b36d3d65148dfa84f36b0adb276ee8f46a272e34"
+    },
+    {
+      "id": "record-valid-iteration-integral-float",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-iteration-integral-float.json",
+      "sha256": "sha256:af116f5ade87c31092698979ae25fa23b51c91e5966fda6e03c13703efa607c5"
+    },
+    {
+      "id": "record-valid-key-without-signer-id",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-key-without-signer-id.json",
+      "sha256": "sha256:c305330af322a437d70a174dfb85efea2948b23623cbbde5b0107bc3d4b6665c"
+    },
+    {
+      "id": "record-valid-leap-day",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-leap-day.json",
+      "sha256": "sha256:2b6df230585e8ae616abbff7076c09ae306d1954eedeea8bc6d534249d03da06"
+    },
+    {
+      "id": "record-valid-lifecycle-advertise",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-lifecycle-advertise.json",
+      "sha256": "sha256:76edff97caf9e43b838980b44549760314272f287d3831660c123714b2308389"
+    },
+    {
+      "id": "record-valid-lifecycle-attach",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-lifecycle-attach.json",
+      "sha256": "sha256:d616a1c15b525f5c4897cfc507b246d79404146e465b3e77fbbb7113e940cc0e"
+    },
+    {
+      "id": "record-valid-lifecycle-create",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-lifecycle-create.json",
+      "sha256": "sha256:fc3ac61a6408e76055fef3b48dccc2460a2965d07b5ed127ba5514f5640fca0c"
+    },
+    {
+      "id": "record-valid-lifecycle-delete",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-lifecycle-delete.json",
+      "sha256": "sha256:5e81c45fd15ffd2fbca2b4613bc8f9864d934d1f9712e0143de2c0c6755c3ee0"
+    },
+    {
+      "id": "record-valid-lifecycle-deny",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-lifecycle-deny.json",
+      "sha256": "sha256:b6ba9fad2609e265b4e51a698121c547c9b127b06332ee7336521c44f4c7ba61"
+    },
+    {
+      "id": "record-valid-lifecycle-evict",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-lifecycle-evict.json",
+      "sha256": "sha256:1c8530fb52f68af8f1b72d131b3479083eadef30db68e23171240420698f8656"
+    },
+    {
+      "id": "record-valid-lifecycle-expire",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-lifecycle-expire.json",
+      "sha256": "sha256:5cafea9353a5127c963e6d46ff3343b8518b09b84f94b8d96b5eee8b9ffed53f"
+    },
+    {
+      "id": "record-valid-lifecycle-provision",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-lifecycle-provision.json",
+      "sha256": "sha256:daf0b29f35ce070150e4c8ec1cf81358cced7b01cd74665e93ae9e025891d6e0"
+    },
+    {
+      "id": "record-valid-lifecycle-retain",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-lifecycle-retain.json",
+      "sha256": "sha256:52e7a149e66be1b05dd24b72317226435866b71e5a13893ce0e4e81b73923b2b"
+    },
+    {
+      "id": "record-valid-lifecycle-revoke",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-lifecycle-revoke.json",
+      "sha256": "sha256:61df1e9beb44fc8ed1d0df0fd20ed0e90d4582f61166334360acdb36bf03a102"
+    },
+    {
+      "id": "record-valid-lifecycle-transition",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-lifecycle-transition.json",
+      "sha256": "sha256:8025c8649ca4fe4cf90c871cc1b8c19424bbc105d3fa53a0507287564e964596"
+    },
+    {
+      "id": "record-valid-lifecycle-update",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-lifecycle-update.json",
+      "sha256": "sha256:afdc78193754778d023ccc30d30e321eb12df37188867b2249453d861aa80b79"
+    },
+    {
+      "id": "record-valid-many-inputs",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-many-inputs.json",
+      "sha256": "sha256:dd2d6eb8e3742a97c771d7c680c3e736b05d8b3553222669aa29640417971f12"
+    },
+    {
+      "id": "record-valid-non-ascii",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-non-ascii.json",
+      "sha256": "sha256:e17f7eab2d7fd3a07b3a4367c5e5e6c7db04e19535c1a49cc82a947c42be2b4d"
+    },
+    {
+      "id": "record-valid-parameters-absent",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-parameters-absent.json",
+      "sha256": "sha256:ed853bfdceb0661cd0b07f3c1a9d6aa1a583db1e8a8009090f8054d0efc7b639"
+    },
+    {
+      "id": "record-valid-parameters-empty",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-parameters-empty.json",
+      "sha256": "sha256:16c5b70d6e64000c515ab907fafcc73737c59cc9a374511d261604e90d532318"
+    },
+    {
+      "id": "record-valid-parameters-full",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-parameters-full.json",
+      "sha256": "sha256:c995bdeb4dfba486ade4707ce0c8b17819080d67e1280e1e0624a7897b58c50e"
+    },
+    {
+      "id": "record-valid-producer-agent",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-producer-agent.json",
+      "sha256": "sha256:9a2a257d9596cc11ef74fb2440ec8b5eb096cc3ea7e6a6826c62a9c2c5568626"
+    },
+    {
+      "id": "record-valid-producer-external-llm",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-producer-external-llm.json",
+      "sha256": "sha256:bebb27d9970056b5a56135c877629cf9f3c1f6d2cd1bf29545cedfb57c61cbed"
+    },
+    {
+      "id": "record-valid-producer-human",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-producer-human.json",
+      "sha256": "sha256:5cad41f0c7dd24cf3df55fc5cb6d65487f43645266c95d0a19dbfa21a263e42e"
+    },
+    {
+      "id": "record-valid-producer-orchestrator",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-producer-orchestrator.json",
+      "sha256": "sha256:0aab8bc5db323bfee49e3382bfedf4c1a2fa2d0a226448bd1ee38aa561f147c7"
+    },
+    {
+      "id": "record-valid-producer-tool",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-producer-tool.json",
+      "sha256": "sha256:6f510fbcef176db9732500e9f468d62c63afe126761e956409a814e4eb41583b"
+    },
+    {
+      "id": "record-valid-producer-x-acme-bot",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-producer-x-acme-bot.json",
+      "sha256": "sha256:13b775f5f344d528d13673b175a50d7e0f0a492e298383fbbe50cd2f21c25cb2"
+    },
+    {
+      "id": "record-valid-profile-chained-only",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-profile-chained-only.json",
+      "sha256": "sha256:0be2729682d93a3eed4e9a43f588a2a94cfe0db3bde6cb0b068a712bcfa6b082"
+    },
+    {
+      "id": "record-valid-profile-digest-only-content-supplied",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-profile-digest-only-content-supplied.json",
+      "sha256": "sha256:08a8fd616a4fcf61dacf7faecd480fbaa125f075f8d0c903e0d6a262cd2711d2"
+    },
+    {
+      "id": "record-valid-profile-digest-only-withheld",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-profile-digest-only-withheld.json",
+      "sha256": "sha256:203e3cafb4b425320913547875a526d9d4c8c7f8095d36113e839936d342d7a8"
+    },
+    {
+      "id": "record-valid-profile-full-content",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-profile-full-content.json",
+      "sha256": "sha256:66822612e7a62ad3d2c9f76f542ceb48cfa3aebfc19ac3f162cc0a89e4192cf6"
+    },
+    {
+      "id": "record-valid-profile-signed-declared",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-profile-signed-declared.json",
+      "sha256": "sha256:e9367cedcb7ed25c2daee200b0713569d6300dd954c8ee26da01038c34b6caf0"
+    },
+    {
+      "id": "record-valid-relations-explicit-derived-from",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-relations-explicit-derived-from.json",
+      "sha256": "sha256:b4547b9b6b7d6f1222f3637af019b88d8f3b97af8fef43f743391410a6364e1d"
+    },
+    {
+      "id": "record-valid-relations-extension-value",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-relations-extension-value.json",
+      "sha256": "sha256:d33ce4956e440cd025ec586f6a26881e992b6534547f99a183e721c03739fd21"
+    },
+    {
+      "id": "record-valid-relations-loop-iteration",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-relations-loop-iteration.json",
+      "sha256": "sha256:bf731952c7a2004fb5f7f816bf1fb3759de9a364c3fcdd89787fad79f0c98cca"
+    },
+    {
+      "id": "record-valid-require-signature",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-require-signature.json",
+      "sha256": "sha256:8efc64e064cc99fea46a4f7b513b8f8300f306965892c3cf222f00fc6d2a1758"
+    },
+    {
+      "id": "record-valid-retroactive",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-retroactive.json",
+      "sha256": "sha256:300499fd8041113b32a73429b8a0dbf82ab52bb2a45cac0d4123df77ee414107"
+    },
+    {
+      "id": "record-valid-root-no-inputs",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-root-no-inputs.json",
+      "sha256": "sha256:54086afbc64e30f07d68a6aaaf2b4e612786815069946dcffc74af8da07333f4"
+    },
+    {
+      "id": "record-valid-second-key",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-second-key.json",
+      "sha256": "sha256:a0484573e3c66f6ff564904915c3d99c1703cfc797ccab9d3980ca20579c0f80"
+    },
+    {
+      "id": "record-valid-sha256-prompt-hashes",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-sha256-prompt-hashes.json",
+      "sha256": "sha256:0e92af70d86b9c3d23ac4528b25532146978113992b04f87031c60ced557d089"
+    },
+    {
+      "id": "record-valid-temperature-one-point-zero",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-temperature-one-point-zero.json",
+      "sha256": "sha256:1f950129917162b2b0cba0d5fafd212a211b8f571063b0f1499cefbb51c9f756"
+    },
+    {
+      "id": "record-valid-timestamp-token-200",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-timestamp-token-200.json",
+      "sha256": "sha256:ec102faa6bfa216ff48f223e5e5992d53ab90b7428704e4c7fb571f65b8ca9ba"
+    },
+    {
+      "id": "record-valid-timestamp-token-64",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-timestamp-token-64.json",
+      "sha256": "sha256:c9d84669eeeebdfdf0bb4980d4b01c1f41a67af23df66218011fda09ec6e357d"
+    },
+    {
+      "id": "record-valid-transition-lease-grant",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-transition-lease-grant.json",
+      "sha256": "sha256:98bcc55bfcf907e7d70a5aaf2f1a7c0ae6b0a960520964f37ec3ed7acebfe6b8"
+    },
+    {
+      "id": "record-valid-transition-lease-release",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-transition-lease-release.json",
+      "sha256": "sha256:bc74aa2382404c83528f4c04324d245648e14e59b8c11405f02a7efb6c2973c8"
+    },
+    {
+      "id": "record-valid-transition-lease-renew",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-transition-lease-renew.json",
+      "sha256": "sha256:cd49e5d9fe146775f6c42db17291c36e20d2d6026b47cc3338bbbab2c0f2340c"
+    },
+    {
+      "id": "record-valid-transition-sequence-integral-float",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-transition-sequence-integral-float.json",
+      "sha256": "sha256:17f3d4bceed0d67939892076fe8113471c64568a10f6407852e9c8766ef68765"
+    },
+    {
+      "id": "record-valid-transition-unresolved-previous",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-transition-unresolved-previous.json",
+      "sha256": "sha256:e0666332eb2c96a6b5e209b39d8a08886c12c344a97a745601064ede4f7a7c03"
+    },
+    {
+      "id": "record-valid-transition-vocabulary-subject",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-transition-vocabulary-subject.json",
+      "sha256": "sha256:022ab3062c03638181cbc74ea6b35bdc78ad25de6aefac39e324ad068ab00b28"
+    },
+    {
+      "id": "record-valid-transition-with-unknown-extension",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-transition-with-unknown-extension.json",
+      "sha256": "sha256:864fa7eaf8fd907962900ff846e92817ce66a1a7e283ed297010a21e8645bf48"
+    },
+    {
+      "id": "record-valid-unknown-extensions-warn",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-unknown-extensions-warn.json",
+      "sha256": "sha256:9a83cbc584a9c00d15d615ea614981c5b05fc4f86e15325786cfdadf6254a470"
+    },
+    {
+      "id": "record-valid-unsigned-no-trust",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-unsigned-no-trust.json",
+      "sha256": "sha256:d2ffff8c80f0bf35fb04b2992b47c897c623d232ce86d309700fe0db2121f49e"
+    },
+    {
+      "id": "record-valid-unsigned-with-trust",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-unsigned-with-trust.json",
+      "sha256": "sha256:0892719a90fa3a28f16b29cec321fb1072c81870a922b034843a1e16715912f4"
+    },
+    {
+      "id": "record-valid-validity-inclusive",
+      "kind": "record",
+      "polarity": "positive",
+      "path": "record/positive/record-valid-validity-inclusive.json",
+      "sha256": "sha256:511193a2678e813b522dd482b06538a350569e6090bb40baba63d7ec744c2ee1"
+    }
+  ]
+}

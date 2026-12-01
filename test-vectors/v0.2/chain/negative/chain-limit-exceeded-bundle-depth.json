@@ -1,0 +1,27 @@
+{
+  "id": "chain-limit-exceeded-bundle-depth",
+  "description": "record of depth 255 inside a bundle exceeds 256",
+  "bundle": {
+    "utf8": "{\"bundle_version\":\"0.2\",\"subject\":{\"name\":\"artifact.txt\",\"content_hash\":\"sha256:8b3a3c4c3bdf6299051994d245257251e7e3e0a4de72eb9b5fe635763d854891\"},\"records\":[{\"cpl_version\":\"0.2\",\"record_id\":\"cpl:00000385-0000-4000-8000-000000000385\",\"timestamp_utc\":\"2026-03-01T12:00:00.000Z\",\"origin\":{\"producer_type\":\"local_llm\",\"producer_id\":\"ollama:qwen3:30b\",\"producer_version\":\"q4_k_m\",\"execution_environment\":\"local\"},\"input_refs\":[{\"ref_type\":\"user_input\",\"ref_id\":\"request:901\",\"hash\":\"sha256:4c1ad28b250bb106f27312e556cc0e9965ba4ad896332d2b0bd387fff7f7957e\"}],\"transformation\":{\"operation\":\"generate\",\"parameters\":{\"temperature\":0.2,\"max_tokens\":512},\"parameters_hash\":\"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"},\"integrity\":{\"content_hash\":\"sha256:8b3a3c4c3bdf6299051994d245257251e7e3e0a4de72eb9b5fe635763d854891\",\"record_hash\":\"sha256:d6de3bc58f66d34e40a43e5c76aff65d9690674a5a49d05dcfc8e6b46ad059a2\",\"signature\":{\"algorithm\":\"ed25519\",\"key_id\":\"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\"signer_id\":\"example-signer\",\"signed_at\":\"2026-03-01T12:00:00.500Z\",\"value\":\"3u29nNiF8Inbm6ZkfLR6kIx5NVI2Or8BWLvX7ts5F2g9F27uCQ6nBsbd1wXIRu-inVO5LrcOv8OdfPu3_9G0BQ\"}},\"extensions\":{\"x-acme-deep\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}}]}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  },\n  {\n    \"key_id\": \"ed25519:OfcT0KZEJT8EUpQhufUbmwiXnQgpWVnE85kO5hf1E58\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"PUAXw-hDiVqStwqnTRt-vJyYLM8uxJaMwM1V8Sr0Zgw\",\n    \"signer_id\": \"second-signer\"\n  }\n]\n"
+  },
+  "artifact": null,
+  "limits": null,
+  "expected": {
+    "valid": false,
+    "error_code": "limit_exceeded",
+    "error_path": "",
+    "records": [],
+    "retroactive_records": [],
+    "artifact_checked": false,
+    "limits": {
+      "max_bundle_bytes": 268435456,
+      "max_records": 100000,
+      "max_record_bytes": 1048576,
+      "max_input_refs": 1024,
+      "max_nesting_depth": 256
+    }
+  }
+}

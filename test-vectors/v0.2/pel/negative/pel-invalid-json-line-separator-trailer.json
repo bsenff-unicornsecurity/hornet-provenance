@@ -1,0 +1,11 @@
+{
+  "id": "pel-invalid-json-line-separator-trailer",
+  "description": "A trailing LINE SEPARATOR (U+2028) after the text is not JSON whitespace.",
+  "input": {
+    "utf8": "1 \u2028"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "invalid_json"
+  }
+}

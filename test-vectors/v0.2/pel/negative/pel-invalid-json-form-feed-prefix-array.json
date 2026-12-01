@@ -1,0 +1,11 @@
+{
+  "id": "pel-invalid-json-form-feed-prefix-array",
+  "description": "A form feed (U+000C) before an array, no byte order mark.",
+  "input": {
+    "utf8": "\f[1]"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "invalid_json"
+  }
+}

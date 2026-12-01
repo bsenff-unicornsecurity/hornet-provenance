@@ -1,0 +1,11 @@
+{
+  "id": "pel-invalid-json-utf8-surrogate",
+  "description": "UTF-8 bytes of a surrogate code point (CESU-8) are not valid UTF-8.",
+  "input": {
+    "base64": "7aCA"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "invalid_json"
+  }
+}

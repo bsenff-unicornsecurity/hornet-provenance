@@ -1,0 +1,21 @@
+{
+  "id": "record-valid-extension-vocabulary",
+  "description": "extension operation and ref_type; same ref_id, other types",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:00000014-0000-4000-8000-000000000014\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"local_llm\",\n    \"producer_id\": \"ollama:qwen3:30b\",\n    \"producer_version\": \"q4_k_m\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"document\",\n      \"ref_id\": \"same-id\",\n      \"hash\": \"sha256:43cc23fa52b87b4cc1d02b5b114154151d6adddb17c9fddc06b027fa99e24008\"\n    },\n    {\n      \"ref_type\": \"x-acme-ref\",\n      \"ref_id\": \"same-id\",\n      \"hash\": \"sha256:59e2301b6f7b7b223cc45eef70e8338dfc979a0efea743fdc8c28c0e857f9eef\"\n    },\n    {\n      \"ref_type\": \"attestation\",\n      \"ref_id\": \"same-id\",\n      \"hash\": \"sha256:813a89a296973e35545cfa74fe3efd172a7d19443c97c625d699e9737229b0a2\"\n    },\n    {\n      \"ref_type\": \"artifact\",\n      \"ref_id\": \"same-id\",\n      \"hash\": \"sha256:c7c5c1d70c5dec4416ab6158afd0b223ef40c29b1dc1f97ed9428b94d4cadb1c\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"x-acme-op\",\n    \"parameters\": {\n      \"temperature\": 0.2,\n      \"max_tokens\": 512\n    },\n    \"parameters_hash\": \"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:abdc6c5e65b93b90a7aa9c4d1ec01517348c61231441f7b479a3612982dc70e2\",\n    \"record_hash\": \"sha256:8e9abd0bb3ba46d071a65075fd313bfa39008aefb5fc5fb200158394e73e87f6\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"example-signer\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"BcuMAdGxuSo8v6Mi17Oe6hgFrPn5cqGyTe0jXMMB9SFfq8vSg4vHNJNjtvHSZVMPYjVcfx2xqwfJaikNAOpGBw\"\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": true,
+    "error_code": null,
+    "error_path": null,
+    "record_hash": "sha256:8e9abd0bb3ba46d071a65075fd313bfa39008aefb5fc5fb200158394e73e87f6",
+    "signed": true,
+    "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+    "warnings": []
+  }
+}

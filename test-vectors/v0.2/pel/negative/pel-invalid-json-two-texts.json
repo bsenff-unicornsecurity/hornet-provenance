@@ -1,0 +1,11 @@
+{
+  "id": "pel-invalid-json-two-texts",
+  "description": "Two JSON texts are not exactly one.",
+  "input": {
+    "utf8": "[] []"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "invalid_json"
+  }
+}

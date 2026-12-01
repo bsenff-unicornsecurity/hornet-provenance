@@ -1,0 +1,11 @@
+{
+  "id": "pel-invalid-json-bom",
+  "description": "A document beginning with a byte order mark.",
+  "input": {
+    "utf8": "\ufeff[]"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "invalid_json"
+  }
+}

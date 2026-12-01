@@ -1,0 +1,11 @@
+{
+  "id": "pel-lone-surrogate-low",
+  "description": "A lone low-surrogate escape.",
+  "input": {
+    "utf8": "{\"x\":\"\\udfff\"}"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "lone_surrogate"
+  }
+}

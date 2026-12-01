@@ -1,0 +1,11 @@
+{
+  "id": "pel-duplicate-key-nested",
+  "description": "Duplicate keys in a nested object.",
+  "input": {
+    "utf8": "{\"a\":{\"b\":1,\"b\":2}}"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "duplicate_key"
+  }
+}

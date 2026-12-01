@@ -1,0 +1,21 @@
+{
+  "id": "record-valid-parameters-full",
+  "description": "every parameters member, boundary values",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:00000015-0000-4000-8000-000000000015\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"local_llm\",\n    \"producer_id\": \"ollama:qwen3:30b\",\n    \"producer_version\": \"q4_k_m\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"user_input\",\n      \"ref_id\": \"request:21\",\n      \"hash\": \"sha256:342001e3831d632ac27d20edbfa329b2a337f7321a605120912ea79ab99b7993\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"generate\",\n    \"parameters\": {\n      \"temperature\": 2,\n      \"top_p\": 0,\n      \"top_k\": 0,\n      \"max_tokens\": 1,\n      \"seed\": -9007199254740991,\n      \"stop_sequences\": [\n        \"\\n\\n\",\n        \"\u00e9\"\n      ],\n      \"provider_specific\": {\n        \"\u20ac\": [\n          1e+21,\n          5e-324,\n          -0.0\n        ],\n        \"nested\": {\n          \"b\": null,\n          \"a\": true\n        }\n      }\n    },\n    \"parameters_hash\": \"sha256:e406606c3f59def318db897576c2ae9eda5bf3b40b5499d6b243a6e501694e95\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:fd57ad4d84db38f3a72fb614b20a30a043b6c6ed2b2a68497dc27b08f17592d7\",\n    \"record_hash\": \"sha256:a1f085c93357408add13eb211812dc619602befd40437ef80097784eb8620820\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"example-signer\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"S9n4_ifgd_nukm22bjLo4fkgH0r8naXcOi_uhW3y7M3DFasD0tbOeLjI1U-vdNT_gEcVkWoLCjiOjiixhHYECg\"\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": true,
+    "error_code": null,
+    "error_path": null,
+    "record_hash": "sha256:a1f085c93357408add13eb211812dc619602befd40437ef80097784eb8620820",
+    "signed": true,
+    "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+    "warnings": []
+  }
+}

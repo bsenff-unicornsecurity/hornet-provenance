@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-shortest-roundtrip",
+  "description": "Shortest digits that round-trip an IEEE-754 double.",
+  "input": {
+    "utf8": "[333333333.33333329]"
+  },
+  "expected": {
+    "canonical_hex": "5b3333333333333333332e333333333333335d",
+    "error_code": null
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "record-valid-transition-lease-renew",
+  "description": "x-hcpl-renew chained to the grant by a cpl_record input",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:0000012e-0000-4000-8000-00000000012e\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"orchestrator\",\n    \"producer_id\": \"lease-broker\",\n    \"producer_version\": \"1.4.0\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"cpl_record\",\n      \"ref_id\": \"cpl:0000012d-0000-4000-8000-00000000012d\",\n      \"hash\": \"sha256:457c8a8fdad26325e9612ba4f074dbb6268529fe8c084fdf7d62cf0e6358a6db\"\n    },\n    {\n      \"ref_type\": \"x-hcpl-lease\",\n      \"ref_id\": \"lease:7f3a\",\n      \"hash\": \"sha256:5fb26872899248c96037f3aae93f21c36b115b3fa8b230c49302b32ff35d929a\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"x-hcpl-renew\",\n    \"description\": \"lease granted\",\n    \"parameters_hash\": \"sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:b515581b13934c09910b59b719100a3c2f8dbd5cc068a63a0cc42434b3fb1d92\",\n    \"record_hash\": \"sha256:f7aa32b6be760d011b6e007c756f787fa8ae8fbdb9a2417668ece138ecfc2825\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"example-signer\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"TGfLfkUWh4URikn7nJ_a4Vk0_buBwNVasItJ-8NUabeXd1wBrkf2Uda6A2TcaSxou4yIkVf0fMrVxFSMQrYLCA\"\n    }\n  },\n  \"extensions\": {\n    \"x-hcpl-transition\": {\n      \"subject_type\": \"x-hcpl-lease\",\n      \"subject_id\": \"lease:7f3a\",\n      \"from\": \"granted\",\n      \"to\": \"granted\",\n      \"sequence\": 2\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": {
+    "utf8": "{\"at\":\"2026-03-01T12:00:00.000Z\",\"from\":\"granted\",\"operation\":\"x-hcpl-renew\",\"subject_id\":\"lease:7f3a\",\"subject_type\":\"x-hcpl-lease\",\"to\":\"granted\"}"
+  },
+  "require_signature": false,
+  "expected": {
+    "valid": true,
+    "error_code": null,
+    "error_path": null,
+    "record_hash": "sha256:f7aa32b6be760d011b6e007c756f787fa8ae8fbdb9a2417668ece138ecfc2825",
+    "signed": true,
+    "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+    "warnings": []
+  }
+}

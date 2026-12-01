@@ -1,0 +1,27 @@
+{
+  "id": "chain-invalid-bundle-subject-missing",
+  "description": "subject absent",
+  "bundle": {
+    "utf8": "{\"bundle_version\":\"0.2\",\"records\":[{\"cpl_version\":\"0.2\",\"record_id\":\"cpl:00000065-0000-4000-8000-000000000065\",\"timestamp_utc\":\"2026-03-01T12:00:00.000Z\",\"origin\":{\"producer_type\":\"local_llm\",\"producer_id\":\"ollama:qwen3:30b\",\"producer_version\":\"q4_k_m\",\"execution_environment\":\"local\"},\"input_refs\":[{\"ref_type\":\"user_input\",\"ref_id\":\"request:101\",\"hash\":\"sha256:730374de8272832aa30d8931726239d44803af981c7ea5c5db243d24d3fa9a03\"}],\"transformation\":{\"operation\":\"generate\",\"parameters\":{\"temperature\":0.2,\"max_tokens\":512},\"parameters_hash\":\"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"},\"integrity\":{\"content_hash\":\"sha256:3962f55fccea5a6a542306305e3c7126b17f3a7d65acb9976a2d5026c6b0a319\",\"record_hash\":\"sha256:604d65fbaad934232af6db8bed8611a120ba398c41fc5416a76c79a4be39cf76\",\"signature\":{\"algorithm\":\"ed25519\",\"key_id\":\"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\"signer_id\":\"example-signer\",\"signed_at\":\"2026-03-01T12:00:00.500Z\",\"value\":\"iI9SltywTLKR6Hsq3bIzwpZ-U99L7INWiOSJEhmMqt_ENH0fHKqx2-NelGHFnQ1HwURTLWPjTZYnv5C20wyTDQ\"}}},{\"cpl_version\":\"0.2\",\"record_id\":\"cpl:00000066-0000-4000-8000-000000000066\",\"timestamp_utc\":\"2026-03-01T12:00:00.000Z\",\"origin\":{\"producer_type\":\"local_llm\",\"producer_id\":\"ollama:qwen3:30b\",\"producer_version\":\"q4_k_m\",\"execution_environment\":\"local\"},\"input_refs\":[{\"ref_type\":\"cpl_record\",\"ref_id\":\"cpl:00000065-0000-4000-8000-000000000065\",\"hash\":\"sha256:604d65fbaad934232af6db8bed8611a120ba398c41fc5416a76c79a4be39cf76\"}],\"transformation\":{\"operation\":\"compose\",\"parameters\":{\"temperature\":0.2,\"max_tokens\":512},\"parameters_hash\":\"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"},\"integrity\":{\"content_hash\":\"sha256:f8411cc13cebe98e043ab0a719275284dc23002b7712e8debde237c2b555c97a\",\"record_hash\":\"sha256:f5631dfb6e611342f8014310da3305b34823c1497fb21ff8d615e710e8f2f11b\",\"signature\":{\"algorithm\":\"ed25519\",\"key_id\":\"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\"signer_id\":\"example-signer\",\"signed_at\":\"2026-03-01T12:00:00.500Z\",\"value\":\"wS4xAiTV1vKZevpGgjEkztooWJna-oUYPEWcXOFUwlXLUbnmvvsCwFwLtUolVYn7Q_Y3IBvnGe4u0iJEeYPYAw\"}}},{\"cpl_version\":\"0.2\",\"record_id\":\"cpl:00000067-0000-4000-8000-000000000067\",\"timestamp_utc\":\"2026-03-01T12:00:00.000Z\",\"origin\":{\"producer_type\":\"local_llm\",\"producer_id\":\"ollama:qwen3:30b\",\"producer_version\":\"q4_k_m\",\"execution_environment\":\"local\"},\"input_refs\":[{\"ref_type\":\"cpl_record\",\"ref_id\":\"cpl:00000066-0000-4000-8000-000000000066\",\"hash\":\"sha256:f5631dfb6e611342f8014310da3305b34823c1497fb21ff8d615e710e8f2f11b\"}],\"transformation\":{\"operation\":\"compose\",\"parameters\":{\"temperature\":0.2,\"max_tokens\":512},\"parameters_hash\":\"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"},\"integrity\":{\"content_hash\":\"sha256:1f02c6a9a83517c978473f00b1c508150f6a34712af2ada949c1041db1f86195\",\"record_hash\":\"sha256:14ff0cbe6e4bd77139bcfb28a21a709093348a96be3c6f87ff2ad47c243bbb3e\",\"signature\":{\"algorithm\":\"ed25519\",\"key_id\":\"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\"signer_id\":\"example-signer\",\"signed_at\":\"2026-03-01T12:00:00.500Z\",\"value\":\"ReuwkqaP9tUj3fS0O3noJDQpCjpya5eQZtjOPPeknfrkhJO_9ofSWmfP4YdaokhQ868VeIx9ceX7OxBvIJC6Dw\"}}}]}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  },\n  {\n    \"key_id\": \"ed25519:OfcT0KZEJT8EUpQhufUbmwiXnQgpWVnE85kO5hf1E58\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"PUAXw-hDiVqStwqnTRt-vJyYLM8uxJaMwM1V8Sr0Zgw\",\n    \"signer_id\": \"second-signer\"\n  }\n]\n"
+  },
+  "artifact": null,
+  "limits": null,
+  "expected": {
+    "valid": false,
+    "error_code": "invalid_bundle",
+    "error_path": "/subject",
+    "records": [],
+    "retroactive_records": [],
+    "artifact_checked": false,
+    "limits": {
+      "max_bundle_bytes": 268435456,
+      "max_records": 100000,
+      "max_record_bytes": 1048576,
+      "max_input_refs": 1024,
+      "max_nesting_depth": 256
+    }
+  }
+}

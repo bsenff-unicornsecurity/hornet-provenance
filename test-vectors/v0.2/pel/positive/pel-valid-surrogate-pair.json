@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-surrogate-pair",
+  "description": "A valid high/low surrogate escape pair is accepted and emitted raw.",
+  "input": {
+    "utf8": "\"\\ud83d\\ude00\""
+  },
+  "expected": {
+    "canonical_hex": "22f09f988022",
+    "error_code": null
+  }
+}

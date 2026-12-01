@@ -1,0 +1,53 @@
+{
+  "id": "chain-signature-missing-profile-undeclared-not-downgraded",
+  "description": "accepting chained-only does not accept an unsigned record that did not declare it",
+  "bundle": {
+    "utf8": "{\"bundle_version\":\"0.2\",\"subject\":{\"name\":\"artifact.txt\",\"content_hash\":\"sha256:7975ebf3abd1c6ff3b36b28839c360df5b7da6097cfc9409df60e6ee07642d67\"},\"records\":[{\"cpl_version\":\"0.2\",\"record_id\":\"cpl:000001fd-0000-4000-8000-0000000001fd\",\"timestamp_utc\":\"2026-03-01T12:00:00.000Z\",\"origin\":{\"producer_type\":\"local_llm\",\"producer_id\":\"ollama:qwen3:30b\",\"producer_version\":\"q4_k_m\",\"execution_environment\":\"local\"},\"input_refs\":[{\"ref_type\":\"user_input\",\"ref_id\":\"request:509\",\"hash\":\"sha256:93ae6a86c86760c773769f377ea68f21e39d8136eff684538caadc5d5e5b2529\"}],\"transformation\":{\"operation\":\"generate\",\"parameters\":{\"temperature\":0.2,\"max_tokens\":512},\"parameters_hash\":\"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"},\"integrity\":{\"content_hash\":\"sha256:ae01e7189e740e1ac83528e4025c620383f5db6176c775ebd53d454b0ecb7472\",\"record_hash\":\"sha256:23b7533588fd8f955de9714e6225ee4cd21299faeebdfc04a923edc91e134caf\"}},{\"cpl_version\":\"0.2\",\"record_id\":\"cpl:000001fe-0000-4000-8000-0000000001fe\",\"timestamp_utc\":\"2026-03-01T12:00:00.000Z\",\"origin\":{\"producer_type\":\"local_llm\",\"producer_id\":\"ollama:qwen3:30b\",\"producer_version\":\"q4_k_m\",\"execution_environment\":\"local\"},\"input_refs\":[{\"ref_type\":\"cpl_record\",\"ref_id\":\"cpl:000001fd-0000-4000-8000-0000000001fd\",\"hash\":\"sha256:23b7533588fd8f955de9714e6225ee4cd21299faeebdfc04a923edc91e134caf\"}],\"transformation\":{\"operation\":\"compose\",\"parameters\":{\"temperature\":0.2,\"max_tokens\":512},\"parameters_hash\":\"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"},\"integrity\":{\"content_hash\":\"sha256:7975ebf3abd1c6ff3b36b28839c360df5b7da6097cfc9409df60e6ee07642d67\",\"record_hash\":\"sha256:8d565701b12a41e67ffa7faa50945088412a034e86b02b541cfce197f5f21e89\",\"signature\":{\"algorithm\":\"ed25519\",\"key_id\":\"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\"signer_id\":\"example-signer\",\"signed_at\":\"2026-03-01T12:00:00.500Z\",\"value\":\"9vn-MXy2s0WJZpmA1V7gSAuTO33lOFRJ9qtqkwnP1eeEbAzSy7buv9ePwhHFdouSumR2YZvRNc1axYuBXiTNCQ\"}}}]}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  },\n  {\n    \"key_id\": \"ed25519:OfcT0KZEJT8EUpQhufUbmwiXnQgpWVnE85kO5hf1E58\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"PUAXw-hDiVqStwqnTRt-vJyYLM8uxJaMwM1V8Sr0Zgw\",\n    \"signer_id\": \"second-signer\"\n  }\n]\n"
+  },
+  "artifact": null,
+  "limits": null,
+  "accept_profiles": [
+    "chained-only"
+  ],
+  "expected": {
+    "valid": false,
+    "error_code": "signature_missing",
+    "error_path": "/records/0/integrity/signature",
+    "records": [
+      {
+        "record_id": "cpl:000001fd-0000-4000-8000-0000000001fd",
+        "retroactive": false,
+        "valid": false,
+        "error_code": "signature_missing",
+        "error_path": "/integrity/signature",
+        "record_hash": "sha256:23b7533588fd8f955de9714e6225ee4cd21299faeebdfc04a923edc91e134caf",
+        "signed": false,
+        "key_id": null,
+        "warnings": []
+      },
+      {
+        "record_id": "cpl:000001fe-0000-4000-8000-0000000001fe",
+        "retroactive": false,
+        "valid": true,
+        "error_code": null,
+        "error_path": null,
+        "record_hash": "sha256:8d565701b12a41e67ffa7faa50945088412a034e86b02b541cfce197f5f21e89",
+        "signed": true,
+        "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+        "warnings": []
+      }
+    ],
+    "retroactive_records": [],
+    "artifact_checked": false,
+    "limits": {
+      "max_bundle_bytes": 268435456,
+      "max_records": 100000,
+      "max_record_bytes": 1048576,
+      "max_input_refs": 1024,
+      "max_nesting_depth": 256
+    }
+  }
+}

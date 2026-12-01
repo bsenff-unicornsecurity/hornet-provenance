@@ -1,0 +1,11 @@
+{
+  "id": "pel-integer-out-of-range-negative-exponent-form",
+  "description": "PEL 2.2 rule 4: -1e20 canonicalizes to an integer literal below -(2**53-1).",
+  "input": {
+    "utf8": "[-1e20]"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "integer_out_of_range"
+  }
+}

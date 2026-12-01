@@ -1,0 +1,11 @@
+{
+  "id": "pel-integer-out-of-range-max-plus-one",
+  "description": "PEL 2.4: integer literal above 2**53-1.",
+  "input": {
+    "utf8": "{\"x\":9007199254740992}"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "integer_out_of_range"
+  }
+}

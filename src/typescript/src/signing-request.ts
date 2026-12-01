@@ -1,0 +1,98 @@
+import { DEFAULT_LIMITS } from './chain';
+import { EMPTY_HASH, parametersHash, recordHash } from './pel';
+import { b64urlEncode, keyIdFor, signingInput } from './signing';
+import { CPLRecordError, type CPLRecordData } from './types';
+import { CPLRecord } from './record';
+import { checkRecordModel, parseStrict } from './validator';
+
+type JsonObject = Record<string, unknown>;
+
+/** Signing identity selected by the service from its own key configuration. */
+export interface SigningServiceIdentity {
+  readonly publicKey: string;
+  readonly signerId: string;
+}
+
+/** Validated metadata for the service's application authorization decision. */
+export interface PreparedSigningRequest {
+  readonly recordId: string;
+  readonly origin: CPLRecordData['origin'];
+  readonly operation: CPLRecordData['transformation']['operation'];
+  readonly extensions: CPLRecordData['extensions'];
+  readonly signedAt: string;
+  /** Return a fresh copy of the checked bytes to sign after authorization. */
+  bytesToSign(): Uint8Array;
+}
+
+function object(value: unknown, path: string): JsonObject {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    throw new CPLRecordError('invalid_field', path);
+  }
+  return value as JsonObject;
+}
+
+/**
+ * Validate canonical PEL 4.3 signing input against the configured Ed25519 identity.
+ * The calling service authorizes the authenticated client, scope, producer and
+ * operation separately before submitting these bytes to its private key.
+ */
+export function prepareSigningRequest(
+  input: Uint8Array,
+  identity: SigningServiceIdentity,
+): PreparedSigningRequest {
+  if (!(input instanceof Uint8Array)) throw new TypeError('signing input must be bytes');
+  if (input.byteLength > DEFAULT_LIMITS.max_record_bytes) {
+    throw new CPLRecordError('limit_exceeded', '');
+  }
+  const bytes = Buffer.from(input);
+  const value = object(parseStrict(bytes), '');
+  const integrity = object(value.integrity, '/integrity');
+  const signature = object(integrity.signature, '/integrity/signature');
+  if (
+    Object.hasOwn(signature, 'value') ||
+    Object.hasOwn(signature, 'timestamp_token') ||
+    !bytes.equals(signingInput(value))
+  ) {
+    throw new CPLRecordError('invalid_signing_input', '');
+  }
+  // The record model expects a signature value. A synthetic encoding lets it
+  // check all metadata and signing profile rules before signing takes place.
+  const candidate = {
+    ...value,
+    integrity: {
+      ...integrity,
+      signature: { ...signature, value: b64urlEncode(new Uint8Array(64)) },
+    },
+  };
+  const finding = checkRecordModel(candidate).find((item) => item.severity === 'error');
+  if (finding) throw new CPLRecordError(finding.code, finding.path);
+
+  const record = candidate as unknown as CPLRecordData;
+  if (signature.algorithm !== 'ed25519') {
+    throw new CPLRecordError('unsupported_algorithm', '/integrity/signature/algorithm');
+  }
+  if (signature.signer_id !== identity.signerId) {
+    throw new CPLRecordError('signer_mismatch', '/integrity/signature/signer_id');
+  }
+  if (signature.key_id !== keyIdFor(identity.publicKey)) {
+    throw new CPLRecordError('key_mismatch', '/integrity/signature/key_id');
+  }
+  const parameters = record.transformation.parameters;
+  if (
+    record.transformation.parameters_hash !== (parameters ? parametersHash(parameters) : EMPTY_HASH)
+  ) {
+    throw new CPLRecordError('parameters_hash_mismatch', '/transformation/parameters_hash');
+  }
+  if (record.integrity.record_hash !== recordHash(candidate)) {
+    throw new CPLRecordError('record_hash_mismatch', '/integrity/record_hash');
+  }
+  const frozen = new CPLRecord(candidate);
+  return Object.freeze({
+    recordId: frozen.record_id,
+    origin: frozen.origin,
+    operation: frozen.transformation.operation,
+    extensions: frozen.extensions,
+    signedAt: signature.signed_at as string,
+    bytesToSign: () => Buffer.from(bytes),
+  });
+}

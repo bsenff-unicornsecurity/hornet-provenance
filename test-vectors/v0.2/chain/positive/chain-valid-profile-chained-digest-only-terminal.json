@@ -1,0 +1,42 @@
+{
+  "id": "chain-valid-profile-chained-digest-only-terminal",
+  "description": "a chained-only, digest-only terminal record: valid when chained-only is accepted",
+  "bundle": {
+    "utf8": "{\"bundle_version\":\"0.2\",\"subject\":{\"name\":\"artifact.txt\",\"content_hash\":\"sha256:1e6107835358ebad636b124cdd27155a30c3c806779545bd6fdf9b754b3364d4\"},\"records\":[{\"cpl_version\":\"0.2\",\"record_id\":\"cpl:00000200-0000-4000-8000-000000000200\",\"timestamp_utc\":\"2026-03-01T12:00:00.000Z\",\"origin\":{\"producer_type\":\"local_llm\",\"producer_id\":\"ollama:qwen3:30b\",\"producer_version\":\"q4_k_m\",\"execution_environment\":\"local\"},\"input_refs\":[{\"ref_type\":\"user_input\",\"ref_id\":\"request:512\",\"hash\":\"sha256:ecd2918c192852ef7ea12cb895a1f55c5fb916ecde88f55c7093e32a4f543908\"}],\"transformation\":{\"operation\":\"generate\",\"parameters\":{\"temperature\":0.2,\"max_tokens\":512},\"parameters_hash\":\"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"},\"integrity\":{\"content_hash\":\"sha256:1e6107835358ebad636b124cdd27155a30c3c806779545bd6fdf9b754b3364d4\",\"record_hash\":\"sha256:b12573645f98f73de8186eaabcb19be74e728cd822570dd75cd289293dd5e9cf\"},\"extensions\":{\"x-hcpl-profile\":{\"signing\":\"chained-only\",\"content\":\"digest-only\"}}}]}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  },\n  {\n    \"key_id\": \"ed25519:OfcT0KZEJT8EUpQhufUbmwiXnQgpWVnE85kO5hf1E58\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"PUAXw-hDiVqStwqnTRt-vJyYLM8uxJaMwM1V8Sr0Zgw\",\n    \"signer_id\": \"second-signer\"\n  }\n]\n"
+  },
+  "artifact": null,
+  "limits": null,
+  "accept_profiles": [
+    "chained-only"
+  ],
+  "expected": {
+    "valid": true,
+    "error_code": null,
+    "error_path": null,
+    "records": [
+      {
+        "record_id": "cpl:00000200-0000-4000-8000-000000000200",
+        "retroactive": false,
+        "valid": true,
+        "error_code": null,
+        "error_path": null,
+        "record_hash": "sha256:b12573645f98f73de8186eaabcb19be74e728cd822570dd75cd289293dd5e9cf",
+        "signed": false,
+        "key_id": null,
+        "warnings": []
+      }
+    ],
+    "retroactive_records": [],
+    "artifact_checked": false,
+    "limits": {
+      "max_bundle_bytes": 268435456,
+      "max_records": 100000,
+      "max_record_bytes": 1048576,
+      "max_input_refs": 1024,
+      "max_nesting_depth": 256
+    }
+  }
+}

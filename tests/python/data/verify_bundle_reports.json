@@ -1,0 +1,1202 @@
+[
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/records/0",
+  "sha256": "sha256:bdafb738e08deb8d135814c59d82d259e310abc42b5916dc017447a187967d1c"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/4/operation",
+  "sha256": "sha256:adf448a09cf8b89b9b5ce0b3039529440dcd34871df72ec7cfba1a9767b127c9"
+ },
+ {
+  "valid": false,
+  "error_code": "missing_field",
+  "error_path": "/records/0/integrity",
+  "sha256": "sha256:d453dd350b39e0ee150e390bb9c3ee9461a1e3bf391f852750c863570e35b77f"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/2/integrity",
+  "sha256": "sha256:75502c97a5a790931c618ebf15075660a69d20637166438cedb5f0ab8316de9a"
+ },
+ {
+  "valid": false,
+  "error_code": "orphan_record",
+  "error_path": "/records/2",
+  "sha256": "sha256:2ed04d280c6fde37eba36afc392c5969e46f1ad689bb3894eab1cf11b0a5f31b"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/0/transformation/parameters/top_k",
+  "sha256": "sha256:d7aaf8bcc2d31f35729f0bf52ba583841288200150d9886d40021e0353362f21"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/records/0",
+  "sha256": "sha256:bdafb738e08deb8d135814c59d82d259e310abc42b5916dc017447a187967d1c"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:9e9088bb2836078380a4883ac9b202d68982e96b0f1363a57d5b17b5144a7833"
+ },
+ {
+  "valid": false,
+  "error_code": "lone_surrogate",
+  "error_path": "",
+  "sha256": "sha256:4029522ae21c9fee1334a8dbda6e99fafe5c1117eed61a904e27e2d5da755310"
+ },
+ {
+  "valid": false,
+  "error_code": "artifact_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:f4ce7ba350a030b8ea8f9e9f2c89cf1388c3bd51252161927ca4cf141f7aa314"
+ },
+ {
+  "valid": false,
+  "error_code": "not_topological",
+  "error_path": "/records/1",
+  "sha256": "sha256:2b0d434aeaa6d603abdb6e362cf7cdd3b19a100e6e4f1af2b774cf96c114898e"
+ },
+ {
+  "valid": false,
+  "error_code": "signature_invalid",
+  "error_path": "/records/0/integrity/signature/value",
+  "sha256": "sha256:846bf9c3cc6a22587ca39c3f5c2f1037809991cc7000b4f95aec5064ab81dfb1"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/2/extensions/x-acme-\ud83d\ude00",
+  "sha256": "sha256:01cbf784c975c1fde45a23aac50eaee15b230860254b06e438ca4a6107394612"
+ },
+ {
+  "valid": false,
+  "error_code": "record_hash_mismatch",
+  "error_path": "/records/1/integrity/record_hash",
+  "sha256": "sha256:4d6d7081046ae57270aaca54a0b517ff169926d52832a0da709da589d4b31956"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/0",
+  "sha256": "sha256:78ddb0963c4da152eba89820a34ad1188f65297c9d0586c2bd3bbbad40c74d62"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/1/extensions/x-acme-\ud83d\ude00",
+  "sha256": "sha256:796eec66c5b85ba4223f9618f381506ef3bd0e0cecfa1d4fd4428932d4c1c66a"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:3fbb97a37cc023fe1366ac02e0139c22f6e765bee9d6f163d80a8e2d8cde50b4"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:f6a44216024b882bc6b70a100665510db9c42a6f3900dd2e9bacfc6c9bf57104"
+ },
+ {
+  "valid": false,
+  "error_code": "orphan_record",
+  "error_path": "/records/1",
+  "sha256": "sha256:231270a736dfc3a8de52b673b5fcf139d0fee31153c79caeaf84a78769ddd2cf"
+ },
+ {
+  "valid": false,
+  "error_code": "missing_field",
+  "error_path": "/records/2/integrity",
+  "sha256": "sha256:dcd59de92fd5d78ff531a7bc280bed21d9e8f0f029cabc8ff331e7eac1d17804"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/records/0",
+  "sha256": "sha256:bdafb738e08deb8d135814c59d82d259e310abc42b5916dc017447a187967d1c"
+ },
+ {
+  "valid": false,
+  "error_code": "malformed_signature",
+  "error_path": "/records/0/integrity/signature/value",
+  "sha256": "sha256:976f51fe1c7065968f7b4a5ec562fc668d9083c7c8d0f03f33959df332b4b836"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:cad272df0dc57f8cc975e50e03fd86edfbcd397286a0e4be30776bb8afe29e69"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:72b9142cf6d052822c4058a2f5a9f2a6ec6c99bee76c71850d1a59bff6e9bf28"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:c9466440edaadf2dd0468aee267c8562051e17fce4004eba41e08a02560b9352"
+ },
+ {
+  "valid": false,
+  "error_code": "orphan_record",
+  "error_path": "/records/1",
+  "sha256": "sha256:b56ee320677860db4a9a42880d49a4fb7cfb8af61f0fe6aaf4c4bb328fac0d9f"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/0",
+  "sha256": "sha256:a9678309f42306b337ca16937951ce6fb3bf9c5c06b0630761fa0fc6ea435bec"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/0/integrity/producer_id",
+  "sha256": "sha256:63c11282dabd16f2d83cbd4f9fd98376828edbb68ec70e7e88d8e752e9f55239"
+ },
+ {
+  "valid": false,
+  "error_code": "orphan_record",
+  "error_path": "/records/3",
+  "sha256": "sha256:7f9d7583a96fe6676dc8b89aae04445713619c019433b47aa9ecf224dc4a7a35"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:b4592e971faa44db96c36f9fd49257f783fbf141907c833074f1beec787d62b9"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:3853a581a62f545ccf6790c533cf8c058ec3a3cab73ea1e24d1f75e430c2f51e"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:6a80cec07cb7e1c8d1fe762adea52b82da4684c47c8e22698df59f783a308639"
+ },
+ {
+  "valid": false,
+  "error_code": "unsupported_version",
+  "error_path": "/records/0/cpl_version",
+  "sha256": "sha256:a4b37b45bb3201c2b9695ddf03cd5c839fe2fe569733ed99f0f7a08c35284913"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/2/extensions/x-acme-\ud83d\ude00",
+  "sha256": "sha256:2669577116df7f4c6021e2fbfa6f538510c6e599cd21537346759d92d09bc0b2"
+ },
+ {
+  "valid": false,
+  "error_code": "artifact_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:64a793729620f6d2841c0ca177a24f28e5768037815cb8d54c0a047e31f3a10e"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:b40c8aaccdd7798c839992afa4437f4005e22eb55ee6de03e509572756556ae9"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/1/extensions/x-acme-\ud83d\ude00",
+  "sha256": "sha256:b014bd3cad1a015428e3835cd064de37c823080d041712779809528ce139a80e"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/2/transformation/producer_id",
+  "sha256": "sha256:7b5ff1ceb176a26f14a3ae93e57ce33de4083083bb9592336728ea5662324799"
+ },
+ {
+  "valid": false,
+  "error_code": "missing_ancestor",
+  "error_path": "/records/0/input_refs/0/ref_id",
+  "sha256": "sha256:3bbe4ff3790af38c8a167dc9f94a0bb899dccb3ef83a086c367c1befd2a94db1"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:3d8d6b32bbcc98f3f626ce999e5f52271707923508a71cb3a54fd4c089dc4cfd"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:3bf5d0c87f4e9aa80ca4dbedecc6807f48f9c2d3f9d937809821c3a9beff914d"
+ },
+ {
+  "valid": false,
+  "error_code": "record_hash_mismatch",
+  "error_path": "/records/1/integrity/record_hash",
+  "sha256": "sha256:7d3a40a17a459c9819a9ed4f73b6064e46236babb958e6abf7198ec3bf2a867b"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:ba1ae62aa9cd0aec5701b008fb7d1a125dce52b72db5f9a769cbd68972ecc7af"
+ },
+ {
+  "valid": false,
+  "error_code": "missing_field",
+  "error_path": "/records/0/input_refs",
+  "sha256": "sha256:e75100d36351ac197d8ce2ee679b5301037ec614fe80366f657158518ea74efe"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:c2739d84d137baec01a7b0c80407d174fefd7840149811abadfe12a212374a61"
+ },
+ {
+  "valid": false,
+  "error_code": "subject_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:260c98fbd7e6bf89d50c5e94f0c7c377320437c336cc1de54c5dbbc90e54f2ac"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/1/integrity/signature",
+  "sha256": "sha256:80584fdb40873041d3becad2f4970b252ff917f8a6816c03f767481ead515179"
+ },
+ {
+  "valid": false,
+  "error_code": "artifact_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:a46da0ed24100dbf8d7ec260a140e69aad884cd143835e9ac324b9444c13721c"
+ },
+ {
+  "valid": false,
+  "error_code": "record_hash_mismatch",
+  "error_path": "/records/2/integrity/record_hash",
+  "sha256": "sha256:defc55386ddecd65c454ec67909bd3fee3f2fa4f2bdde918cee1ebc12f311b4c"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:6a3a36203efa9a8c2ca765ebf3d73c1607c087b87613db5ee05e7e4539c685aa"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:608189f6a15b1353dd4e99a4085eb2a09ab17149f523c98be24760d5d129d7b1"
+ },
+ {
+  "valid": false,
+  "error_code": "artifact_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:abaa02a407adbd03d3f97400195fd68368a2a8967284640b6e5929b63eedbfc7"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/0",
+  "sha256": "sha256:900d4a15807295e595157a861568e6ab99396aa2584e49db661f2da9fe5bf811"
+ },
+ {
+  "valid": false,
+  "error_code": "artifact_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:7b870546e6ebf0c87aa3d9152a98d41f212c45fa1ac56c750b10742619a9c8ff"
+ },
+ {
+  "valid": false,
+  "error_code": "artifact_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:c832ff977196604968a3e37e8a823499397b53c0a9e689bca42671bb5b7d97af"
+ },
+ {
+  "valid": false,
+  "error_code": "not_topological",
+  "error_path": "/records/1",
+  "sha256": "sha256:c175fd53207e61dde094b91e67f96d7112a93ebf1039feb3e22587e37da04946"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/0/origin/\ud83d\ude00k",
+  "sha256": "sha256:24df5118ca307751dbd5df9000ef99a0e5be717e9436a3fafb41d45e99dffce5"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/records/0",
+  "sha256": "sha256:e9a47a2f609c9bbcc0e597e7a0dd9e18f199a419e94a9efb71dee32bd3c05a25"
+ },
+ {
+  "valid": false,
+  "error_code": "orphan_record",
+  "error_path": "/records/1",
+  "sha256": "sha256:303b65010edcec00018ae829c848a23144b4090366fdd2daf79fa6deaf119910"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/1",
+  "sha256": "sha256:d23a068292b0a3038cd95b29f5a2eec412b66e1ee40eb0421ff45d5a7d0ec2d4"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/records/3",
+  "sha256": "sha256:5c8f612697420fd6dfa93da02fc2839eb4d48004ad2ef4639b6320a563e14655"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:e12fc8fbaeaddccfa38e8c87ec4fff488c48d5f95c4b53953ff08e6369e06891"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/1/integrity",
+  "sha256": "sha256:6a6dad6553325d17da2acd59fcd41e091826e02f2fdfb828de4980f7a6f587ab"
+ },
+ {
+  "valid": false,
+  "error_code": "record_hash_mismatch",
+  "error_path": "/records/2/integrity/record_hash",
+  "sha256": "sha256:eb37455ce8dc64d369552e4eafdff4f98abb3922c7c77160be8b1cd1bc0ba40e"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:f4a2cadd6d1b95800481653f1d2d90fca6e990031d114eecf104e33f256c73de"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:2fb89f66667a030bdc7ade5c03ad90ee689c535a2f2c49a6a82b4b044508a6b1"
+ },
+ {
+  "valid": false,
+  "error_code": "integer_out_of_range",
+  "error_path": "",
+  "sha256": "sha256:c1b68a009f780170f2ee14ef517ec91b5b8c52ede1c58e7383aa4164a2bea27b"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/records/0",
+  "sha256": "sha256:6bf5c2f93ce57cf667c3276579b01570a80e82c21b0470fe0b4a22ff612f2237"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/records/0",
+  "sha256": "sha256:bdafb738e08deb8d135814c59d82d259e310abc42b5916dc017447a187967d1c"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/1",
+  "sha256": "sha256:f1c04620f6b4809192a67e38472141394f107c00b3ac0295157aa23d37dd9e07"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:9e9d25702c55b815d0791cb65ba3388e5d3ffe3257b998859937410626cc5602"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/1",
+  "sha256": "sha256:97576cd5f61aa8157cd48212a6a844c81aa0afde1b6decf89a511e4a9d462842"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:203986d760814fcdabc4eddf76ab4d67536c8628af2326f06fca3ba13033580e"
+ },
+ {
+  "valid": false,
+  "error_code": "integer_out_of_range",
+  "error_path": "",
+  "sha256": "sha256:c1b68a009f780170f2ee14ef517ec91b5b8c52ede1c58e7383aa4164a2bea27b"
+ },
+ {
+  "valid": false,
+  "error_code": "record_hash_mismatch",
+  "error_path": "/records/1/integrity/record_hash",
+  "sha256": "sha256:c07342cf06d17a763cd011c6191194326011e6b6e3db9c54130a1482daa70b2b"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:a9bc988838b20ad3e98897b062e2e2ed6365c1bb7e5cc81eead3bd51cc729dfd"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/0",
+  "sha256": "sha256:8cde0375ca26100d82b75db42a308eddae45b208b0852cb2d23a6f72b3c169f9"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/records/0",
+  "sha256": "sha256:bdafb738e08deb8d135814c59d82d259e310abc42b5916dc017447a187967d1c"
+ },
+ {
+  "valid": false,
+  "error_code": "parameters_hash_mismatch",
+  "error_path": "/records/0/transformation/parameters_hash",
+  "sha256": "sha256:ce6dfaec1a412e2632650163f89a414ae2854f9f84f70185c5a2a5cedff503af"
+ },
+ {
+  "valid": false,
+  "error_code": "missing_field",
+  "error_path": "/records/1/input_refs",
+  "sha256": "sha256:2ac70def62a7a75f3398413229431d968e80704110a94d550272df1ca54a045e"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:b91a35cd9e919c32808096542050bd62eb906962838abfd57b7b0a60442a547e"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/0/integrity/signature",
+  "sha256": "sha256:e030888fdcd78d53f633121def31fb7c6dfd830afff6ab109f21575a7c8d618b"
+ },
+ {
+  "valid": false,
+  "error_code": "signature_invalid",
+  "error_path": "/records/0/integrity/signature/value",
+  "sha256": "sha256:8f49c0df531f7a975c65258b42a0bb7bd027a0a2ebcb0a747db165c399421c3a"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/records/2",
+  "sha256": "sha256:3d03aa1be6f59069980381ea3e077a31e8326063cda4885608d5a0cd6705b2e2"
+ },
+ {
+  "valid": false,
+  "error_code": "duplicate_record_id",
+  "error_path": "/records/5/record_id",
+  "sha256": "sha256:8df5cce11f07253864ba9987310d0a14f388e855fa1469d74a68e862e12ecb7a"
+ },
+ {
+  "valid": false,
+  "error_code": "artifact_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:d2c2810c2f10a9b0157600bbc91042efcae70c9aaa6d35a531946f32a86e60aa"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/0/integrity/signature/x-extra",
+  "sha256": "sha256:f62a06321a809c9ac35253296a9f9bd9c48fc79bcf1735af503961ad4e4843da"
+ },
+ {
+  "valid": false,
+  "error_code": "number_not_finite",
+  "error_path": "",
+  "sha256": "sha256:1a17c60e617216d415a79cdcfd42b2a2e094a7ad921b390810cedeb909b40c7a"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/0/transformation/parameters/top_k",
+  "sha256": "sha256:71d3ddf3f314a9e33ec79590e259c766e8355ab0e3ec9452e1f06b42c894854c"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/2",
+  "sha256": "sha256:6a78f99a90294883865fb1f3f72a52af2ec288969323dd8abdb3ab0c74b22f5b"
+ },
+ {
+  "valid": false,
+  "error_code": "record_hash_mismatch",
+  "error_path": "/records/1/integrity/record_hash",
+  "sha256": "sha256:59718e0afaf03e0394c8e5e61a762a66d14b50bef1ef7ead78f9d17ea0d9cc5d"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:9db6904b3de9c8ae747829b23ba1bb7213764b2c241783704d2f5c539fadd128"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:24846e6d01f069d2749a07c1ec7f00a1d43e4d11b0a143d1e2c6c13e00c0bb59"
+ },
+ {
+  "valid": false,
+  "error_code": "subject_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:027312e093ac13293bafb55fad208f4e7f4c91a839ed8daf6728ee2f7a2a1167"
+ },
+ {
+  "valid": false,
+  "error_code": "duplicate_record_id",
+  "error_path": "/records/2/record_id",
+  "sha256": "sha256:bc06b3be66c1803bf11c4f8dd5013f71e555cf1f057140e7336d97d6838fcad5"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/1",
+  "sha256": "sha256:e2a46d17511f678567b9fff3ff8d377e3bef1bf2a9df5848af3f219d2b9f818f"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:c4045f19d078a0ce2c3ec3f905054f5dac36153d8c0579789f7662fedb85a365"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:7fc209a75d1a093ab14b47f61a98dd4c6f68c2c212cf7c32849112775ec9bb2b"
+ },
+ {
+  "valid": false,
+  "error_code": "orphan_record",
+  "error_path": "/records/1",
+  "sha256": "sha256:85406384ce2cd84f6035b5c8652fe1991c40dc6274a7d7539358f44797b2937b"
+ },
+ {
+  "valid": false,
+  "error_code": "number_not_finite",
+  "error_path": "",
+  "sha256": "sha256:1a17c60e617216d415a79cdcfd42b2a2e094a7ad921b390810cedeb909b40c7a"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/0/origin/producer_id",
+  "sha256": "sha256:99f5e9b56d02542fcb5372902bee7646dcd35103ae568c922284a2db481fe616"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/0/origin/operation",
+  "sha256": "sha256:295e191ed7450592933f5e7a9ba24127d8ee9064bd0188ba64e05cfa9df004a8"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/0/origin/x-new",
+  "sha256": "sha256:96a1c40ef6a1a243e69db4526049bfceb74bfb8bf85263b7e03550bdfe2110cc"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:c97502be1540f1b71c071f1016d359d9212f134d26d839b5c79e67898ff1434b"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:24bc148a57dc1d78e91dd9a3d499ac6e670c1ac3f0eb73587e7c58fe517a2e1e"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/0/x-new",
+  "sha256": "sha256:479a45b79577d47e21dafefa5e044eb4ae79dad3ebd32af3ef350428fd122d7c"
+ },
+ {
+  "valid": false,
+  "error_code": "number_not_finite",
+  "error_path": "",
+  "sha256": "sha256:1a17c60e617216d415a79cdcfd42b2a2e094a7ad921b390810cedeb909b40c7a"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/0/integrity/signature",
+  "sha256": "sha256:4c4fb72b430dac6949064494da8c59220017664e2feb13a50ccfeea8abf8c725"
+ },
+ {
+  "valid": false,
+  "error_code": "missing_field",
+  "error_path": "/records/4/timestamp_utc",
+  "sha256": "sha256:63da46eaf7f89945ed5f0cbae7984f3ac4e1c20b7a1776d1adecaa73d4d68011"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:33af9f6803403630139c0bf36e917dafc25c5b1cf9c85e4e0e55ba0e0cbb3917"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:2b94f7c24fd634df23e55dcc3dc435d5247e63aa60c1c2fb54c74336a24ca914"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_key",
+  "error_path": "/records/1/integrity/signature/key_id",
+  "sha256": "sha256:b4245fdca9e229e7a258f4fb9f780bef6fb374a838ad359e4fc4042c3073f0e6"
+ },
+ {
+  "valid": false,
+  "error_code": "duplicate_record_id",
+  "error_path": "/records/2/record_id",
+  "sha256": "sha256:020d5333ffa81b1e9b2e73e0b37d80dce254527ec1688047e2d83d863e8a0752"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/records/2",
+  "sha256": "sha256:3d03aa1be6f59069980381ea3e077a31e8326063cda4885608d5a0cd6705b2e2"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:58bcdd48ac847e82474573bcac23fd8964ad2651b946beb46cd5c2c0fd79b8a6"
+ },
+ {
+  "valid": false,
+  "error_code": "duplicate_record_id",
+  "error_path": "/records/2/record_id",
+  "sha256": "sha256:79f9d19b199f94b683ed9c3e87090b8ce8c2c63ab030742e90f773225f9f2764"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_key",
+  "error_path": "/records/1/integrity/signature/key_id",
+  "sha256": "sha256:12743927050377d21498df36f0cbcaa4032e3c13870be4109255a72834e11fcb"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:6deafe2ef36e2452a7dbba7926cbcda420119aa11bba9c5af2675cee2a632cbf"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/1/transformation/parameters/top_k",
+  "sha256": "sha256:97af283f5639849bd1d9cae09bf95b41800e7ad46e5b1b5b9fd98cd66f326770"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/0",
+  "sha256": "sha256:78ddb0963c4da152eba89820a34ad1188f65297c9d0586c2bd3bbbad40c74d62"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:dd394c7f1fb5cf122e70db66417e963e18ddc88915c7032afdc368c71e3829c9"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:a2ef17c6786fb24f2cf845a407075778b14647660a74f69fd46a50fdea3e62d0"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/0",
+  "sha256": "sha256:313bd4fa4f2fa2cb1cc0b458c2bf8307b97a720e9ec14c0aa31a527497cec573"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:c67c12ca4e65451ce0153c50da7da14f9fb3df3bc81351df1120308fb2f02f63"
+ },
+ {
+  "valid": false,
+  "error_code": "lone_surrogate",
+  "error_path": "",
+  "sha256": "sha256:c3057140fc73e3958fa399bd5a1dc586dadecaf35de771919810b751fd59f73b"
+ },
+ {
+  "valid": false,
+  "error_code": "duplicate_record_id",
+  "error_path": "/records/3/record_id",
+  "sha256": "sha256:5d6f35cd48c91011c69196838bb7d196b9c84f2a1dc578ec3755ed3f08fa8c9c"
+ },
+ {
+  "valid": false,
+  "error_code": "orphan_record",
+  "error_path": "/records/1",
+  "sha256": "sha256:32d4c11024886ae12cf7303eaa3b82088ee5a63437e9288b140e2958c88bc4c6"
+ },
+ {
+  "valid": false,
+  "error_code": "artifact_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:cc45ca495924eb28224a9f6a52861a317074497230b3f7d11896bd24f90cf0f0"
+ },
+ {
+  "valid": false,
+  "error_code": "missing_field",
+  "error_path": "/records/0/record_id",
+  "sha256": "sha256:ac6ef69cb9724ad8da8ce58f3578a64d5b1c239b18b68b9d1d877ebe1deeb9eb"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_key",
+  "error_path": "/records/1/integrity/signature/key_id",
+  "sha256": "sha256:5bdb9c611b30fe9783b065699fceca9b9ab6f3f70c7bbd10d626fd0d728fd9ab"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/0/transformation/producer_id",
+  "sha256": "sha256:9b3552ef1305e05b7c317f017c4c049e866f25131d77d8ccd5fc1ec8eaf3d73f"
+ },
+ {
+  "valid": false,
+  "error_code": "artifact_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:7f3b559c37334c5b24bc34404d8db3043db2c995dd81f27abc21f10433fd52a2"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/2/integrity",
+  "sha256": "sha256:f966680dfbc3512541cb690856c975dfa5c9514213c6264eec16c49a59a5e60a"
+ },
+ {
+  "valid": false,
+  "error_code": "orphan_record",
+  "error_path": "/records/1",
+  "sha256": "sha256:94de016e2ca5a02becd7094ee4e258e33818582d8f9e9982a34770daa6b4f51b"
+ },
+ {
+  "valid": false,
+  "error_code": "record_hash_mismatch",
+  "error_path": "/records/2/integrity/record_hash",
+  "sha256": "sha256:ce9d9a31cb09dc285da2209302348c9d68507fdd6fe291228bd93a650829714b"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/0/integrity",
+  "sha256": "sha256:1d26b4982a21b7451efd683ff7fc60c8b8d1f2d9a5d4e7ad7bdeb75307478ea0"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/0",
+  "sha256": "sha256:19f820e3303a616f60462444079f061cb3b73553c9fb9f5010bdc7360e0f83bf"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:80930a5d6764881faccd893c4836d21f7c4182290907dc22237591cc8155eb13"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/1/extensions/x-acme-\ud83d\ude00",
+  "sha256": "sha256:31c0176236b8e54b8580758908258d1ea80fa4f3ce696f40e9f57cb5d7cb4f90"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/0",
+  "sha256": "sha256:454905d4aec7f8ea9acd1959d4b736af0e3bf5f5287d154dd74d5fee075b2484"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/0",
+  "sha256": "sha256:50ee66a4b5810414c520c75481b3d3f128dc7dc257720c9bcb65074eeedf9801"
+ },
+ {
+  "valid": false,
+  "error_code": "orphan_record",
+  "error_path": "/records/2",
+  "sha256": "sha256:8b206c2fdf947dd99862c4e45da7942c41b506d386fa2333a634bfbe386ee84f"
+ },
+ {
+  "valid": false,
+  "error_code": "integer_out_of_range",
+  "error_path": "",
+  "sha256": "sha256:c1b68a009f780170f2ee14ef517ec91b5b8c52ede1c58e7383aa4164a2bea27b"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:630f50727d313ffcdb70c587a08658775467935665617bf20739953fd1da941a"
+ },
+ {
+  "valid": false,
+  "error_code": "number_not_finite",
+  "error_path": "",
+  "sha256": "sha256:994c202bbd680ec34b7929a159d290b03ebb7ab617992d0d859c35662bfd99ef"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/records/0",
+  "sha256": "sha256:bdafb738e08deb8d135814c59d82d259e310abc42b5916dc017447a187967d1c"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:9f4b833a5ca162723e765206edf15642da2a52e6f5030a7626c2cbe10483d4f5"
+ },
+ {
+  "valid": false,
+  "error_code": "artifact_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:1995f81b85c116ff5ad650d8d8a53241fca951e02cdd59fe2dca3ddd035ac2e4"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/0/origin/producer_id",
+  "sha256": "sha256:5c83fb4ad9c00c2b50851ae4ab60dd0ad6dfbfd0f35dabf9532f6a62c210ff8a"
+ },
+ {
+  "valid": false,
+  "error_code": "artifact_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:d08522c223c0ebdac1c2746cd3b48889e6acf432247a7704c3cf34f4d9e04f7c"
+ },
+ {
+  "valid": false,
+  "error_code": "integer_out_of_range",
+  "error_path": "",
+  "sha256": "sha256:c1b68a009f780170f2ee14ef517ec91b5b8c52ede1c58e7383aa4164a2bea27b"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:54bc1c705fd9b1a132f3d6b41209c1b3de78ab70766e26d10663383b703adef7"
+ },
+ {
+  "valid": false,
+  "error_code": "missing_field",
+  "error_path": "/records/0/record_id",
+  "sha256": "sha256:e44f700b15f2c352f46e079f7fd284114f501ea88dc418291159616ac01097ef"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_key",
+  "error_path": "/records/0/integrity/signature/key_id",
+  "sha256": "sha256:e3883ae18acd0731a503281fe011bcaceecb9d06d3ed3ff6b8812a279ab59330"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/0",
+  "sha256": "sha256:cb8d34857f4e733181f18a7e53f395201fc7741005d4e52740b94a8aa72fe7f1"
+ },
+ {
+  "valid": false,
+  "error_code": "orphan_record",
+  "error_path": "/records/1",
+  "sha256": "sha256:79831d327f0b233d820568e37540de889124df649ccb0807406d8df6560a1ca6"
+ },
+ {
+  "valid": false,
+  "error_code": "record_hash_mismatch",
+  "error_path": "/records/3/integrity/record_hash",
+  "sha256": "sha256:986ef659ea3af6a074ed7f71943f406485f95e277242fa9e04b0e4a0f3689ffb"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:964e848eb69584ac178a190569c773772384833fda14ce6ad9643fbcebd0aedb"
+ },
+ {
+  "valid": false,
+  "error_code": "unsupported_version",
+  "error_path": "/records/0/cpl_version",
+  "sha256": "sha256:dfa22af9c64626442934293c44cc58c8e156ee9f60119673cd61445d33238781"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:46227a2317643e2fcfe58a121676b70135de1bb86a70e3c1f28f92fca71a76b7"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:18bfdd8381be5d21d570ad0c10be6b23ad6ead97349992782ca17e419bb99500"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/1/extensions/x-acme-\ud83d\ude00",
+  "sha256": "sha256:a5eed9fa153f27fcb267eaf2d97f71b47518de428ba893b9e28e88748dbebf6f"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/0/integrity",
+  "sha256": "sha256:7bc85d099f876f3c9f7ece80b58318463bbfb8db31ba076caefc2861e7b5e7f0"
+ },
+ {
+  "valid": false,
+  "error_code": "signature_missing",
+  "error_path": "/records/2/integrity/signature",
+  "sha256": "sha256:a46059033c0f009a97dfcd523f9609019b0bb9a36bdb822a748ef2c0582ecebe"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/0",
+  "sha256": "sha256:50ee66a4b5810414c520c75481b3d3f128dc7dc257720c9bcb65074eeedf9801"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:34def2ee07d562fa6573542dc92ea07694d60580d1d292a500a02cbb58399099"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/1",
+  "sha256": "sha256:7cadb1b4e6e6d48c45884dd27dbcd26198cc32fefa2cf7f7dc4b15033c193f95"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/3/integrity/signature",
+  "sha256": "sha256:d3e12ee7ca7e8caef17699d86c8d41644880475282b685ff714b4ce7eab35a1c"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/1/integrity/signature",
+  "sha256": "sha256:a837c269ea871048abf9367814f484dd14c3fad432d4b4640a7e014add5ad61e"
+ },
+ {
+  "valid": false,
+  "error_code": "signature_invalid",
+  "error_path": "/records/0/integrity/signature/value",
+  "sha256": "sha256:5962c885b664df02eaf8f6cf1cede7904f031d31e6f430a9065c2df66766113f"
+ },
+ {
+  "valid": false,
+  "error_code": "signature_invalid",
+  "error_path": "/records/1/integrity/signature/value",
+  "sha256": "sha256:192772ee48cbf5e41043ec4579cb4c50ddf8032ea68fbf7103a1fd2bde9365e5"
+ },
+ {
+  "valid": false,
+  "error_code": "missing_field",
+  "error_path": "/records/0/origin",
+  "sha256": "sha256:a33eb972ad0813d55a1ef377fd7823111eec2c995798b46836052ab5fe25ed83"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/1/integrity/operation",
+  "sha256": "sha256:468b275ab3d309c893a583075754c0a2b5ca2f017bb4c15d634bc74271d19cc0"
+ },
+ {
+  "valid": false,
+  "error_code": "subject_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:7280aefa463c56b3eba0525a875d114e6c1e8b741d7f5761b940107746ce05b3"
+ },
+ {
+  "valid": false,
+  "error_code": "orphan_record",
+  "error_path": "/records/2",
+  "sha256": "sha256:fc3d8c8c17333bdbfafdc43bcd2701dbced10006f83eacc539352a70e49f6dc6"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/0/transformation/\ud83d\ude00k",
+  "sha256": "sha256:c60dd3084b38e68f6ba36324b1bc009b15c37adf2a4cbe20034c5263e9bb75f5"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:244e4ca61177847265655e1206e6a0747fa7bd2fa38d8ad456eb61530a1cedf3"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:d386b0c5f3e7e1eb7788ad8d2d226bb09d80667a11181afef29a653e4e891fe8"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:630f50727d313ffcdb70c587a08658775467935665617bf20739953fd1da941a"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/1/integrity/\ud83d\ude00k",
+  "sha256": "sha256:204ffbb28cf7fd05b8ea94f627ed2a9b1b087ec3a1b2b56814d3957b17e5186c"
+ },
+ {
+  "valid": false,
+  "error_code": "not_topological",
+  "error_path": "/records/0",
+  "sha256": "sha256:98c4989a9f27fe6b07f5d5e344a2ac72d986939f0cf7c2247810cb51b270e840"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/0/transformation/producer_id",
+  "sha256": "sha256:837399a3cc35a7ea806c60e081c9be650c8ddc3a43558b1e187783d15e45fd3e"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/1/transformation/\ud83d\ude00k",
+  "sha256": "sha256:f3ab8b5f0f69ea265cec3109b3fb3dc093cbe24b85ba1ee2f0cd93e0a6e36ca4"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_field",
+  "error_path": "/records/2/origin/producer_id",
+  "sha256": "sha256:09279487eebae72bf76c8f2cf8968f28a04caea733a28d214093f89a4ace0fcb"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/records/0",
+  "sha256": "sha256:20324df2825704c1d613d2a5ad0ebec80c579ae64957e23cec3127a2634eb822"
+ },
+ {
+  "valid": false,
+  "error_code": "number_not_finite",
+  "error_path": "",
+  "sha256": "sha256:1a17c60e617216d415a79cdcfd42b2a2e094a7ad921b390810cedeb909b40c7a"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:d4c06e28405db5940160b2d5695cfea54d1be8857bee259374c5d1acb75ca56d"
+ },
+ {
+  "valid": false,
+  "error_code": "limit_exceeded",
+  "error_path": "/records/1",
+  "sha256": "sha256:817fa23e3c0fbc7c29285a52e21444bbe0014db46059cac6055ecd9fef0b39bb"
+ },
+ {
+  "valid": false,
+  "error_code": "orphan_record",
+  "error_path": "/records/2",
+  "sha256": "sha256:f65271bf73a4a74593fa5fa72dbacd05f15face3b186c40bfda49516d2171d18"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/records/1",
+  "sha256": "sha256:aea3f6419b5523fd0c308ef1107f6ed5459f5cd2638f6f8ea48aad10bbd43daa"
+ },
+ {
+  "valid": false,
+  "error_code": "unknown_field",
+  "error_path": "/records/0/integrity/\ud83d\ude00k",
+  "sha256": "sha256:a3b4394f8421bd2e41059dc30eff933219d184868e159e602e6c39ff35a30639"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:cd4ee01198535bd566b29978b99ea8087d54e1d68f9d0b74e235ca133f4876bb"
+ },
+ {
+  "valid": false,
+  "error_code": "subject_mismatch",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:aade738d7dac482e4c1d206055669b727979edf5248e149d37f8470223589126"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/records/1",
+  "sha256": "sha256:6cafcf622f8483f518484edad3f710f356989fd449bbd3be1761c815504da692"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:9fb0c10224dc20725bbaad773c319a3ce5fda1511cade8e9ac08164b8c61cd53"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:630f50727d313ffcdb70c587a08658775467935665617bf20739953fd1da941a"
+ },
+ {
+  "valid": true,
+  "error_code": null,
+  "error_path": null,
+  "sha256": "sha256:340373aed7ac37bf840241c1ec1f56a04b8d47319663ba1718c1eff3a9257dae"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:630f50727d313ffcdb70c587a08658775467935665617bf20739953fd1da941a"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:630f50727d313ffcdb70c587a08658775467935665617bf20739953fd1da941a"
+ },
+ {
+  "valid": false,
+  "error_code": "invalid_bundle",
+  "error_path": "/subject/content_hash",
+  "sha256": "sha256:630f50727d313ffcdb70c587a08658775467935665617bf20739953fd1da941a"
+ }
+]

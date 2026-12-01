@@ -1,0 +1,11 @@
+{
+  "id": "pel-invalid-json-form-feed-prefix",
+  "description": "A form feed (U+000C) before the text is not JSON whitespace.",
+  "input": {
+    "utf8": "\f1"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "invalid_json"
+  }
+}

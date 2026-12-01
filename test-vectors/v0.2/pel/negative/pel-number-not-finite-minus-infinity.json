@@ -1,0 +1,11 @@
+{
+  "id": "pel-number-not-finite-minus-infinity",
+  "description": "PEL 2.4: the non-JSON token -Infinity.",
+  "input": {
+    "utf8": "{\"x\":-Infinity}"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "number_not_finite"
+  }
+}

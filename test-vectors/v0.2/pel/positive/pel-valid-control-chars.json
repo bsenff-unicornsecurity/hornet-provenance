@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-control-chars",
+  "description": "Control characters use short forms where they exist, \\u00xx otherwise.",
+  "input": {
+    "utf8": "\"\\u0000\\u0008\\u000c\\u001f\\r\""
+  },
+  "expected": {
+    "canonical_hex": "225c75303030305c625c665c75303031665c7222",
+    "error_code": null
+  }
+}

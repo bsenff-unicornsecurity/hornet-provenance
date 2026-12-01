@@ -1,0 +1,11 @@
+{
+  "id": "pel-invalid-json-bad-utf8",
+  "description": "Bytes that are not valid UTF-8.",
+  "input": {
+    "base64": "//5bXQ=="
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "invalid_json"
+  }
+}

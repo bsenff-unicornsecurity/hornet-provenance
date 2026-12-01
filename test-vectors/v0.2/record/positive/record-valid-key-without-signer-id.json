@@ -1,0 +1,21 @@
+{
+  "id": "record-valid-key-without-signer-id",
+  "description": "key entry without signer_id accepts any signer",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:00000020-0000-4000-8000-000000000020\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"local_llm\",\n    \"producer_id\": \"ollama:qwen3:30b\",\n    \"producer_version\": \"q4_k_m\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"user_input\",\n      \"ref_id\": \"request:32\",\n      \"hash\": \"sha256:026415125d53103dc33a134b633f0b73be558e1929069dad3d98bede63a89a6f\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"generate\",\n    \"parameters\": {\n      \"temperature\": 0.2,\n      \"max_tokens\": 512\n    },\n    \"parameters_hash\": \"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:b65a82aa9d2c98269456783b157f7ab44036368fb811cdb2ac3dca01a69d2819\",\n    \"record_hash\": \"sha256:9158c001078bf6eb6f55be9f06f7dbc322ceb86f459778e6e4c5fab7e6ad25ac\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"anyone\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"53pMXiX79Zidl0-2W6OqwmN2eWuFbt7SPdrzkoMXjg4RSAfSj7ZTxKzEkxf1gV9KVKZExipf2NrbzxC00g07AQ\"\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\"\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": true,
+    "error_code": null,
+    "error_path": null,
+    "record_hash": "sha256:9158c001078bf6eb6f55be9f06f7dbc322ceb86f459778e6e4c5fab7e6ad25ac",
+    "signed": true,
+    "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+    "warnings": []
+  }
+}

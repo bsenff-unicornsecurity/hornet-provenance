@@ -1,0 +1,15 @@
+{
+  "name": "hornet-cpl-workers-tests",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "node run.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261127.0-beta"
+  }
+}

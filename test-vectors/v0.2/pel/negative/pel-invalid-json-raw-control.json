@@ -1,0 +1,11 @@
+{
+  "id": "pel-invalid-json-raw-control",
+  "description": "A raw control character inside a string literal.",
+  "input": {
+    "utf8": "[\"\u0001\"]"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "invalid_json"
+  }
+}

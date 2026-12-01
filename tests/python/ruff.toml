@@ -1,0 +1,2 @@
+# The Python tests follow the SDK's ruff settings (src/python/pyproject.toml).
+extend = "../../src/python/pyproject.toml"

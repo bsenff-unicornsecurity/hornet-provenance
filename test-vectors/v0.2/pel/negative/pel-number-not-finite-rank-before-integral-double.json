@@ -1,0 +1,11 @@
+{
+  "id": "pel-number-not-finite-rank-before-integral-double",
+  "description": "PEL 2.2: number_not_finite outranks integer_out_of_range from an exponent form.",
+  "input": {
+    "utf8": "[1e16,1e400]"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "number_not_finite"
+  }
+}

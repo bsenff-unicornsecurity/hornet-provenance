@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-round-to-even",
+  "description": "A tie between two doubles just past 2**52 rounds to the even neighbor.",
+  "input": {
+    "utf8": "[4503599627370496.5]"
+  },
+  "expected": {
+    "canonical_hex": "5b343530333539393632373337303439365d",
+    "error_code": null
+  }
+}

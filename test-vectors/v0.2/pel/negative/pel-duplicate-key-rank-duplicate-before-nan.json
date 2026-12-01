@@ -1,0 +1,11 @@
+{
+  "id": "pel-duplicate-key-rank-duplicate-before-nan",
+  "description": "duplicate_key outranks number_not_finite regardless of position.",
+  "input": {
+    "utf8": "{\"a\":NaN,\"a\":1}"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "duplicate_key"
+  }
+}

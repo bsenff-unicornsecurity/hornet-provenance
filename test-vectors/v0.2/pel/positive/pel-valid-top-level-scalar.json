@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-top-level-scalar",
+  "description": "A top-level string scalar with surrounding whitespace.",
+  "input": {
+    "utf8": " \"x\" "
+  },
+  "expected": {
+    "canonical_hex": "227822",
+    "error_code": null
+  }
+}

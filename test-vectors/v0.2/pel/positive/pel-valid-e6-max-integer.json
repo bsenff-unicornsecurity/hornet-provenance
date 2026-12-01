@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-e6-max-integer",
+  "description": "PEL 2.4 E6: largest accepted integer literal.",
+  "input": {
+    "utf8": "{\"x\":9007199254740991}"
+  },
+  "expected": {
+    "canonical_hex": "7b2278223a393030373139393235343734303939317d",
+    "error_code": null
+  }
+}

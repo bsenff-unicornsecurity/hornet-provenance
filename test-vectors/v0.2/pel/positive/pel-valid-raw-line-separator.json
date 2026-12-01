@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-raw-line-separator",
+  "description": "Raw U+2028 and U+2029 inside a string are emitted raw (not escaped).",
+  "input": {
+    "utf8": "\"\u2028\u2029\""
+  },
+  "expected": {
+    "canonical_hex": "22e280a8e280a922",
+    "error_code": null
+  }
+}

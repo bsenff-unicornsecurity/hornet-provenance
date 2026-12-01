@@ -1,0 +1,11 @@
+{
+  "id": "pel-invalid-json-single-quotes",
+  "description": "Single-quoted strings are not JSON.",
+  "input": {
+    "utf8": "['a']"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "invalid_json"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "record-invalid-key-file-before-parse",
+  "description": "precedence: key file before a record that is not JSON",
+  "input": {
+    "utf8": "{"
+  },
+  "keys": {
+    "utf8": "[1]"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": false,
+    "error_code": "invalid_key_file",
+    "error_path": null,
+    "record_hash": null,
+    "signed": false,
+    "key_id": null,
+    "warnings": []
+  }
+}

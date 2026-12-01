@@ -1,0 +1,11 @@
+{
+  "id": "pel-invalid-json-leading-zero",
+  "description": "A leading zero in an integer literal.",
+  "input": {
+    "utf8": "[01]"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "invalid_json"
+  }
+}

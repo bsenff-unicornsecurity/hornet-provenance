@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmitOnError": true,
+    "rootDir": ".",
+    "baseUrl": ".",
+    "paths": {
+      "hornet-cpl": ["../../../src/typescript/dist/index.d.ts"]
+    },
+    "typeRoots": ["../../../src/typescript/node_modules/@types"],
+    "types": ["node"]
+  },
+  "include": ["*.ts"]
+}

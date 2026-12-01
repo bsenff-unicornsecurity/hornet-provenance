@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-negative-exp-double",
+  "description": "Negative sub-1 double keeps its exponent form.",
+  "input": {
+    "utf8": "[-1.5e-9]"
+  },
+  "expected": {
+    "canonical_hex": "5b2d312e35652d395d",
+    "error_code": null
+  }
+}
