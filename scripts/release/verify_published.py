@@ -91,9 +91,7 @@ class Check:
     detail: str = ""
 
     def line(self) -> str:
-        return f"{self.status} {self.what}" + (
-            f": {self.detail}" if self.detail else ""
-        )
+        return f"{self.status} {self.what}" + (f": {self.detail}" if self.detail else "")
 
 
 @dataclass
@@ -170,9 +168,7 @@ def download(version: str, into: Path, github_repo: str) -> None:
         with urllib.request.urlopen(url) as response:
             document = json.loads(response.read())
     except (urllib.error.URLError, ValueError, KeyError) as exc:
-        raise UsageError(
-            f"cannot read the PyPI document for {version}: {exc}"
-        ) from None
+        raise UsageError(f"cannot read the PyPI document for {version}: {exc}") from None
     for filename, url, digest in pypi_files(document):
         try:
             with urllib.request.urlopen(url) as response:
@@ -204,9 +200,7 @@ def download(version: str, into: Path, github_repo: str) -> None:
         proc = subprocess.run(command, capture_output=True, text=True, check=False)
         if proc.returncode != 0:
             tail = (proc.stderr or proc.stdout).strip().splitlines()[-3:]
-            raise UsageError(
-                f"{' '.join(command[:2])} failed: {' | '.join(tail) or 'no output'}"
-            )
+            raise UsageError(f"{' '.join(command[:2])} failed: {' | '.join(tail) or 'no output'}")
 
 
 def _spec_origin(name: str) -> str | None:
@@ -226,9 +220,7 @@ def find_artifacts(directory: Path) -> list[Path]:
         and (
             path.name.endswith(ARTIFACT_SUFFIXES)
             or (
-                path.name.startswith(
-                    ("hornet-verification-worker-", "hornet-cpl-vendor-")
-                )
+                path.name.startswith(("hornet-verification-worker-", "hornet-cpl-vendor-"))
                 and path.suffix == ".zip"
             )
         )
@@ -254,12 +246,7 @@ def install_python(wheel: Path, work: Path) -> Path:
     script_dir = "Scripts" if os.name == "nt" else "bin"
     python = venv_dir / script_dir / ("python.exe" if os.name == "nt" else "python")
     purelib = subprocess.run(
-        [
-            str(python),
-            "-I",
-            "-c",
-            "import sysconfig; print(sysconfig.get_paths()['purelib'])",
-        ],
+        [str(python), "-I", "-c", "import sysconfig; print(sysconfig.get_paths()['purelib'])"],
         capture_output=True,
         text=True,
         check=True,
@@ -330,8 +317,7 @@ def install_npm(tarball: Path, work: Path) -> Path:
     prefix = work / "npm"
     prefix.mkdir(parents=True)
     (prefix / "package.json").write_text(
-        json.dumps({"name": "hcpl-verify-kit", "private": True}) + "\n",
-        encoding="utf-8",
+        json.dumps({"name": "hcpl-verify-kit", "private": True}) + "\n", encoding="utf-8"
     )
     proc = subprocess.run(
         [
@@ -369,15 +355,11 @@ def rust_cli(option: str | None) -> Path | None:
 
 
 def _stderr_tail(stderr: str, limit: int = 300) -> str:
-    text = " ".join(
-        line.strip() for line in (stderr or "").strip().splitlines() if line.strip()
-    )
+    text = " ".join(line.strip() for line in (stderr or "").strip().splitlines() if line.strip())
     return text[-limit:] if len(text) > limit else text
 
 
-def verify_chain(
-    kit: Kit, cli: str, program: Path, artifact: Path, bundle: Path
-) -> None:
+def verify_chain(kit: Kit, cli: str, program: Path, artifact: Path, bundle: Path) -> None:
     """Run ``verify-chain --json`` with *program* and record the Run and Check."""
     proc = subprocess.run(
         [
@@ -428,12 +410,7 @@ def readme_blocks(readme: Path) -> list[tuple[str, str]]:
                 index += 1
             marker = MARKER.match(lines[start - 1]) if start > 0 else None
             kind = marker.group(1) if marker else None
-            if kind in ("run", "chain-cli") and lang in (
-                "bash",
-                "sh",
-                "shell",
-                "python",
-            ):
+            if kind in ("run", "chain-cli") and lang in ("bash", "sh", "shell", "python"):
                 blocks.append((lang, "\n".join(body) + "\n"))
         index += 1
     return blocks
@@ -447,9 +424,7 @@ def quickstart(kit: Kit, program: Path, readme: Path, work: Path) -> None:
         return
     directory = work / "quickstart"
     directory.mkdir(parents=True, exist_ok=True)
-    env = {
-        k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "VIRTUAL_ENV")
-    }
+    env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "VIRTUAL_ENV")}
     env["PATH"] = str(program.parent) + os.pathsep + env.get("PATH", "")
     python = program.parent / ("python.exe" if os.name == "nt" else "python")
     count = 0
@@ -477,14 +452,10 @@ def quickstart(kit: Kit, program: Path, readme: Path, work: Path) -> None:
             )
             return
         count += 1
-    kit.add(
-        "PASS", "quickstart", f"{count} README blocks with the installed hornet-cpl"
-    )
+    kit.add("PASS", "quickstart", f"{count} README blocks with the installed hornet-cpl")
 
 
-def verify(
-    args: argparse.Namespace, directory: Path, work: Path, source: str, version: str
-) -> Kit:
+def verify(args: argparse.Namespace, directory: Path, work: Path, source: str, version: str) -> Kit:
     """Run the four kit steps over the artifacts in *directory*."""
     keys = Path(args.keys)
     if not keys.is_file():
@@ -494,15 +465,9 @@ def verify(
     has_bundle: dict[str, bool] = {}
     for artifact in artifacts:
         kit.artifacts[artifact.name] = hashlib.sha256(artifact.read_bytes()).hexdigest()
-        has_bundle[artifact.name] = (
-            artifact.parent / f"{artifact.name}{BUNDLE_SUFFIX}"
-        ).is_file()
+        has_bundle[artifact.name] = (artifact.parent / f"{artifact.name}{BUNDLE_SUFFIX}").is_file()
         if not has_bundle[artifact.name]:
-            kit.add(
-                "FAIL",
-                f"bundle {artifact.name}",
-                f"missing {artifact.name}{BUNDLE_SUFFIX}",
-            )
+            kit.add("FAIL", f"bundle {artifact.name}", f"missing {artifact.name}{BUNDLE_SUFFIX}")
     clis: dict[str, Path] = {}
     wheels = [artifact for artifact in artifacts if artifact.name.endswith(".whl")]
     if len(wheels) == 1:
@@ -515,9 +480,7 @@ def verify(
             kit.clis["python"] = f"`{wheels[0].name}`"
             kit.add("PASS", "install python")
     else:
-        kit.add(
-            "FAIL", "install python", f"expected exactly one wheel, found {len(wheels)}"
-        )
+        kit.add("FAIL", "install python", f"expected exactly one wheel, found {len(wheels)}")
     tarballs = [artifact for artifact in artifacts if artifact.name.endswith(".tgz")]
     if len(tarballs) == 1:
         try:
@@ -530,9 +493,7 @@ def verify(
             kit.add("PASS", "install typescript")
     else:
         kit.add(
-            "FAIL",
-            "install typescript",
-            f"expected exactly one tarball, found {len(tarballs)}",
+            "FAIL", "install typescript", f"expected exactly one tarball, found {len(tarballs)}"
         )
     rust = rust_cli(args.rust_cli)
     if rust is None:
@@ -566,9 +527,7 @@ def transcript(kit: Kit) -> str:
     lines: list[str] = []
     lines.append(f"# Verification of {PACKAGE} {kit.version}")
     lines.append("")
-    lines.append(
-        f"- Date (UTC): {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}"
-    )
+    lines.append(f"- Date (UTC): {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}")
     lines.append(f"- Source: {kit.source}")
     key_digest = hashlib.sha256(kit.keys.read_bytes()).hexdigest()
     lines.append(f"- Keys: `{kit.keys.name}` (sha256 `{key_digest}`)")
@@ -593,9 +552,7 @@ def transcript(kit: Kit) -> str:
     lines.append("| Artifact | CLI | Exit status | Result |")
     lines.append("|---|---|---|---|")
     for run in kit.runs:
-        lines.append(
-            f"| `{run.artifact}` | {run.cli} | {run.exit_status} | {run.result} |"
-        )
+        lines.append(f"| `{run.artifact}` | {run.cli} | {run.exit_status} | {run.result} |")
     lines.append("")
     lines.append("## Checks")
     lines.append("")
@@ -615,9 +572,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--out")
     parser.add_argument("--rust-cli", dest="rust_cli", default=None)
     parser.add_argument("--github-repo", default=GITHUB_REPO, dest="github_repo")
-    parser.add_argument(
-        "--skip-quickstart", action="store_true", dest="skip_quickstart"
-    )
+    parser.add_argument("--skip-quickstart", action="store_true", dest="skip_quickstart")
     return parser
 
 
@@ -637,9 +592,7 @@ def main(argv: list[str] | None = None) -> int:
                 directory.mkdir()
                 download(args.from_registries, directory, args.github_repo)
                 source = f"PyPI, npm and the GitHub release v{args.from_registries}"
-            kit = verify(
-                args, directory, work, source, version_of(find_artifacts(directory))
-            )
+            kit = verify(args, directory, work, source, version_of(find_artifacts(directory)))
     except UsageError as exc:
         print(f"verify_published: error: {exc}", file=sys.stderr)
         return 2

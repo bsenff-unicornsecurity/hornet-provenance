@@ -48,9 +48,7 @@ def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--artifact", action="append", required=True)
     p.add_argument("--attestation", action="append", required=True)
-    p.add_argument(
-        "--attestation-id", help="ref_id of the attestation (default slsa:<file name>)"
-    )
+    p.add_argument("--attestation-id", help="ref_id of the attestation (default slsa:<file name>)")
     p.add_argument("--release-commit", default="HEAD")
     p.add_argument(
         "--allow-ancestor",
@@ -64,9 +62,7 @@ def _parser() -> argparse.ArgumentParser:
         help="record_id of a CI verify record",
     )
     p.add_argument("--tool-version", action="append", default=[], help="NAME=VERSION")
-    p.add_argument(
-        "--keys", required=True, help="the pinned key file (provenance/keys.json)"
-    )
+    p.add_argument("--keys", required=True, help="the pinned key file (provenance/keys.json)")
     p.add_argument("--git-repo", default=".")
     p.add_argument("--key", required=True, help="operator private key file (mode 0600)")
     p.add_argument("--signer-id", default="operator")
@@ -89,9 +85,9 @@ def build_tool(name: str) -> str:
         return "python-build"
     if name.endswith(".tgz"):
         return "npm"
-    if name.startswith(
-        ("hornet-verification-worker-", "hornet-cpl-vendor-")
-    ) and name.endswith(".zip"):
+    if name.startswith(("hornet-verification-worker-", "hornet-cpl-vendor-")) and name.endswith(
+        ".zip"
+    ):
         return "git"
     raise rc.ChainError(f"unknown artifact type: {name}")
 
@@ -126,9 +122,7 @@ def _main(argv: Sequence[str] | None) -> int:
     for record_id in args.verify_record:
         record = store.get(record_id)
         if record is None:
-            raise rc.ChainError(
-                f"verify record {record_id} not found in {args.out_dir}"
-            )
+            raise rc.ChainError(f"verify record {record_id} not found in {args.out_dir}")
         verify_refs.append(rc.ref_to(record))
 
     failed = False
@@ -136,9 +130,7 @@ def _main(argv: Sequence[str] | None) -> int:
         artifact = _read(path, "artifact")
         attestation_path = args.attestation[0 if len(args.attestation) == 1 else index]
         attestation = _read(attestation_path, "attestation")
-        attestation_id = (
-            args.attestation_id or f"slsa:{os.path.basename(attestation_path)}"
-        )
+        attestation_id = args.attestation_id or f"slsa:{os.path.basename(attestation_path)}"
         tool = build_tool(name)
         build = rc.build_record(
             step="build",
