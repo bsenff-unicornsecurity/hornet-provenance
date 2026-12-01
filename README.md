@@ -29,6 +29,7 @@ claimed.
 ## Evaluate HORNET Provenance
 
 - **Try an offline receipt chain** with the quickstart below.
+- **Trace a logo through models and tools** with the [signed bootstrap example](examples/code-journey/README.md).
 - **Try the hosted verifier locally** with the [Cloudflare Worker example](examples/verification-worker/README.md).
 - **Evaluate from an agent or CI** with [AGENTS.md](AGENTS.md) and the [versioned OpenAPI contract](examples/verification-worker/openapi.json).
 

@@ -7,6 +7,13 @@ Start with the [human quickstart](README.md#quickstart-5-minutes-no-services) or
 - `test-vectors/v0.2` contains conformance inputs and expected outcomes. `tests/interop` compares reports across SDKs.
 - `examples/verification-worker` is the hosted verification example. The installed TypeScript package exposes the same verifier as `hornet-cpl/core`.
 
+## Trace a model and tool workflow
+
+Use the [signed bootstrap simulation](examples/code-journey/README.md) to
+check the exact bytes of prompts, model outputs, tool inputs and responses,
+and a PNG. It includes a copy-ready agent task, fixture data, and a
+fresh-run recipe that works offline.
+
 ## Automated evaluation
 
 For a local verifier, install the Python SDK from `./src/python[sign]` and use `hornet-cpl verify-chain --bundle BUNDLE --keys PINNED_KEYS --artifact ARTIFACT --json`. Validate the exit code, `valid`, and `artifact_checked`. Use separately pinned keys. A successful signature proves the record under the chosen key and leaves the truth of the recorded claims to the relying party.
