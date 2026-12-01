@@ -39,10 +39,12 @@ SOURCE_PATHS = (
     "docs/architecture",
     "docs/examples",
     "docs/specs",
+    "examples/code-journey",
     "examples/integrations",
     "examples/model-turn",
     "examples/otel",
     "examples/verification-worker",
+    "media-kit/logo.png",
     "schemas",
     "scripts/release/vendor_snapshot.py",
     "scripts/release/VENDOR.md",
@@ -82,6 +84,8 @@ A complete vendor release includes the prebuilt TypeScript npm package under
 packages/. Install the local tarball to use hornet-cpl/core without an SDK
 build. Install Python from src/python with the sign extra for offline receipt
 verification after its dependencies are installed.
+
+For a signed model, tool, and PNG example, see examples/code-journey/README.md.
 
 See the separately distributed VENDOR-RELEASE.md for the archive, manifest,
 and npm package digests.
