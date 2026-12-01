@@ -257,10 +257,12 @@ describe('emit', () => {
 });
 
 describe('keygen', () => {
-  it('writes a 0600 private key and a PEL 5.1 key file that round-trip', () => {
+  it('writes a private key and a PEL 5.1 key file that round-trip', () => {
     const r = run(['keygen', '--out-private', at('k.key'), '--out-key-file', at('k.json')]);
     expect(r.code).toBe(0);
-    expect(fs.statSync(at('k.key')).mode & 0o777).toBe(0o600);
+    if (process.platform !== 'win32') {
+      expect(fs.statSync(at('k.key')).mode & 0o777).toBe(0o600);
+    }
     const text = fs.readFileSync(at('k.json'), 'utf8');
     const entry = JSON.parse(text)[0];
     expect(text).toBe(line([entry]));

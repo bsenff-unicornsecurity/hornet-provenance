@@ -2,6 +2,7 @@
 #
 # Jobs:
 #   python        — pytest on Python 3.10, 3.11, 3.12 and 3.13
+#   windows       - native Windows checkout, CLI and conformance smoke
 #   python-lint   — black, ruff and mypy (versions pinned by the dev extra)
 #   typescript    — npm build, lint, format check and test on Node 18, 20 and 22
 #   rust          — cargo fmt, clippy and the full test suite (stable and MSRV 1.75)
@@ -68,6 +69,47 @@ jobs:
       - name: Pytest
         working-directory: src/python
         run: python -m pytest
+
+  windows:
+    name: Windows checkout and SDK smoke
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Simulate a Windows checkout with automatic CRLF conversion
+        run: git config --global core.autocrlf true
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: src/python/pyproject.toml
+
+      - name: Check the Python CLI, license files, and conformance bytes
+        run: |
+          python -m pip install -e "src/python[sign]" pytest
+          python -m pytest -q tests/python/test_cli.py tests/python/test_license_files.py tests/python/test_vectors.py
+          python -m pytest -q tests/python/test_prerelease_audit.py -k links
+
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: src/typescript/package-lock.json
+
+      - name: Build and test the TypeScript SDK
+        working-directory: src/typescript
+        run: |
+          npm ci
+          npm run build
+          npm run format:check
+          npm test -- --runInBand
 
   # ------------------------------------------------------------------
   # Python: format, lint, type-check (once; the tools are version-pinned)
