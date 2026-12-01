@@ -8,9 +8,9 @@
 #      root version fields of src/typescript/package-lock.json, and
 #      src/rust/Cargo.toml and the root crate in Cargo.lock. Python uses
 #      the PEP 440 spelling of prerelease versions.
-#   2. build         — sdist, wheel, npm tarball and verifier example ZIP; SHA256SUMS; a CycloneDX
+#   2. build         — sdist, wheel, npm tarball, vendor ZIP and verifier example ZIP; SHA256SUMS; a CycloneDX
 #                      SBOM of the three SDK distributions (unpacked);
-#                      a SLSA build-provenance attestation for all four
+#                      a SLSA build-provenance attestation for all five
 #                      artifacts (actions/attest-build-provenance).
 #   3. draft-release — uploads the artifacts, SHA256SUMS and the SBOM to a
 #                      DRAFT GitHub Release.
@@ -152,7 +152,7 @@ jobs:
       - name: Set up Node (no cache)
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: "22"
+          node-version: "22.14.0"
           package-manager-cache: false
 
       - name: Build sdist and wheel
@@ -161,12 +161,8 @@ jobs:
           python -m pip install build==1.6.1
           python -m build --sdist --wheel --outdir dist/ src/python
 
-      - name: Build npm tarball
-        working-directory: src/typescript
-        run: |
-          npm ci --ignore-scripts
-          npm run build
-          npm pack --pack-destination ../../dist
+      - name: Build canonical vendor archive and npm tarball
+        run: python3 scripts/release/vendor_snapshot.py build "$GITHUB_SHA" --out dist
 
       - name: Package the verification Worker example
         run: |
@@ -177,11 +173,12 @@ jobs:
       - name: List artifacts and digests
         working-directory: dist
         run: |
-          expected=("hornet_cpl-${PYTHON_VERSION}.tar.gz" "hornet_cpl-${PYTHON_VERSION}-py3-none-any.whl" "hornet-cpl-${VERSION}.tgz" "hornet-verification-worker-${VERSION}.zip")
+          expected=("hornet_cpl-${PYTHON_VERSION}.tar.gz" "hornet_cpl-${PYTHON_VERSION}-py3-none-any.whl" "hornet-cpl-${VERSION}.tgz" "hornet-verification-worker-${VERSION}.zip" "hornet-cpl-vendor-${GITHUB_SHA:0:12}.zip")
           for f in "${expected[@]}"; do
             [ -f "$f" ] || { echo "::error::missing artifact $f"; ls -l; exit 1; }
           done
-          [ "$(find . -mindepth 1 -maxdepth 1 | wc -l)" -eq 4 ] || { echo "::error::unexpected files in dist/"; ls -l; exit 1; }
+          [ "$(find . -mindepth 1 -maxdepth 1 | wc -l)" -eq 6 ] || { echo "::error::unexpected files in dist/"; ls -l; exit 1; }
+          test -s VENDOR-RELEASE.md
           sha256sum "${expected[@]}" > SHA256SUMS
           cat SHA256SUMS
 
@@ -194,8 +191,8 @@ jobs:
           tar -xzf "dist/hornet_cpl-${PYTHON_VERSION}.tar.gz" -C "$stage/sdist"
           tar -xzf "dist/hornet-cpl-${VERSION}.tgz" -C "$stage/npm"
 
-      # The SBOM describes only what ships: the unpacked wheel, sdist and npm
-      # tarball, not the repository (which holds dev-only dependencies). syft's
+      # The SBOM describes the unpacked wheel, sdist and npm tarball.
+      # The source ZIPs use the release checksums and attestations. syft's
       # directory scan does not read a bare package.json by default, so the npm
       # package cataloger is added.
       - name: SBOM (CycloneDX, syft)
@@ -233,6 +230,7 @@ jobs:
             dist/hornet_cpl-${{ env.PYTHON_VERSION }}-py3-none-any.whl
             dist/hornet-cpl-${{ env.VERSION }}.tgz
             dist/hornet-verification-worker-${{ env.VERSION }}.zip
+            dist/hornet-cpl-vendor-*.zip
 
       - name: Upload dist
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -252,6 +250,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write # create the draft release
+      actions: read # resolve CI for the tagged commit
     steps:
       - name: Download dist
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -266,10 +265,23 @@ jobs:
         run: |
           prerelease=()
           if [[ "$TAG" == *-* ]]; then prerelease+=(--prerelease); fi
+          ci_url="$(gh run list --workflow ci.yml --branch main --commit "$GITHUB_SHA" \
+            --event push --status success --limit 1 --json url --jq '.[0].url // empty')"
+          if [ -z "$ci_url" ]; then
+            echo "::error::The tagged commit needs a successful CI run on main before release"
+            exit 1
+          fi
+          {
+            echo "Draft. Release provenance and approvals are pending."
+            echo
+            echo "- Full SDK CI, including Rust: $ci_url"
+            echo "- Build and downloadable job artifacts: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "- Exact vendor commit and digests: VENDOR-RELEASE.md"
+          } > "$RUNNER_TEMP/release-notes.md"
           gh release create "$TAG" dist/* "${prerelease[@]}" \
             --draft --verify-tag \
             --title "$TAG" \
-            --notes "Draft: publish is paused for the release provenance chain. One <artifact>.provenance.json bundle per artifact is attached before approval."
+            --notes-file "$RUNNER_TEMP/release-notes.md"
 
   # ------------------------------------------------------------------
   # 4. Publish (paused on the `release` environment's required reviewer)
@@ -312,6 +324,7 @@ jobs:
           (cd dist && sha256sum --check --strict SHA256SUMS)
           (cd release-assets && sha256sum --check --strict ../dist/SHA256SUMS)
           cmp dist/SHA256SUMS release-assets/SHA256SUMS
+          cmp dist/VENDOR-RELEASE.md release-assets/VENDOR-RELEASE.md
           cmp "dist/hornet-cpl-$VERSION.cdx.json" "release-assets/hornet-cpl-$VERSION.cdx.json"
           diff -u \
             <({ (cd dist && printf '%s\n' *); awk '{ print $2 ".provenance.json" }' dist/SHA256SUMS; } | LC_ALL=C sort) \
@@ -322,7 +335,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for f in dist/hornet_cpl-"$PYTHON_VERSION".tar.gz dist/hornet_cpl-"$PYTHON_VERSION"-py3-none-any.whl dist/hornet-cpl-"$VERSION".tgz dist/hornet-verification-worker-"$VERSION".zip; do
+          for f in dist/hornet_cpl-"$PYTHON_VERSION".tar.gz dist/hornet_cpl-"$PYTHON_VERSION"-py3-none-any.whl dist/hornet-cpl-"$VERSION".tgz dist/hornet-verification-worker-"$VERSION".zip dist/hornet-cpl-vendor-"${GITHUB_SHA:0:12}".zip; do
             gh attestation verify "$f" --repo "$GITHUB_REPOSITORY" \
               --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
               --source-digest "$GITHUB_SHA" --source-ref "$GITHUB_REF" \
@@ -339,7 +352,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e 'src/python[sign]'
           test -f provenance/keys.json || { echo "::error::provenance/keys.json missing at $TAG"; exit 1; }
-          for name in hornet_cpl-"$PYTHON_VERSION".tar.gz hornet_cpl-"$PYTHON_VERSION"-py3-none-any.whl hornet-cpl-"$VERSION".tgz hornet-verification-worker-"$VERSION".zip; do
+          for name in hornet_cpl-"$PYTHON_VERSION".tar.gz hornet_cpl-"$PYTHON_VERSION"-py3-none-any.whl hornet-cpl-"$VERSION".tgz hornet-verification-worker-"$VERSION".zip hornet-cpl-vendor-"${GITHUB_SHA:0:12}".zip; do
             bundle="release-assets/$name.provenance.json"
             test -f "$bundle" || { echo "::error::missing $name.provenance.json on the draft release"; exit 1; }
             hornet-cpl verify-chain --bundle "$bundle" --keys provenance/keys.json --artifact "dist/$name"

@@ -33,7 +33,7 @@ For your own public inputs, serialize the bundle file as the JSON string `bundle
 
 ## Trust and deployment
 
-The built-in `demo` profile uses a synthetic fixture's public key and a fixed tenant policy. For real publisher checks, replace [publisher-policy.json](publisher-policy.json) with an object containing `keys` in PEL key-file format and, when needed, a scope object with `extension`, `field`, `expectedValue`, and optional `signerId`. Pin the keys through your release trust process. A request can select a profile. Its bundle key hints and extra request fields confer no trust.
+The built-in `demo` profile uses a synthetic fixture's public key and a fixed tenant policy. For real publisher checks, replace [publisher-policy.json](publisher-policy.json) with an object containing `keys` in PEL key-file format and, when needed, a scope object with `extension`, `field`, `expectedValue`, and optional `signerId`. The enabled profile serves its PEL keys at `/provenance/keys.json`. Pin those keys or the digest of a versioned release key file through an independent trust channel. A request can select a profile. Its bundle key hints and extra request fields confer no trust.
 
 The Worker reads at most 384 KiB from the request body, accepts artifacts up to 64 KiB, and permits at most 32 receipts per chain. It performs no remote fetches and writes no submission data to storage. The example disables invocation logs and traces, and sends no-store responses. Use the offline CLI for confidential evidence. The report confirms integrity and policy under the selected keys. It leaves factual correctness and external-input provenance to the relying party.
 

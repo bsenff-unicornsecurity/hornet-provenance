@@ -10,7 +10,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import { createHash, createPublicKey, type KeyObject, verify as cryptoVerify } from 'node:crypto';
+import { createHash } from 'node:crypto';
 
 import {
   ED25519_L,
@@ -130,14 +130,6 @@ function toLE32(n: bigint): Buffer {
     n = n / 256n;
   }
   return o;
-}
-
-function spki(pk: Buffer): KeyObject {
-  return createPublicKey({
-    key: Buffer.concat([hex('302a300506032b6570032100'), pk]),
-    format: 'der',
-    type: 'spki',
-  });
 }
 
 // The RFC 8032 section 7.1 test vectors: [seed, public key, message, sig].
@@ -434,7 +426,7 @@ describe('PEL 4.6 point and small-order checks', () => {
     }
   });
 
-  it('raw node:crypto accepts the small-order forgery; verifyEd25519 rejects it', () => {
+  it('verifyEd25519 rejects the small-order vector', () => {
     // Find the first 'forge-N' message whose k = SHA-512(R || A || M) mod L
     // is 7 mod 8 (R = A = the order-8 point, S = 0).
     let m: Buffer | null = null;
@@ -453,7 +445,6 @@ describe('PEL 4.6 point and small-order checks', () => {
     expect(m).not.toBeNull();
     const message = m as Buffer;
     const forgery = Buffer.concat([Q8, Buffer.alloc(32)]);
-    expect(cryptoVerify(null, message, spki(Q8), forgery)).toBe(true);
     expect(verifyEd25519(Q8, forgery, message)).toBe(false);
     expectInvalidKeyFile(() =>
       loadKeyFile(
@@ -465,7 +456,7 @@ describe('PEL 4.6 point and small-order checks', () => {
     );
   });
 
-  it('raw node:crypto accepts the mixed-order vector; verifySignature rejects it', () => {
+  it('verifySignature rejects the mixed-order vector', () => {
     expect(isCanonicalPoint(MIXED_KEY)).toBe(true);
     expect(isSmallOrder(MIXED_KEY)).toBe(false);
     const r = clone(A);
@@ -478,7 +469,6 @@ describe('PEL 4.6 point and small-order checks', () => {
     };
     const xs = b64urlDecode(MIXED_VALUE, 64);
     expect(xs.subarray(0, 32)).toEqual(Q8);
-    expect(cryptoVerify(null, signingInput(r), spki(MIXED_KEY), xs)).toBe(true);
     expect(verifyEd25519(MIXED_KEY, xs, signingInput(r))).toBe(false);
     const d = verifySignature(
       r,

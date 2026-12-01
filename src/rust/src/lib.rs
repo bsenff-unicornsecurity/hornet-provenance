@@ -14,6 +14,7 @@
 //! - [`build`]: build identification ([`build_info`]).
 //! - [`extensions`]: the registered extensions and lifecycle vocabulary
 //!   (CPL 3.9, 3.11, 3.12).
+//! - [`export_inventory`]: checked ancestry against a signed export's inventory.
 //! - [`validator`]: the record-model findings (CPL 6) and the verification
 //!   procedure of PEL 5.2 with the PEL 5.3 report.
 //! - [`cli`]: the `hornet-cpl` command-line interface (CPL/PEL v0.2).
@@ -30,6 +31,7 @@ pub mod chain;
 pub mod cli;
 pub mod emitter;
 pub mod error;
+pub mod export_inventory;
 pub mod extensions;
 pub mod pel;
 pub mod record;
@@ -46,6 +48,7 @@ pub use chain::{
 };
 pub use emitter::{CPLEmitter, Ed25519Signer, EmitRequest, RecordSigner};
 pub use error::{ErrorCode, PelError};
+pub use export_inventory::{build_export_inventory, verify_export_inventory, EXPORT_INVENTORY};
 pub use record::CPLRecord;
 pub use types::CPLRecordError;
 pub use validator::{validate_record, validate_record_bytes, Trust, ValidationReport};

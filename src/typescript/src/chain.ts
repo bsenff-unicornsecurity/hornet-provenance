@@ -144,7 +144,7 @@ export class MemoryRecordStore implements RecordStore {
   }
 
   /**
-   * Add or replace a record, keyed by its record_id (copied).
+   * Add or replace a record by ID. Use putIfAbsentOrIdentical for a write-once application store.
    *
    * @throws TypeError for a value that is neither a plain object nor has toDict()
    * @throws RangeError when record_id is not a string

@@ -119,7 +119,7 @@ with the original signed bytes when they already exist.
 
 ### Signing service request contract
 
-Version 1 of the reference JSON envelope has exactly two fields. Set
+The reference transport uses a version 1 JSON envelope with exactly two fields. The transport service enforces the version and its envelope shape before decoding. The SDK helper accepts decoded signing bytes. Set
 `version` to `1` and put the unpadded base64url PEL signing input in
 `signing_input`. Use a transport body limit and authenticate the service
 caller before parsing. Reject an unsupported envelope version. The transport
@@ -149,3 +149,12 @@ historical evidence where policy permits.
 ## License
 
 Apache-2.0. See [LICENSE](./LICENSE).
+
+### SDK stability in 1.0
+
+The documented `hornet-cpl` and `hornet-cpl/core` entry points follow semantic
+versioning for supported APIs. Import from those entry points to inherit that
+contract. Implementation files and deep import paths are internal. The 1.x
+verifiers retain support for existing CPL wire 0.2 bundles and the frozen
+signed conformance fixtures. If another wire version is added, dispatch
+verification by each document's declared version and reject unsupported versions.

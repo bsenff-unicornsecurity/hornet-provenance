@@ -410,17 +410,28 @@ def test_conflicting_record_is_refused(tmp_path: Path) -> None:
     assert len(chain.record_files()) == count
 
 
-def test_no_key_material_printed(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "invalid_mode",
+    [
+        False,
+        pytest.param(True, marks=pytest.mark.skipif(os.name == "nt", reason="POSIX file modes")),
+    ],
+)
+def test_no_key_material_printed(tmp_path: Path, invalid_mode: bool) -> None:
     chain, _artifacts = _full_chain(tmp_path)
-    # An unsafe key file mode is refused without echoing the path or bytes.
-    loose = chain.tmp / "secrets" / "loose.key"
-    loose.write_text(_b64url(bytes.fromhex(OPERATOR_SEED_HEX)) + "\n", encoding="ascii")
-    os.chmod(loose, 0o644)
+    # Refuse a malformed key or loose POSIX permissions without echoing the path or seed.
+    invalid_key = chain.tmp / "secrets" / "invalid.key"
+    if invalid_mode:
+        _key_file(invalid_key, OPERATOR_SEED_HEX)
+        os.chmod(invalid_key, 0o644)
+    else:
+        seed = _b64url(bytes.fromhex(OPERATOR_SEED_HEX))
+        invalid_key.write_text(seed + "!\n", encoding="ascii")
     chain.run(
         "emit_merge_record.py", "HCPL-T-1",
         "--board-json", str(chain.board),
         "--git-repo", str(chain.repo),
-        "--key", str(loose),
+        "--key", str(invalid_key),
         "--out-dir", str(chain.records),
         expect=2,
     )  # fmt: skip

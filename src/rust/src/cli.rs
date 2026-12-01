@@ -11,8 +11,8 @@ use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::chain::{
-    collect, verify_bundle_with, verify_scoped_bundle, AcceptedProfiles, BundleScopePolicy,
-    CollectError, DirectoryRecordStore, Limits,
+    collect, verify_bundle_with, verify_export_inventory, verify_scoped_bundle, AcceptedProfiles,
+    BundleScopePolicy, CollectError, DirectoryRecordStore, Limits,
 };
 use crate::error::ErrorCode;
 use crate::pel::{self, EMPTY_HASH};
@@ -41,9 +41,11 @@ commands:
   verify-chain --bundle F|- --keys F|- [--artifact F|-] [--max-LIMIT N]...
                [--accept-profile chained-only] [--build-info] [--json]
                [--scope-extension X --scope-field F --scope-value V [--required-signer S]]
+               [--verify-export-inventory]
       verify a bundle (CPL 5.4) and print the CPL 4.6 report; LIMIT is one of
       bundle-bytes, records, record-bytes, input-refs, nesting-depth (CPL 4.4);
       --accept-profile chained-only accepts unsigned records that declare it (CPL 3.14)
+      --verify-export-inventory requires the signed export's ancestor inventory to match
   --version (or version) [--build]
       print the SDK version and the CPL version, and with --build the source commit
 
@@ -118,7 +120,10 @@ const FLAG_OPTIONS: &[(&str, &[&str])] = &[
     ("emit", &[]),
     ("verify", &["--require-signature", "--json"]),
     ("bundle", &[]),
-    ("verify-chain", &["--json", "--build-info"]),
+    (
+        "verify-chain",
+        &["--json", "--build-info", "--verify-export-inventory"],
+    ),
 ];
 
 /// Number of positional arguments each command takes.
@@ -1114,7 +1119,10 @@ fn cmd_bundle(
     }
     let mut name = opt(options, "--name").unwrap_or("");
     if opt(options, "--name").is_none() {
-        let base = out.rsplit('/').next().unwrap_or(out);
+        let base = std::path::Path::new(out)
+            .file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or(out);
         name = base;
         if name.ends_with(BUNDLE_SUFFIX) && name.len() > BUNDLE_SUFFIX.len() {
             name = &name[..name.len() - BUNDLE_SUFFIX.len()];
@@ -1218,6 +1226,19 @@ fn cmd_verify_chain(
         opt(options, "--scope-value"),
         opt(options, "--required-signer"),
     );
+    let inventory_requested = flags.iter().any(|flag| flag == "--verify-export-inventory");
+    if inventory_requested {
+        if scope_options != (None, None, None, None) {
+            return Err(CliError(
+                "--verify-export-inventory cannot be combined with scope options".into(),
+            ));
+        }
+        if opt(options, "--accept-profile").is_some() {
+            return Err(CliError(
+                "--verify-export-inventory cannot be combined with --accept-profile".into(),
+            ));
+        }
+    }
     let scope = match scope_options {
         (None, None, None, None) => None,
         (Some(extension), Some(field), Some(value), signer) => Some(
@@ -1248,20 +1269,35 @@ fn cmd_verify_chain(
     let artifact_bytes = artifact_arg.map(|p| read_file(p, stdin)).transpose()?;
     let trust = Trust::KeyFile(&keys_bytes);
     let artifact = artifact_bytes.as_deref();
-    let (report, scoped_valid, scoped_value) = if let Some(policy) = &scope {
+    let (report, valid, policy_result) = if let Some(policy) = &scope {
         let scoped =
             verify_scoped_bundle(&bundle_bytes, trust, artifact, &limits, &accepted, policy);
         (
             scoped.chain,
             scoped.valid,
-            scoped
-                .scope_policy
-                .map_or(Value::Null, |outcome| outcome.to_value()),
+            Some((
+                "scopePolicy",
+                scoped
+                    .scope_policy
+                    .map_or(Value::Null, |outcome| outcome.to_value()),
+            )),
+        )
+    } else if inventory_requested {
+        let checked = verify_export_inventory(&bundle_bytes, trust, artifact, &limits);
+        (
+            checked.chain,
+            checked.valid,
+            Some((
+                "inventory",
+                checked
+                    .inventory
+                    .map_or(Value::Null, |outcome| outcome.to_value()),
+            )),
         )
     } else {
         let report = verify_bundle_with(&bundle_bytes, trust, artifact, &limits, &accepted);
         let valid = report.valid;
-        (report, valid, Value::Null)
+        (report, valid, None)
     };
     let mut value = report.to_value();
     if !huge.is_empty() {
@@ -1274,7 +1310,8 @@ fn cmd_verify_chain(
         }
     }
     let as_json = flags.iter().any(|flag| flag == "--json");
-    if scope.is_some() {
+    let policy_name = policy_result.as_ref().map(|(name, _)| *name);
+    if let Some((name, policy_value)) = policy_result {
         if !as_json {
             if let Value::Object(chain) = &mut value {
                 chain.insert(
@@ -1284,9 +1321,9 @@ fn cmd_verify_chain(
             }
         }
         let mut outcome = Map::new();
-        outcome.insert("valid", Value::Bool(scoped_valid));
+        outcome.insert("valid", Value::Bool(valid));
         outcome.insert("chain", value);
-        outcome.insert("scopePolicy", scoped_value);
+        outcome.insert(name, policy_value);
         value = Value::Object(outcome);
     }
     if as_json {
@@ -1295,9 +1332,9 @@ fn cmd_verify_chain(
         let _ = stdout.write_all(&bytes);
         let _ = stdout.write_all(b"\n");
         let _ = stdout.flush();
-    } else if scope.is_some() {
+    } else if let Some(policy_name) = policy_name {
         let map = value.as_object().unwrap();
-        for member in ["valid", "chain", "scopePolicy"] {
+        for member in ["valid", "chain", policy_name] {
             out_line(
                 stdout,
                 &format!("{member}: {}", jcs(map.get(member).unwrap())),
@@ -1318,7 +1355,7 @@ fn cmd_verify_chain(
         }
         let _ = stdout.flush();
     }
-    if scoped_valid {
+    if valid {
         return Ok(0);
     }
     if report

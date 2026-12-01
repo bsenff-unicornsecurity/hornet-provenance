@@ -130,7 +130,9 @@ and then waits for approval in the `release` environment. While it waits:
 
 ```bash
 gh release download v1.0.0 --dir dist
-gh attestation verify dist/hornet_cpl-1.0.0-py3-none-any.whl --repo <owner>/<repo>   # each artifact
+gh attestation verify dist/hornet_cpl-1.0.0-py3-none-any.whl --repo <owner>/<repo> \
+  --signer-workflow <owner>/<repo>/.github/workflows/release.yml \
+  --source-ref refs/tags/v1.0.0 --source-digest <release-source-sha> --deny-self-hosted-runners
 gh attestation download dist/hornet_cpl-1.0.0-py3-none-any.whl --repo <owner>/<repo> # writes <digest>.jsonl
 
 python scripts/provenance/compose_release.py \
@@ -138,6 +140,7 @@ python scripts/provenance/compose_release.py \
   --artifact dist/hornet_cpl-1.0.0.tar.gz \
   --artifact dist/hornet-cpl-1.0.0.tgz \
   --artifact dist/hornet-verification-worker-1.0.0.zip \
+  --artifact dist/hornet-cpl-vendor-<12-char-source-sha>.zip \
   --attestation <attestation>.jsonl \
   --release-commit v1.0.0 --keys provenance/keys.json \
   --tool-version python-build=<version> --tool-version npm=<version> --tool-version git=<version> \

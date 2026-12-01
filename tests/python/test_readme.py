@@ -220,7 +220,8 @@ def test_quickstart_blocks_run(quickstart: dict[str, Any]) -> None:
     # The quickstart left what it says it leaves.
     assert (work / "records" / "draft.json").is_file()
     assert (work / "summary.txt.provenance.json").is_file()
-    assert oct((work / "signer.key").stat().st_mode & 0o777) == oct(0o600)
+    if os.name != "nt":
+        assert (work / "signer.key").stat().st_mode & 0o777 == 0o600
     # No prompt text in the emitted record.
     record = (work / "records" / "draft.json").read_text(encoding="utf-8")
     assert "precise technical writer" not in record and "one sentence" not in record

@@ -33,6 +33,7 @@ use std::panic::{self, AssertUnwindSafe};
 use std::path::PathBuf;
 
 use crate::error::{ErrorCode, PelError};
+use crate::export_inventory::{evaluate_inventory, ExportInventoryReport, InventoryResult};
 use crate::pel::{self, MaxDepth};
 use crate::signing::declared_signing;
 use crate::trust::{load_key_file, KeyLookup};
@@ -507,6 +508,7 @@ pub struct ScopedBundleReport {
 enum BundleCheck<'a> {
     Default,
     Coverage(&'a mut Vec<UncheckedInput>),
+    Inventory(&'a mut Option<InventoryResult>),
     Scope {
         policy: &'a BundleScopePolicy<'a>,
         result: &'a mut Option<BundleScopeResult>,
@@ -1765,6 +1767,13 @@ fn verify_value_store(
             BundleCheck::Scope { policy, result } => {
                 *result = Some(scope_result(records, &out.records, policy))
             }
+            BundleCheck::Inventory(result) => {
+                *result = Some(evaluate_inventory(
+                    records,
+                    &out.records,
+                    limits.max_records() - 1,
+                ));
+            }
             BundleCheck::Coverage(unchecked_inputs) => {
                 for record in records {
                     let record_id = record.get("record_id").and_then(Value::as_str).unwrap();
@@ -1946,6 +1955,45 @@ pub fn verify_bundle_with_coverage(
     BundleCoverageReport {
         unchecked_inputs: report.valid.then_some(unchecked_inputs),
         report,
+    }
+}
+
+/// Verify a CPL bundle and require the signed export's declared inventory to match its ancestry.
+///
+/// Only the default signed profile is accepted. A successful inventory check attests to
+/// the export's declaration. The relying party establishes what the exporter should include.
+pub fn verify_export_inventory(
+    bundle: &[u8],
+    trust: Trust<'_>,
+    artifact: Option<&[u8]>,
+    limits: &Limits,
+) -> ExportInventoryReport {
+    let mut inventory = None;
+    let chain = panic::catch_unwind(AssertUnwindSafe(|| {
+        verify_bytes(
+            bundle,
+            trust,
+            artifact,
+            limits,
+            &AcceptedProfiles::default(),
+            BundleCheck::Inventory(&mut inventory),
+        )
+    }))
+    .unwrap_or_else(|_| {
+        report(
+            false,
+            Some(ErrorCode::InvalidBundle),
+            Some(String::new()),
+            *limits,
+        )
+    });
+    let inventory = if chain.valid { inventory } else { None };
+    ExportInventoryReport {
+        valid: inventory
+            .as_ref()
+            .is_some_and(|result| result.error_code.is_none()),
+        chain,
+        inventory,
     }
 }
 
