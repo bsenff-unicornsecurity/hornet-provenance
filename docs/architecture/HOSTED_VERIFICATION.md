@@ -1,6 +1,6 @@
 # Published keys and hosted verification
 
-This is a proposed publication contract for review. Its trust model uses the PEL 5.1
+The [Cloudflare Worker verifier example](../../examples/verification-worker/README.md) implements the bounded submission and trust profiles below. Its trust model uses the PEL 5.1
 key file. A publisher may serve that file at a documented HTTPS location, for example
 `https://publisher.example/provenance/keys.json`. Each entry carries the key ID,
 algorithm, base64url public key, and any signer and validity window. Retain immutable,
@@ -25,6 +25,5 @@ specific signature. Set that policy before allowing pre-revocation acceptance.
 Re-signing attests the same record hash under a new signer and time and should
 preserve the original signed bytes as historical evidence when authorized.
 
-Review this contract and negative cases with the consuming team before building a
-hosted service. Test wrong publisher trust, missing artifact bytes, scope mismatch,
+Review the deployment policy and negative cases before enabling a public route. Test wrong publisher trust, missing artifact bytes, scope mismatch,
 and oversized input. Independent offline verification remains available.

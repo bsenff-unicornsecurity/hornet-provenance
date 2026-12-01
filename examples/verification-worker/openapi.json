@@ -1,0 +1,279 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "HORNET Provenance verifier",
+    "version": "1.0.0",
+    "description": "A verification result covers signatures and exact artifact bytes under the selected profile. Use only publicly shareable evidence on hosted deployments."
+  },
+  "paths": {
+    "/healthz": {
+      "get": {
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "Worker status and publisher profile availability.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/verify": {
+      "post": {
+        "operationId": "verify",
+        "summary": "Verify a signed bundle with exact artifact bytes and operator-configured trust.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerificationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed evaluation. Inspect valid even on HTTP 200.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Verdict"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed JSON, envelope, or artifact encoding.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method is not supported.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Submission exceeds the HTTP body or artifact limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Send Content-Type: application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The publisher profile has not been configured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/demo/{name}": {
+      "get": {
+        "operationId": "demo",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "accepted",
+                "mixed"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result for a built-in, synthetic example.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Verdict"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/samples/{name}": {
+      "get": {
+        "operationId": "sample",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "accepted",
+                "mixed"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A ready-to-post request for a synthetic example.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationRequest"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "VerificationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile",
+          "bundle_json",
+          "artifact_b64url"
+        ],
+        "properties": {
+          "profile": {
+            "enum": [
+              "demo",
+              "publisher"
+            ]
+          },
+          "bundle_json": {
+            "type": "string",
+            "description": "Unmodified UTF-8 CPL bundle JSON as a string, at most 128 KiB."
+          },
+          "artifact_b64url": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]*$",
+            "maxLength": 87382,
+            "description": "Unpadded canonical base64url of the exact artifact bytes, at most 64 KiB decoded."
+          }
+        }
+      },
+      "Verdict": {
+        "type": "object",
+        "required": [
+          "api_version",
+          "profile",
+          "valid",
+          "chain",
+          "scope_policy",
+          "unchecked_inputs"
+        ],
+        "properties": {
+          "api_version": {
+            "const": "1"
+          },
+          "profile": {
+            "enum": [
+              "demo",
+              "publisher"
+            ]
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "chain": {
+            "type": "object",
+            "description": "CPL 4.6 report. Read artifact_checked and error_code."
+          },
+          "scope_policy": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Operator-configured scope result, when available."
+          },
+          "unchecked_inputs": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "External references that did not have source bytes compared."
+          }
+        }
+      }
+    }
+  }
+}
