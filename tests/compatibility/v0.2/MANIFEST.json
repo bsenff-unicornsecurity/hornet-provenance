@@ -1,0 +1,30 @@
+{
+  "source_commit": "a8d045db00520c2a82f89cb50b5a00a77e72b91c",
+  "cpl_version": "0.2",
+  "fixtures": [
+    {
+      "id": "sdk-signed",
+      "signing": "sdk-signer",
+      "terminal_record_id": "cpl:950e8400-e29b-41d4-a716-446655440002",
+      "record_count": 2,
+      "files": {
+        "artifact.json": "sha256:d9c8224dad693b85677022604d7a989a8e1eda97e6cb3c03eee6a6efec69fdfc",
+        "bundle.json": "sha256:9396870ef9c7eb60fc5dc704359c647ebf37efe885b7e10aa3baa3a365bd312b",
+        "public-keys.json": "sha256:1f434653e11ca0cda7f4e660c15811ff631f488f81482a8731ddbfbe8bb559b1",
+        "report.json": "sha256:a8a51629ecad349bc72c348d35cd01ddbc8bf6ec905e13992dcfd1a5f53d1c49"
+      }
+    },
+    {
+      "id": "external-ed25519",
+      "signing": "webcrypto-non-extractable-ed25519",
+      "terminal_record_id": "cpl:950e8400-e29b-41d4-a716-446655440012",
+      "record_count": 2,
+      "files": {
+        "artifact.json": "sha256:d9c8224dad693b85677022604d7a989a8e1eda97e6cb3c03eee6a6efec69fdfc",
+        "bundle.json": "sha256:8eb5a2612f96402501f116ef4278c948b0a69d748600b6abf0c4504cad7b90ee",
+        "public-keys.json": "sha256:ea28767019da1e0f1034d3274f630a1ec23bc7a58420df2775ef0781b2392a43",
+        "report.json": "sha256:db59cb664c38f3f70eab6b3d618bea4f42b2212e714d6d5474c3a8ee0ed69a49"
+      }
+    }
+  ]
+}

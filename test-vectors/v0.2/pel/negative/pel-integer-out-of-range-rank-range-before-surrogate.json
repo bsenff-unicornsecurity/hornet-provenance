@@ -1,0 +1,11 @@
+{
+  "id": "pel-integer-out-of-range-rank-range-before-surrogate",
+  "description": "integer_out_of_range outranks lone_surrogate regardless of position.",
+  "input": {
+    "utf8": "[9007199254740992,\"\\ud800\"]"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "integer_out_of_range"
+  }
+}

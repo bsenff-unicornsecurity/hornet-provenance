@@ -1,0 +1,41 @@
+[package]
+name = "hornet-cpl"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.75"
+description = "HORNET CPL v0.2: PEL canonicalization (RFC 8785), hashing, Ed25519 signing, pinned-key trust, the record model, emitter and validator"
+license = "Apache-2.0"
+repository = "https://github.com/bsenff-unicornsecurity/hornet-provenance"
+readme = "README.md"
+keywords = ["provenance", "jcs", "ed25519", "canonicalization", "cpl"]
+categories = ["cryptography", "encoding"]
+
+[lib]
+name = "hornet_cpl"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hornet-cpl"
+path = "src/bin/hornet-cpl.rs"
+
+[dependencies]
+# SHA-256 (every hash, key_id) and SHA-512 (the Ed25519 challenge k of PEL 4.6).
+sha2 = { version = "0.10", default-features = false }
+# HMAC-SHA256 for the keyed prompt-hash mode (PEL 3.6).
+hmac = { version = "0.12", default-features = false }
+# Point decoding and the cofactorless equation of PEL 4.6, evaluated in our own code.
+curve25519-dalek = { version = "4.1", default-features = false, features = ["alloc", "zeroize"] }
+# RFC 8032 key derivation and signing (deterministic pure Ed25519). Not used to verify.
+ed25519-dalek = { version = "2.1", default-features = false, features = ["alloc", "zeroize"] }
+# The shortest round-trip digits of ECMAScript Number-to-String, with its
+# tie-breaking rule (RFC 8785 section 3.2.2.3).
+ryu-js = { version = "1", default-features = false }
+# The 32 random bytes of `hornet-cpl keygen` and the `cpl:<uuid4>` ids of
+# `hornet-cpl emit` (the OS CSPRNG, no crate features).
+getrandom = { version = "0.2", default-features = false }
+
+# The signed 100,000-record chain test: debug dalek/SHA arithmetic takes
+# many minutes, with the optimization of the dev-profile packages about a
+# minute.
+[profile.dev.package."*"]
+opt-level = 3

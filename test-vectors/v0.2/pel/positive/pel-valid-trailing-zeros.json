@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-trailing-zeros",
+  "description": "Trailing zeros in a fraction are dropped.",
+  "input": {
+    "utf8": "[4.50]"
+  },
+  "expected": {
+    "canonical_hex": "5b342e355d",
+    "error_code": null
+  }
+}

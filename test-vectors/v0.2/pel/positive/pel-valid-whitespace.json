@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-whitespace",
+  "description": "Insignificant whitespace between tokens is allowed.",
+  "input": {
+    "utf8": " \t[ \n 1 , 2 ] \r"
+  },
+  "expected": {
+    "canonical_hex": "5b312c325d",
+    "error_code": null
+  }
+}

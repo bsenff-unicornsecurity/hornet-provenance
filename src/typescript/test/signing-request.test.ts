@@ -1,0 +1,77 @@
+import {
+  CPLEmitter,
+  Signer,
+  generateKeypair,
+  keyIdFor,
+  pel,
+  prepareSigningRequest,
+  signingInput,
+} from '../src/core';
+
+const key = generateKeypair();
+const identity = { publicKey: key.publicKey, signerId: 'case-signer' };
+const signedAt = '2026-12-01T12:00:01.000Z';
+const record = new CPLEmitter().emit({
+  producerType: 'tool',
+  producerId: 'exporter',
+  operation: 'compose',
+  content: 'report',
+  extensions: { 'x-example-scope': { tenant: 'test-tenant' } },
+});
+const metadata = {
+  algorithm: 'ed25519',
+  key_id: keyIdFor(key.publicKey),
+  signer_id: identity.signerId,
+  signed_at: signedAt,
+};
+
+it('returns checked bytes and metadata for an application authorization decision', () => {
+  const bytes = signingInput(record.withSignature(metadata).toDict());
+  const prepared = prepareSigningRequest(bytes, identity);
+  expect(prepared).toMatchObject({
+    operation: 'compose',
+    origin: { producer_id: 'exporter' },
+    extensions: { 'x-example-scope': { tenant: 'test-tenant' } },
+    signedAt,
+  });
+  const signed = record.withSignature(
+    new Signer(key.privateKey, identity.signerId).signatureFor(record.toDict(), signedAt),
+  );
+  expect(prepared.bytesToSign()).toEqual(signingInput(signed.toDict()));
+  expect(Object.isFrozen(prepared)).toBe(true);
+  expect(Object.isFrozen(prepared.origin)).toBe(true);
+  expect(Object.isFrozen(prepared.extensions?.['x-example-scope'])).toBe(true);
+  bytes.fill(0);
+  prepared.bytesToSign().fill(0);
+  expect(prepared.bytesToSign()).toEqual(signingInput(signed.toDict()));
+});
+
+it('rejects non-PEL input, changed hashes and requests for other signer identities', () => {
+  expect(() => prepareSigningRequest(Buffer.from('not a record'), identity)).toThrow();
+  const bytes = signingInput(record.withSignature(metadata).toDict());
+  expect(() => prepareSigningRequest(Buffer.concat([bytes, Buffer.from('\n')]), identity)).toThrow(
+    'invalid_signing_input',
+  );
+  for (const [patch, error] of [
+    [{ signer_id: 'other' }, 'signer_mismatch'],
+    [{ key_id: keyIdFor(generateKeypair().publicKey) }, 'key_mismatch'],
+  ] as const) {
+    expect(() =>
+      prepareSigningRequest(
+        signingInput(record.withSignature({ ...metadata, ...patch }).toDict()),
+        identity,
+      ),
+    ).toThrow(error);
+  }
+  const changed = record.withSignature(metadata).toDict();
+  (changed.origin as Record<string, unknown>).producer_id = 'changed';
+  expect(() => prepareSigningRequest(signingInput(changed), identity)).toThrow(
+    'record_hash_mismatch',
+  );
+  expect(() =>
+    prepareSigningRequest(
+      pel.canonicalize(record.withSignature({ ...metadata, value: 'not-an-input' }).toDict()),
+      identity,
+    ),
+  ).toThrow('invalid_signing_input');
+});

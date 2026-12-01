@@ -1,0 +1,23 @@
+{
+  "id": "record-valid-lifecycle-update",
+  "description": "registered lifecycle operation x-hcpl-update on an x-hcpl-storage-object subject",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:00000138-0000-4000-8000-000000000138\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"orchestrator\",\n    \"producer_id\": \"lease-broker\",\n    \"producer_version\": \"1.4.0\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"x-hcpl-storage-object\",\n      \"ref_id\": \"object:run-42/log\",\n      \"hash\": \"sha256:cda3c35c6e15a5a540c186abb13fcccda37797307593f821366b4e8d520ac4a5\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"x-hcpl-update\",\n    \"description\": \"lease attached\",\n    \"parameters_hash\": \"sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:07e434585570369ed22b8bb187e91322c4e64f3fbda8e5ead38e46ecf4d9613e\",\n    \"record_hash\": \"sha256:b33f7dd993cb86469ffc0f75b0dc01727073820e5d465350a11d255f945913b8\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"example-signer\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"0z63THCad-lEKNY_zn5ohG1F-JgY20sEhhkNI73Kkuo9cBP0XcRqhEUajsIMKDDj4bRSLPNuWshld9i0wVvVCg\"\n    }\n  },\n  \"extensions\": {\n    \"x-hcpl-transition\": {\n      \"subject_type\": \"x-hcpl-storage-object\",\n      \"subject_id\": \"object:run-42/log\",\n      \"from\": \"attached\",\n      \"to\": \"attached\"\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": {
+    "utf8": "{\"at\":\"2026-03-01T12:00:00.000Z\",\"from\":\"attached\",\"operation\":\"x-hcpl-update\",\"subject_id\":\"object:run-42/log\",\"subject_type\":\"x-hcpl-storage-object\",\"to\":\"attached\"}"
+  },
+  "require_signature": false,
+  "expected": {
+    "valid": true,
+    "error_code": null,
+    "error_path": null,
+    "record_hash": "sha256:b33f7dd993cb86469ffc0f75b0dc01727073820e5d465350a11d255f945913b8",
+    "signed": true,
+    "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+    "warnings": []
+  }
+}

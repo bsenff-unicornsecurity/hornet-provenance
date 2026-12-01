@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-e1-numbers",
+  "description": "PEL 2.4 E1: number canonicalization (shortest round-trip, exponent boundaries, -0 becomes 0).",
+  "input": {
+    "utf8": "[1.0,1e21,1e15,1e-7,0.000001,-0.0,5e-324,0.30000000000000004,123.456,2e-3,4.5,-1.5e300]"
+  },
+  "expected": {
+    "canonical_hex": "5b312c31652b32312c313030303030303030303030303030302c31652d372c302e3030303030312c302c35652d3332342c302e33303030303030303030303030303030342c3132332e3435362c302e3030322c342e352c2d312e35652b3330305d",
+    "error_code": null
+  }
+}

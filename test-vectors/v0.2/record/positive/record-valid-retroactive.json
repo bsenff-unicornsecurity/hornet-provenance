@@ -1,0 +1,21 @@
+{
+  "id": "record-valid-retroactive",
+  "description": "retroactive record (x-hcpl-retroactive)",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:0000001c-0000-4000-8000-00000000001c\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"local_llm\",\n    \"producer_id\": \"ollama:qwen3:30b\",\n    \"producer_version\": \"q4_k_m\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"user_input\",\n      \"ref_id\": \"request:28\",\n      \"hash\": \"sha256:80e7d2434e10ab7947e5a1ec4d96cdc8ff7e4a65da64e3caa196e16a1a647b0d\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"generate\",\n    \"parameters\": {\n      \"temperature\": 0.2,\n      \"max_tokens\": 512\n    },\n    \"parameters_hash\": \"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:2b010111e4799b6785a3d0db9a04dd9aab532e4d587f9964dfa1133b4a910c54\",\n    \"record_hash\": \"sha256:b811e10476b456065d5e0c69b1f9889c8e6c62f60d6eae75f0d6729638b6de38\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"example-signer\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"Z5Hpd-T-otvR5EcC_0J8ImrA-LLE4wyUT1-dd6PX0efIZ7SEhsPCWsoW0e24Ob1LuyGBGE8Jcg4_v-2NLqhmCg\"\n    }\n  },\n  \"extensions\": {\n    \"x-hcpl-retroactive\": {\n      \"source\": \"git+board\",\n      \"recorded_at\": \"2026-03-02T00:00:00.000Z\"\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": true,
+    "error_code": null,
+    "error_path": null,
+    "record_hash": "sha256:b811e10476b456065d5e0c69b1f9889c8e6c62f60d6eae75f0d6729638b6de38",
+    "signed": true,
+    "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+    "warnings": []
+  }
+}

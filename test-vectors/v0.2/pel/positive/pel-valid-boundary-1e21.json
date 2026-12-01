@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-boundary-1e21",
+  "description": "Exponent boundary at e+21 (decimal exponent >= 21 stays in exponent form); the largest integral double below it that is accepted, 2**53-1, is written plainly.",
+  "input": {
+    "utf8": "[1e21,9007199254740991e0]"
+  },
+  "expected": {
+    "canonical_hex": "5b31652b32312c393030373139393235343734303939315d",
+    "error_code": null
+  }
+}

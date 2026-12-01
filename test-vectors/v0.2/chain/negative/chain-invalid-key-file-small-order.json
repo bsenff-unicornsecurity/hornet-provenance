@@ -1,0 +1,27 @@
+{
+  "id": "chain-invalid-key-file-small-order",
+  "description": "key file lists a small-order key; bundle also broken",
+  "bundle": {
+    "utf8": "["
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:DTT9DZmVfFPk3JVN2q5ZNAd_WU5zw_2iny__GyMtVJo\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"JuiVj8KyJ7BFw_SJ8u-Y8NXfrAXTxjM5sTgCiG1T_AU\"\n  }\n]\n"
+  },
+  "artifact": null,
+  "limits": null,
+  "expected": {
+    "valid": false,
+    "error_code": "invalid_key_file",
+    "error_path": null,
+    "records": [],
+    "retroactive_records": [],
+    "artifact_checked": false,
+    "limits": {
+      "max_bundle_bytes": 268435456,
+      "max_records": 100000,
+      "max_record_bytes": 1048576,
+      "max_input_refs": 1024,
+      "max_nesting_depth": 256
+    }
+  }
+}

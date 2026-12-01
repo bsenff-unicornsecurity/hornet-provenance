@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-boundary-1e-7",
+  "description": "Exponent boundary at e-7 (decimal exponent <= -7 stays in exponent form).",
+  "input": {
+    "utf8": "[0.0000001,0.000001]"
+  },
+  "expected": {
+    "canonical_hex": "5b31652d372c302e3030303030315d",
+    "error_code": null
+  }
+}

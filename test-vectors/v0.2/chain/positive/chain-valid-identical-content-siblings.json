@@ -1,0 +1,61 @@
+{
+  "id": "chain-valid-identical-content-siblings",
+  "description": "siblings with identical content are distinct",
+  "bundle": {
+    "utf8": "{\"bundle_version\":\"0.2\",\"subject\":{\"name\":\"artifact.txt\",\"content_hash\":\"sha256:f73c16e5e177d095c358247780ec0b00229a607270270dd69349571e6385edf1\"},\"records\":[{\"cpl_version\":\"0.2\",\"record_id\":\"cpl:00000259-0000-4000-8000-000000000259\",\"timestamp_utc\":\"2026-03-01T12:00:00.000Z\",\"origin\":{\"producer_type\":\"local_llm\",\"producer_id\":\"ollama:qwen3:30b\",\"producer_version\":\"q4_k_m\",\"execution_environment\":\"local\"},\"input_refs\":[{\"ref_type\":\"user_input\",\"ref_id\":\"request:601\",\"hash\":\"sha256:81ae0c050e54cf16e29796f184abb54dc0d564dff6885fc2924ae748e60227e9\"}],\"transformation\":{\"operation\":\"generate\",\"parameters\":{\"temperature\":0.2,\"max_tokens\":512},\"parameters_hash\":\"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"},\"integrity\":{\"content_hash\":\"sha256:0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5\",\"record_hash\":\"sha256:ec0e0d1d01372b5e639d4e4a65883811a6fe97d189caf090cfc08025e5fbd875\",\"signature\":{\"algorithm\":\"ed25519\",\"key_id\":\"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\"signer_id\":\"example-signer\",\"signed_at\":\"2026-03-01T12:00:00.500Z\",\"value\":\"DWaPBCejyxr8dp3RjEL2gSZ8CA1qK56aZ-bePprydx0gkrwXr52NmUbt8e4vZGQVSMzkk8u48H4N5NYYgMv7Cw\"}}},{\"cpl_version\":\"0.2\",\"record_id\":\"cpl:0000025a-0000-4000-8000-00000000025a\",\"timestamp_utc\":\"2026-03-01T12:00:00.000Z\",\"origin\":{\"producer_type\":\"local_llm\",\"producer_id\":\"ollama:qwen3:30b\",\"producer_version\":\"q4_k_m\",\"execution_environment\":\"local\"},\"input_refs\":[{\"ref_type\":\"user_input\",\"ref_id\":\"request:602\",\"hash\":\"sha256:938d962961b634127c8088d6a0dabe1210613014213b8312a518fe37b5932429\"}],\"transformation\":{\"operation\":\"generate\",\"parameters\":{\"temperature\":0.2,\"max_tokens\":512},\"parameters_hash\":\"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"},\"integrity\":{\"content_hash\":\"sha256:0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5\",\"record_hash\":\"sha256:e79533b7073f6da18e554cdfeadf6576adef88458b701e411d9065dcb6a09567\",\"signature\":{\"algorithm\":\"ed25519\",\"key_id\":\"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\"signer_id\":\"example-signer\",\"signed_at\":\"2026-03-01T12:00:00.500Z\",\"value\":\"RkscoQaVTjqL-ioY4M-3xr0W5wXoIqq_SNsvmK8sakIO4AQe9JxyoXmlDGKHj4x2b9um81sO5O9NCuzv18e2CQ\"}}},{\"cpl_version\":\"0.2\",\"record_id\":\"cpl:0000025b-0000-4000-8000-00000000025b\",\"timestamp_utc\":\"2026-03-01T12:00:00.000Z\",\"origin\":{\"producer_type\":\"local_llm\",\"producer_id\":\"ollama:qwen3:30b\",\"producer_version\":\"q4_k_m\",\"execution_environment\":\"local\"},\"input_refs\":[{\"ref_type\":\"cpl_record\",\"ref_id\":\"cpl:00000259-0000-4000-8000-000000000259\",\"hash\":\"sha256:ec0e0d1d01372b5e639d4e4a65883811a6fe97d189caf090cfc08025e5fbd875\"},{\"ref_type\":\"cpl_record\",\"ref_id\":\"cpl:0000025a-0000-4000-8000-00000000025a\",\"hash\":\"sha256:e79533b7073f6da18e554cdfeadf6576adef88458b701e411d9065dcb6a09567\"}],\"transformation\":{\"operation\":\"compose\",\"parameters\":{\"temperature\":0.2,\"max_tokens\":512},\"parameters_hash\":\"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"},\"integrity\":{\"content_hash\":\"sha256:f73c16e5e177d095c358247780ec0b00229a607270270dd69349571e6385edf1\",\"record_hash\":\"sha256:fe486c9c26fb975f491837232547f83b8f21bb652c3ec75a2942eb923a207b4f\",\"signature\":{\"algorithm\":\"ed25519\",\"key_id\":\"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\"signer_id\":\"example-signer\",\"signed_at\":\"2026-03-01T12:00:00.500Z\",\"value\":\"ClFOEfEUdNwjhnlTSV7bbne7WaJ4y64ipV377uDiBQmTmagaSaHOFMjMeRvu79qEhOeOLNcuFVi9ul0aMHACDA\"}}}]}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  },\n  {\n    \"key_id\": \"ed25519:OfcT0KZEJT8EUpQhufUbmwiXnQgpWVnE85kO5hf1E58\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"PUAXw-hDiVqStwqnTRt-vJyYLM8uxJaMwM1V8Sr0Zgw\",\n    \"signer_id\": \"second-signer\"\n  }\n]\n"
+  },
+  "artifact": null,
+  "limits": null,
+  "expected": {
+    "valid": true,
+    "error_code": null,
+    "error_path": null,
+    "records": [
+      {
+        "record_id": "cpl:00000259-0000-4000-8000-000000000259",
+        "retroactive": false,
+        "valid": true,
+        "error_code": null,
+        "error_path": null,
+        "record_hash": "sha256:ec0e0d1d01372b5e639d4e4a65883811a6fe97d189caf090cfc08025e5fbd875",
+        "signed": true,
+        "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+        "warnings": []
+      },
+      {
+        "record_id": "cpl:0000025a-0000-4000-8000-00000000025a",
+        "retroactive": false,
+        "valid": true,
+        "error_code": null,
+        "error_path": null,
+        "record_hash": "sha256:e79533b7073f6da18e554cdfeadf6576adef88458b701e411d9065dcb6a09567",
+        "signed": true,
+        "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+        "warnings": []
+      },
+      {
+        "record_id": "cpl:0000025b-0000-4000-8000-00000000025b",
+        "retroactive": false,
+        "valid": true,
+        "error_code": null,
+        "error_path": null,
+        "record_hash": "sha256:fe486c9c26fb975f491837232547f83b8f21bb652c3ec75a2942eb923a207b4f",
+        "signed": true,
+        "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+        "warnings": []
+      }
+    ],
+    "retroactive_records": [],
+    "artifact_checked": false,
+    "limits": {
+      "max_bundle_bytes": 268435456,
+      "max_records": 100000,
+      "max_record_bytes": 1048576,
+      "max_input_refs": 1024,
+      "max_nesting_depth": 256
+    }
+  }
+}

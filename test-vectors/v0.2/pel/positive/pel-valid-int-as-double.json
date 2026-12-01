@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-int-as-double",
+  "description": "A number with a fraction or exponent part parses as a double; an integral value within +/-(2**53-1) canonicalizes as an integer.",
+  "input": {
+    "utf8": "[9007199254740991.0,1e15,-9007199254740991e0]"
+  },
+  "expected": {
+    "canonical_hex": "5b393030373139393235343734303939312c313030303030303030303030303030302c2d393030373139393235343734303939315d",
+    "error_code": null
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "pel-lone-surrogate-reversed-pair",
+  "description": "A low surrogate followed by a high surrogate is not a valid pair.",
+  "input": {
+    "utf8": "\"\\udc00\\ud800\""
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "lone_surrogate"
+  }
+}

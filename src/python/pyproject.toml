@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hornet-cpl"
+version = "1.0.0"
+description = "Coordinate Provenance Layer - Model-agnostic, verifiable output attribution"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [
+    {name = "HORNET CPL contributors"}
+]
+keywords = ["ai", "provenance", "llm", "attribution", "traceability"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = []
+
+[project.scripts]
+hornet-cpl = "hornet_cpl.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    # Lint/format/type tools are pinned so CI and local builders agree.
+    "black==26.5.1",
+    "ruff==0.16.8",
+    "mypy==2.3.1",
+]
+sign = ["cryptography>=42"]
+
+[project.urls]
+Homepage = "https://github.com/bsenff-unicornsecurity/hornet-provenance"
+Documentation = "https://github.com/bsenff-unicornsecurity/hornet-provenance#readme"
+Repository = "https://github.com/bsenff-unicornsecurity/hornet-provenance"
+Issues = "https://github.com/bsenff-unicornsecurity/hornet-provenance/issues"
+Changelog = "https://github.com/bsenff-unicornsecurity/hornet-provenance/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hornet_cpl*"]
+
+[tool.setuptools.package-data]
+hornet_cpl = ["py.typed"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# Explicit rule set (ruff's historical default) so a ruff upgrade cannot
+# silently change what is checked.
+select = ["E4", "E7", "E9", "F"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["../../tests/python"]
+addopts = "-v --cov=hornet_cpl --cov-report=term-missing"

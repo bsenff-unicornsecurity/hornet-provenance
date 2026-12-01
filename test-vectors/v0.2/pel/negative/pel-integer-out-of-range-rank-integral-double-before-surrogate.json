@@ -1,0 +1,11 @@
+{
+  "id": "pel-integer-out-of-range-rank-integral-double-before-surrogate",
+  "description": "PEL 2.2: integer_out_of_range (rule 4, from an exponent form) outranks lone_surrogate.",
+  "input": {
+    "utf8": "[\"\\udc00\",1e16]"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "integer_out_of_range"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "record-invalid-key-file-null-signer-id",
+  "description": "key file entry with signer_id null (a present member of the wrong type)",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:00000001-0000-4000-8000-000000000001\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"local_llm\",\n    \"producer_id\": \"ollama:qwen3:30b\",\n    \"producer_version\": \"q4_k_m\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"user_input\",\n      \"ref_id\": \"request:1\",\n      \"hash\": \"sha256:1bb86a699b0ffc0a36b40349ad0632723970199950b8b8f5787edcaac57ef27b\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"generate\",\n    \"parameters\": {\n      \"temperature\": 0.2,\n      \"max_tokens\": 512\n    },\n    \"parameters_hash\": \"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:5dfb2ce0aa154f6e549f3cc829e772099317beb577a948f0336d5aedbd3a2b21\",\n    \"record_hash\": \"sha256:c736032680fe4f922089fac7139a79f617a14ef61ccc51fa81f53cff5e78d9a6\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"example-signer\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"lAKGtWx9hiy-bBc8qhk8yd3X3a1cfQleVTr1wzeOdAaT1eJ7U4fpYDicMFDz9vnvR3N0QvkD4teFgSJ9fvieBg\"\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": null\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": false,
+    "error_code": "invalid_key_file",
+    "error_path": null,
+    "record_hash": null,
+    "signed": false,
+    "key_id": null,
+    "warnings": []
+  }
+}

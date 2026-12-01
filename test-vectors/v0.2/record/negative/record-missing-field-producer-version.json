@@ -1,0 +1,21 @@
+{
+  "id": "record-missing-field-producer-version",
+  "description": "origin.producer_version absent",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:0000002c-0000-4000-8000-00000000002c\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"local_llm\",\n    \"producer_id\": \"ollama:qwen3:30b\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"user_input\",\n      \"ref_id\": \"request:44\",\n      \"hash\": \"sha256:e1665399f0c526477ae857848640fe76d05f2ef0d171d48387a264a8b0d21f21\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"generate\",\n    \"parameters\": {\n      \"temperature\": 0.2,\n      \"max_tokens\": 512\n    },\n    \"parameters_hash\": \"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:475632c4745317bdb494df1723bc0691910512af9d37db97388b4b193839032a\",\n    \"record_hash\": \"sha256:20791e7938dbd4a9abebb816b3fb5d5237711d78e23802c15e7b3d604be2c35e\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"example-signer\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"n4QDvSrKvx2v2aK3K96U4MlPOLBBJZbluNh9VwrO9RsW67fChjazaoG231NQyoFY3xzJejcQsHIewa5pvkhIBw\"\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": false,
+    "error_code": "missing_field",
+    "error_path": "/origin/producer_version",
+    "record_hash": "sha256:20791e7938dbd4a9abebb816b3fb5d5237711d78e23802c15e7b3d604be2c35e",
+    "signed": false,
+    "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+    "warnings": []
+  }
+}

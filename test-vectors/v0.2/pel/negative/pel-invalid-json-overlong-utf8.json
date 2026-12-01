@@ -1,0 +1,11 @@
+{
+  "id": "pel-invalid-json-overlong-utf8",
+  "description": "An overlong (2-byte) UTF-8 encoding of a code point < 0x80.",
+  "input": {
+    "base64": "wK8="
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "invalid_json"
+  }
+}

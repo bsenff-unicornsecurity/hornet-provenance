@@ -1,0 +1,11 @@
+{
+  "id": "pel-duplicate-key-raw-repeat",
+  "description": "PEL 2.4: two members equal after unescaping.",
+  "input": {
+    "utf8": "{\"x\":1,\"x\":2}"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "duplicate_key"
+  }
+}

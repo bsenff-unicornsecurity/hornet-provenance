@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-neg-zero-int",
+  "description": "-0 as an integer literal canonicalizes to 0.",
+  "input": {
+    "utf8": "[-0]"
+  },
+  "expected": {
+    "canonical_hex": "5b305d",
+    "error_code": null
+  }
+}

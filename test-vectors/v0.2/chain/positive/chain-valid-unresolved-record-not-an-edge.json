@@ -1,0 +1,39 @@
+{
+  "id": "chain-valid-unresolved-record-not-an-edge",
+  "description": "an x-hcpl-unresolved-record reference to an absent record is not an edge",
+  "bundle": {
+    "utf8": "{\"bundle_version\":\"0.2\",\"subject\":{\"name\":\"lease-7f3a.json\",\"content_hash\":\"sha256:b515581b13934c09910b59b719100a3c2f8dbd5cc068a63a0cc42434b3fb1d92\"},\"records\":[{\"cpl_version\":\"0.2\",\"record_id\":\"cpl:00000131-0000-4000-8000-000000000131\",\"timestamp_utc\":\"2026-03-01T12:00:00.000Z\",\"origin\":{\"producer_type\":\"orchestrator\",\"producer_id\":\"lease-broker\",\"producer_version\":\"1.4.0\",\"execution_environment\":\"local\"},\"input_refs\":[{\"ref_type\":\"x-hcpl-unresolved-record\",\"ref_id\":\"cpl:0000270f-0000-4000-8000-00000000270f\",\"hash\":\"sha256:7b8346c2beb5afc1277d96884a13ca6cfd7311d30e1e7103419915c4041ff42f\"},{\"ref_type\":\"x-hcpl-lease\",\"ref_id\":\"lease:7f3a\",\"hash\":\"sha256:5fb26872899248c96037f3aae93f21c36b115b3fa8b230c49302b32ff35d929a\"}],\"transformation\":{\"operation\":\"x-hcpl-renew\",\"description\":\"lease granted\",\"parameters_hash\":\"sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},\"integrity\":{\"content_hash\":\"sha256:b515581b13934c09910b59b719100a3c2f8dbd5cc068a63a0cc42434b3fb1d92\",\"record_hash\":\"sha256:09a44bb3ef0d032a29ce45ea6de1d2f943ef3f6b66d8321e9b102a1170a254cd\",\"signature\":{\"algorithm\":\"ed25519\",\"key_id\":\"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\"signer_id\":\"example-signer\",\"signed_at\":\"2026-03-01T12:00:00.500Z\",\"value\":\"hfu1YiYsbwL759b6wCtYfUJ7FogBGRsYFGtsmqXL3QoA0TAMWVje7gmKONB_DGSDdC3_Uurd9jZnUHfSeFO7Dg\"}},\"extensions\":{\"x-hcpl-transition\":{\"subject_type\":\"x-hcpl-lease\",\"subject_id\":\"lease:7f3a\",\"from\":\"granted\",\"to\":\"granted\"}}}]}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "artifact": null,
+  "limits": null,
+  "expected": {
+    "valid": true,
+    "error_code": null,
+    "error_path": null,
+    "records": [
+      {
+        "record_id": "cpl:00000131-0000-4000-8000-000000000131",
+        "retroactive": false,
+        "valid": true,
+        "error_code": null,
+        "error_path": null,
+        "record_hash": "sha256:09a44bb3ef0d032a29ce45ea6de1d2f943ef3f6b66d8321e9b102a1170a254cd",
+        "signed": true,
+        "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+        "warnings": []
+      }
+    ],
+    "retroactive_records": [],
+    "artifact_checked": false,
+    "limits": {
+      "max_bundle_bytes": 268435456,
+      "max_records": 100000,
+      "max_record_bytes": 1048576,
+      "max_input_refs": 1024,
+      "max_nesting_depth": 256
+    }
+  }
+}

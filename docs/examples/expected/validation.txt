@@ -1,0 +1,12 @@
+record as signed: valid
+other output bytes: content_hash_mismatch "/integrity/content_hash"
+operation edited after signing: record_hash_mismatch "/integrity/record_hash"
+signature removed: signature_missing "/integrity/signature"
+key not in the key file: unknown_key "/integrity/signature/key_id"
+key file unreadable: invalid_key_file null
+unknown member: unknown_field "/notes"
+bundle as collected: valid
+bundle, other artifact bytes: artifact_mismatch "/subject/content_hash"
+bundle, parent dropped: missing_ancestor "/records/0/input_refs/0/ref_id"
+bundle, records reordered: not_topological "/records/0"
+bundle, old bundle_version: unsupported_bundle_version "/bundle_version"

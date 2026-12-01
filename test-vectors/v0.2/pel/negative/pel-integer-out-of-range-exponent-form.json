@@ -1,0 +1,11 @@
+{
+  "id": "pel-integer-out-of-range-exponent-form",
+  "description": "PEL 2.2 rule 4: 1e16 canonicalizes to the integer literal 10000000000000000, outside +/-(2**53-1).",
+  "input": {
+    "utf8": "[1e16]"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "integer_out_of_range"
+  }
+}

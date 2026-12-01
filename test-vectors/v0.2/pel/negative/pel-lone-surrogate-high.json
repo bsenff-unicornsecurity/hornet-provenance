@@ -1,0 +1,11 @@
+{
+  "id": "pel-lone-surrogate-high",
+  "description": "PEL 2.4: a lone high-surrogate escape.",
+  "input": {
+    "utf8": "{\"x\":\"\\ud800\"}"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "lone_surrogate"
+  }
+}

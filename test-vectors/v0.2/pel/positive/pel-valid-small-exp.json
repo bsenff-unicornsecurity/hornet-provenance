@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-small-exp",
+  "description": "123e-2 round-trips as 1.23.",
+  "input": {
+    "utf8": "[123e-2]"
+  },
+  "expected": {
+    "canonical_hex": "5b312e32335d",
+    "error_code": null
+  }
+}

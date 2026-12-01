@@ -1,0 +1,11 @@
+{
+  "id": "pel-number-not-finite-negative-overflow",
+  "description": "A negative number whose magnitude overflows a double.",
+  "input": {
+    "utf8": "[-1e400]"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "number_not_finite"
+  }
+}

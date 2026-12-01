@@ -1,0 +1,11 @@
+{
+  "id": "pel-duplicate-key-after-unescape",
+  "description": "Duplicate detected only after unescaping (a and \\u0061).",
+  "input": {
+    "utf8": "{\"a\":1,\"\\u0061\":2}"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "duplicate_key"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "record-lone-surrogate-description",
+  "description": "lone surrogate in a string",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:00000029-0000-4000-8000-000000000029\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"local_llm\",\n    \"producer_id\": \"ollama:qwen3:30b\",\n    \"producer_version\": \"q4_k_m\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"user_input\",\n      \"ref_id\": \"request:41\",\n      \"hash\": \"sha256:0581272a7b62beedc89dae917b389c7d91f563f01e75b2a133df7004c56f39d2\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"generate\",\n    \"parameters\": {\n      \"temperature\": 0.2,\n      \"max_tokens\": 512\n    },\n    \"description\": \"\\udfff\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:18d11773a012b4f9d6c6f9240b27d049a62df0978405484a9b8790454050bdfb\"\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": false,
+    "error_code": "lone_surrogate",
+    "error_path": "",
+    "record_hash": null,
+    "signed": false,
+    "key_id": null,
+    "warnings": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "pel-invalid-json-trailing-comma",
+  "description": "A trailing comma in an array.",
+  "input": {
+    "utf8": "[1,]"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "invalid_json"
+  }
+}

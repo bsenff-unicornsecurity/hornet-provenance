@@ -1,0 +1,21 @@
+{
+  "id": "record-invalid-field-transition-subject-type-bare",
+  "description": "subject_type lease is neither vocabulary nor EXT",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:00000154-0000-4000-8000-000000000154\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"orchestrator\",\n    \"producer_id\": \"lease-broker\",\n    \"producer_version\": \"1.4.0\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"x-hcpl-lease\",\n      \"ref_id\": \"lease:7f3a\",\n      \"hash\": \"sha256:5fb26872899248c96037f3aae93f21c36b115b3fa8b230c49302b32ff35d929a\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"x-hcpl-update\",\n    \"description\": \"lease b\",\n    \"parameters_hash\": \"sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:f0c6f4273e0af459c3097d2678a65ae096ae9347ca7798d3226a1e2e08b44510\",\n    \"record_hash\": \"sha256:2abbe84204710cdc4f7bec45660407a17c43922dcf0ed658a98569773e06feb2\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"example-signer\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"cwSQ8x5wRqcQrSJnYxMzmhHd3AmEW185nMjd6nPmr4vx_h6mQz4X3pCYp6Dz7hbcHSRnF-Zus4IukZyqh7YDCg\"\n    }\n  },\n  \"extensions\": {\n    \"x-hcpl-transition\": {\n      \"subject_type\": \"lease\",\n      \"subject_id\": \"lease:7f3a\",\n      \"from\": \"a\",\n      \"to\": \"b\",\n      \"sequence\": 1\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": false,
+    "error_code": "invalid_field",
+    "error_path": "/extensions/x-hcpl-transition/subject_type",
+    "record_hash": "sha256:2abbe84204710cdc4f7bec45660407a17c43922dcf0ed658a98569773e06feb2",
+    "signed": false,
+    "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+    "warnings": []
+  }
+}

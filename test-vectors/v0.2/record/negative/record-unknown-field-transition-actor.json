@@ -1,0 +1,21 @@
+{
+  "id": "record-unknown-field-transition-actor",
+  "description": "unlisted member actor",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:00000154-0000-4000-8000-000000000154\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"orchestrator\",\n    \"producer_id\": \"lease-broker\",\n    \"producer_version\": \"1.4.0\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"x-hcpl-lease\",\n      \"ref_id\": \"lease:7f3a\",\n      \"hash\": \"sha256:5fb26872899248c96037f3aae93f21c36b115b3fa8b230c49302b32ff35d929a\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"x-hcpl-update\",\n    \"description\": \"lease b\",\n    \"parameters_hash\": \"sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:f0c6f4273e0af459c3097d2678a65ae096ae9347ca7798d3226a1e2e08b44510\",\n    \"record_hash\": \"sha256:fc72ed3b0880668623f0cb3eb38236a59601631630bb153ef216061db4b4063b\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"example-signer\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"nTdi-SNCEQjXiluRV1-u2_jiNtvf2-9L_W-KXtLel3sgbYyiS9s7DeTPZE6yafUm4wll6X0aSdgFwiyl0LsdBA\"\n    }\n  },\n  \"extensions\": {\n    \"x-hcpl-transition\": {\n      \"subject_type\": \"x-hcpl-lease\",\n      \"subject_id\": \"lease:7f3a\",\n      \"from\": \"a\",\n      \"to\": \"b\",\n      \"sequence\": 1,\n      \"actor\": \"svc\"\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": false,
+    "error_code": "unknown_field",
+    "error_path": "/extensions/x-hcpl-transition/actor",
+    "record_hash": "sha256:fc72ed3b0880668623f0cb3eb38236a59601631630bb153ef216061db4b4063b",
+    "signed": false,
+    "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+    "warnings": []
+  }
+}

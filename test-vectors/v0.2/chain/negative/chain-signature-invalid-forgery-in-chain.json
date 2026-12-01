@@ -1,0 +1,39 @@
+{
+  "id": "chain-signature-invalid-forgery-in-chain",
+  "description": "mixed-order signature as a chain root",
+  "bundle": {
+    "utf8": "{\"bundle_version\":\"0.2\",\"subject\":{\"name\":\"artifact.txt\",\"content_hash\":\"sha256:81257cfded38b375d5ed057ff0aacf47b2ff991751eae65b128d62cc6e381d55\"},\"records\":[{\"cpl_version\":\"0.2\",\"record_id\":\"cpl:550e8400-e29b-41d4-a716-446655440000\",\"timestamp_utc\":\"2026-01-19T10:30:00.000Z\",\"origin\":{\"producer_type\":\"local_llm\",\"producer_id\":\"ollama:qwen3:30b\",\"producer_version\":\"q4_k_m\",\"execution_environment\":\"local\"},\"input_refs\":[{\"ref_type\":\"user_input\",\"ref_id\":\"request:abc123\",\"hash\":\"sha256:75f0c25f4b15c766fb42220b45d3208ee62b0a3938c86daa05bdb3ab890d961a\"}],\"transformation\":{\"operation\":\"generate\",\"parameters\":{\"temperature\":0.7,\"max_tokens\":256},\"parameters_hash\":\"sha256:4efc543d232404524c3a985c097b25b4601811b0f824244122e678f12c34580f\"},\"context\":{\"models_used\":[\"qwen3:30b@q4_k_m\"]},\"integrity\":{\"content_hash\":\"sha256:81257cfded38b375d5ed057ff0aacf47b2ff991751eae65b128d62cc6e381d55\",\"record_hash\":\"sha256:1fe2c6e7cccfd994168fc63c9caacb651c87e51af2634efc8a11a1288686598b\",\"signature\":{\"algorithm\":\"ed25519\",\"key_id\":\"ed25519:GgI57PwU6zXDjo-Bb7HqSFVk6JXoXJyvN_6q6uvDLzQ\",\"signer_id\":\"mixed-10\",\"signed_at\":\"2026-01-19T10:30:00.250Z\",\"value\":\"JuiVj8KyJ7BFw_SJ8u-Y8NXfrAXTxjM5sTgCiG1T_AXSZS-bvaBK-YBjHDL8FyuPr9qZNIJAQ0uF5vxkoO17Aw\"}}}]}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:GgI57PwU6zXDjo-Bb7HqSFVk6JXoXJyvN_6q6uvDLzQ\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"PlEGxcPRM-MvbshmfeFSpexLRcoSBnSRradt3CU03ag\",\n    \"signer_id\": \"mixed-10\"\n  }\n]\n"
+  },
+  "artifact": null,
+  "limits": null,
+  "expected": {
+    "valid": false,
+    "error_code": "signature_invalid",
+    "error_path": "/records/0/integrity/signature/value",
+    "records": [
+      {
+        "record_id": "cpl:550e8400-e29b-41d4-a716-446655440000",
+        "retroactive": false,
+        "valid": false,
+        "error_code": "signature_invalid",
+        "error_path": "/integrity/signature/value",
+        "record_hash": "sha256:1fe2c6e7cccfd994168fc63c9caacb651c87e51af2634efc8a11a1288686598b",
+        "signed": false,
+        "key_id": "ed25519:GgI57PwU6zXDjo-Bb7HqSFVk6JXoXJyvN_6q6uvDLzQ",
+        "warnings": []
+      }
+    ],
+    "retroactive_records": [],
+    "artifact_checked": false,
+    "limits": {
+      "max_bundle_bytes": 268435456,
+      "max_records": 100000,
+      "max_record_bytes": 1048576,
+      "max_input_refs": 1024,
+      "max_nesting_depth": 256
+    }
+  }
+}

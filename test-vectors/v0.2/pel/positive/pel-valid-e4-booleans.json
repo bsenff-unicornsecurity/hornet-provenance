@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-e4-booleans",
+  "description": "PEL 2.4 E4: booleans are not numbers.",
+  "input": {
+    "utf8": "{\"a\":true,\"b\":1}"
+  },
+  "expected": {
+    "canonical_hex": "7b2261223a747275652c2262223a317d",
+    "error_code": null
+  }
+}

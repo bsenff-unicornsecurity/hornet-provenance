@@ -1,0 +1,32 @@
+version: 2
+updates:
+  # Workflow actions (kept pinned to full commit SHAs; Dependabot updates the
+  # SHA and the version comment together).
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: development
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Python SDK: the dev and sign extras in pyproject.toml.
+  - package-ecosystem: pip
+    directory: /src/python
+    target-branch: development
+    schedule:
+      interval: weekly
+    groups:
+      python-dev:
+        patterns: ["*"]
+
+  # TypeScript SDK: devDependencies (the runtime has none).
+  - package-ecosystem: npm
+    directory: /src/typescript
+    target-branch: development
+    schedule:
+      interval: weekly
+    groups:
+      npm-dev:
+        patterns: ["*"]

@@ -1,0 +1,11 @@
+{
+  "id": "pel-number-not-finite-nan",
+  "description": "PEL 2.4: the non-JSON token NaN.",
+  "input": {
+    "utf8": "{\"x\":NaN}"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "number_not_finite"
+  }
+}

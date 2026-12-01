@@ -1,0 +1,21 @@
+{
+  "id": "record-missing-field-iteration-loop-id-missing",
+  "description": "x-hcpl-iteration without loop_id",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:000001a4-0000-4000-8000-0000000001a4\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"local_llm\",\n    \"producer_id\": \"ollama:qwen3:30b\",\n    \"producer_version\": \"q4_k_m\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"cpl_record\",\n      \"ref_id\": \"cpl:00000191-0000-4000-8000-000000000191\",\n      \"hash\": \"sha256:0ffe6d9d8cb1dd16e8ce35bb2261f21df539e1df4078b61ee26b38132936a7aa\"\n    },\n    {\n      \"ref_type\": \"tool_result\",\n      \"ref_id\": \"search:q1\",\n      \"hash\": \"sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"generate\",\n    \"parameters_hash\": \"sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:bbd24462a5040ffacf23d7185f007817e249f942764d6d8a332c1632b5d9f194\",\n    \"record_hash\": \"sha256:7c8ec11f96d82ab182ab023938ad7fde3d04d325af5d1cdf13ceb463906cde06\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"example-signer\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"CiMyskkk3YENf4-CjRzZ35vAV8klf_ST4mXJ-V33r2nhBmRt4dFyYPoeihdYVkE-yz1qmN9ori6yI7r9L2fSAw\"\n    }\n  },\n  \"extensions\": {\n    \"x-hcpl-iteration\": {\n      \"iteration\": 2\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": false,
+    "error_code": "missing_field",
+    "error_path": "/extensions/x-hcpl-iteration/loop_id",
+    "record_hash": "sha256:7c8ec11f96d82ab182ab023938ad7fde3d04d325af5d1cdf13ceb463906cde06",
+    "signed": false,
+    "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+    "warnings": []
+  }
+}

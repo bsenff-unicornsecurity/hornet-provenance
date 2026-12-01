@@ -1,0 +1,21 @@
+{
+  "id": "record-invalid-field-stop-sequences",
+  "description": "invalid_field at /transformation/parameters/stop_sequences",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:00000030-0000-4000-8000-000000000030\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"local_llm\",\n    \"producer_id\": \"ollama:qwen3:30b\",\n    \"producer_version\": \"q4_k_m\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"user_input\",\n      \"ref_id\": \"request:48\",\n      \"hash\": \"sha256:b18d8cdc84eecfa7f1d5eca95faba03cbb54b2512c10461e88c54c4062da5858\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"generate\",\n    \"parameters\": {\n      \"temperature\": 0.2,\n      \"max_tokens\": 512,\n      \"stop_sequences\": [\n        \"a\",\n        1\n      ]\n    },\n    \"parameters_hash\": \"sha256:3900ffd93f73f09570f41870b9ec37fb807302cae7418886133c67b3c007bea8\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:b9c17a07cd5f24499ffc1c081daafbf3b49179369501a2805e126ee1e0f79a5a\",\n    \"record_hash\": \"sha256:fe4ebe044589eb3e6b73cebb5c4f6dbad79693ff4073b2fe0d7834cb929de8ac\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"example-signer\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"AN0yES6EaQlz86czioc6ptVc_xbIWF3SrME0v5AzPQFBYdZdIW0wi_10a8C8Uvr1WUPbL_mt-IyGdl6vbrw6BA\"\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": false,
+    "error_code": "invalid_field",
+    "error_path": "/transformation/parameters/stop_sequences/1",
+    "record_hash": "sha256:fe4ebe044589eb3e6b73cebb5c4f6dbad79693ff4073b2fe0d7834cb929de8ac",
+    "signed": false,
+    "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+    "warnings": []
+  }
+}

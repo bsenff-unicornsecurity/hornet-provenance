@@ -1,0 +1,21 @@
+{
+  "id": "record-invalid-field-hmac-without-key-id",
+  "description": "hmac-sha256 without hash_key_id",
+  "input": {
+    "utf8": "{\n  \"cpl_version\": \"0.2\",\n  \"record_id\": \"cpl:00000019-0000-4000-8000-000000000019\",\n  \"timestamp_utc\": \"2026-03-01T12:00:00.000Z\",\n  \"origin\": {\n    \"producer_type\": \"local_llm\",\n    \"producer_id\": \"ollama:qwen3:30b\",\n    \"producer_version\": \"q4_k_m\",\n    \"execution_environment\": \"local\"\n  },\n  \"input_refs\": [\n    {\n      \"ref_type\": \"user_input\",\n      \"ref_id\": \"request:25\",\n      \"hash\": \"sha256:ee7966de8d4e66408d87f01181934969c2f9b60149532e65c9cd106ee0ec7c6a\"\n    }\n  ],\n  \"transformation\": {\n    \"operation\": \"generate\",\n    \"parameters\": {\n      \"temperature\": 0.2,\n      \"max_tokens\": 512\n    },\n    \"hash_alg\": \"hmac-sha256\",\n    \"system_prompt_hash\": \"hmac-sha256:af76894d4179afea10fa35ae8049566ff92e222493f72bf286118c32c123e687\",\n    \"input_hash\": \"hmac-sha256:1e483247de9a96f6245c2a663391c274382dfdcd8632b4d489477099b38e8f7f\",\n    \"parameters_hash\": \"sha256:b074aa88ad0a8f67de33c1a3b8ee329436a8c8d71d78acf24725ce15f323c96c\"\n  },\n  \"integrity\": {\n    \"content_hash\": \"sha256:1ad75b48f8d0195e4f4a416be73108476fb3236f701989a7223fad8441e51209\",\n    \"record_hash\": \"sha256:0aea192222eef2a32b9ab42d99faa7b151baae620468d08bdeecc7b56b960f64\",\n    \"signature\": {\n      \"algorithm\": \"ed25519\",\n      \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n      \"signer_id\": \"example-signer\",\n      \"signed_at\": \"2026-03-01T12:00:00.500Z\",\n      \"value\": \"A9ZrT4o4X6Qh5d4LpjHEj694hAjlfVNKyFi2bYfopG7HKp0M5pwlYkuDY4KW7fW_Ddt9x4L-mn2PFZLgSBvxBg\"\n    }\n  }\n}"
+  },
+  "keys": {
+    "utf8": "[\n  {\n    \"key_id\": \"ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk\",\n    \"algorithm\": \"ed25519\",\n    \"public_key\": \"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\n    \"signer_id\": \"example-signer\"\n  }\n]\n"
+  },
+  "content": null,
+  "require_signature": false,
+  "expected": {
+    "valid": false,
+    "error_code": "invalid_field",
+    "error_path": "/transformation/hash_key_id",
+    "record_hash": "sha256:0aea192222eef2a32b9ab42d99faa7b151baae620468d08bdeecc7b56b960f64",
+    "signed": false,
+    "key_id": "ed25519:If4x36FUomFia_hUBG_SJxt77UtqvkWqWId-9H-XIbk",
+    "warnings": []
+  }
+}

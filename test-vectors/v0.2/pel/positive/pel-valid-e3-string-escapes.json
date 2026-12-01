@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-e3-string-escapes",
+  "description": "PEL 2.4 E3: string escaping (short forms, \\u00xx, raw U+2028, raw /).",
+  "input": {
+    "utf8": "\"\\u000f\\n\\t\\\"\\\\\\u2028/\""
+  },
+  "expected": {
+    "canonical_hex": "225c75303030665c6e5c745c225c5ce280a82f22",
+    "error_code": null
+  }
+}

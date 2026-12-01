@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-large-double",
+  "description": "Largest finite double keeps its exponent form.",
+  "input": {
+    "utf8": "[1.7976931348623157e308]"
+  },
+  "expected": {
+    "canonical_hex": "5b312e37393736393331333438363233313537652b3330385d",
+    "error_code": null
+  }
+}

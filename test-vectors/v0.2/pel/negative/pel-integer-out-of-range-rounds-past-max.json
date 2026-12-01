@@ -1,0 +1,11 @@
+{
+  "id": "pel-integer-out-of-range-rounds-past-max",
+  "description": "PEL 2.2 rule 4: 9007199254740991.5 rounds to 2**53, an integer literal out of range.",
+  "input": {
+    "utf8": "[9007199254740991.5]"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "integer_out_of_range"
+  }
+}

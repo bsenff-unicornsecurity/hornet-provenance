@@ -1,0 +1,11 @@
+{
+  "id": "pel-number-not-finite-rank-nan-before-range",
+  "description": "number_not_finite outranks integer_out_of_range regardless of position.",
+  "input": {
+    "utf8": "[9007199254740992,1e400]"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "number_not_finite"
+  }
+}

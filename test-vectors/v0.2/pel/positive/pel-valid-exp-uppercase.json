@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-exp-uppercase",
+  "description": "Uppercase E exponent normalizes to lowercase e with explicit sign.",
+  "input": {
+    "utf8": "[1E30]"
+  },
+  "expected": {
+    "canonical_hex": "5b31652b33305d",
+    "error_code": null
+  }
+}

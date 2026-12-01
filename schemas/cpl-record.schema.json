@@ -1,0 +1,552 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/bsenff-unicornsecurity/hornet-provenance/main/schemas/cpl-record.schema.json",
+  "title": "CPL Record v0.2",
+  "description": "CPL record v0.2, the record model of docs/specs/CPL.md section 3, with encodings defined in docs/specs/PEL.md. The schema expresses the shape, vocabulary, pattern and range rules of the record; checks that require the record's bytes, other records, or verifier state (hashes, signature, key trust, calendar validity of timestamps, duplicate (ref_type, ref_id) pairs) are performed by verifiers. Where this schema and docs/specs/CPL.md differ, CPL.md governs.",
+  "$defs": {
+    "hash": {
+      "title": "sha256 hash value",
+      "description": "A hash value per PEL section 3.1: \"sha256:\" followed by 64 lowercase hex digits (pattern HASH).",
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "hmacHash": {
+      "title": "hmac-sha256 prompt hash value",
+      "description": "A keyed prompt hash per PEL section 3.6: \"hmac-sha256:\" followed by 64 lowercase hex digits.",
+      "type": "string",
+      "pattern": "^hmac-sha256:[0-9a-f]{64}$"
+    },
+    "timestamp": {
+      "title": "Timestamp",
+      "description": "RFC 3339 UTC timestamp with exactly three fractional-second digits, per the timestamp rule of CPL section 3.1 (pattern TS). Calendar validity cannot be expressed in JSON Schema and is left to validators.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    },
+    "extName": {
+      "title": "Extension name",
+      "description": "An extension value of the form x-<vendor>-<name>, per the pattern EXT of CPL section 3.9.",
+      "type": "string",
+      "pattern": "^x-[a-z0-9]+(-[a-z0-9]+)+$"
+    },
+    "safeInteger": {
+      "title": "Safe integer",
+      "description": "A JSON integer within the integral range accepted by PEL section 2.2, -(2^53-1) to 2^53-1.",
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cpl_version",
+    "record_id",
+    "timestamp_utc",
+    "origin",
+    "input_refs",
+    "transformation",
+    "integrity"
+  ],
+  "properties": {
+    "cpl_version": {
+      "title": "CPL version",
+      "description": "The wire-format version of the record (CPL section 3.10); v0.2 implementations reject \"0.1\".",
+      "type": "string",
+      "const": "0.2"
+    },
+    "record_id": {
+      "title": "Record identifier",
+      "description": "\"cpl:\" plus a lowercase RFC 9562 version-4 UUID, generated from a cryptographically secure random source and never reused (CPL section 3.1).",
+      "type": "string",
+      "pattern": "^cpl:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "timestamp_utc": {
+      "title": "Operation timestamp",
+      "description": "Time at which the recorded operation occurred, in the timestamp format of CPL section 3.1 (pattern TS). For a live record this is normally the time of record creation; for a retroactive record it is the time of the original operation.",
+      "$ref": "#/$defs/timestamp"
+    },
+    "origin": {
+      "title": "Origin",
+      "description": "Closed object describing who or what produced the output (CPL section 3.2). Every member is required; no other members are allowed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["producer_type", "producer_id", "producer_version", "execution_environment"],
+      "properties": {
+        "producer_type": {
+          "title": "Producer type",
+          "description": "One of local_llm, external_llm, tool, orchestrator, agent (an autonomous software agent acting with delegated authority), human (a person; producer_id MUST be pseudonymous), or an extension value matching EXT (CPL sections 3.2 and 3.9).",
+          "anyOf": [
+            {
+              "enum": ["local_llm", "external_llm", "tool", "orchestrator", "agent", "human"]
+            },
+            {
+              "$ref": "#/$defs/extName"
+            }
+          ]
+        },
+        "producer_id": {
+          "title": "Producer identifier",
+          "description": "Non-empty stable identifier of the producer (CPL section 3.2).",
+          "type": "string",
+          "minLength": 1
+        },
+        "producer_version": {
+          "title": "Producer version",
+          "description": "Non-empty version string or commit hash of the producer (CPL section 3.2).",
+          "type": "string",
+          "minLength": 1
+        },
+        "execution_environment": {
+          "title": "Execution environment",
+          "description": "One of local, remote, hybrid; no extension values are accepted (CPL section 3.2).",
+          "enum": ["local", "remote", "hybrid"]
+        }
+      }
+    },
+    "input_refs": {
+      "title": "Input references",
+      "description": "Required array, MAY be empty for a root record, listing the inputs that contributed to the output, each with its hash binding (CPL section 3.3). Entry order is significant and is covered by record_hash. The uniqueness of (ref_type, ref_id) pairs cannot be expressed in JSON Schema; validators report duplicates as duplicate_input_ref (CPL section 3.3).",
+      "type": "array",
+      "items": {
+        "title": "Input reference",
+        "description": "A closed object with exactly the members ref_type, ref_id and hash (CPL section 3.3). For ref_type cpl_record, hash MUST equal the referenced record's integrity.record_hash; for every other type, hash is H of the exact bytes of the referenced input (PEL section 3.5).",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref_type", "ref_id", "hash"],
+        "properties": {
+          "ref_type": {
+            "title": "Reference type",
+            "description": "One of cpl_record, user_input, memory, document, tool_result, artifact (a file or build output), attestation (a third-party statement about an input), or an extension value matching EXT (CPL sections 3.3 and 3.9).",
+            "anyOf": [
+              {
+                "enum": [
+                  "cpl_record",
+                  "user_input",
+                  "memory",
+                  "document",
+                  "tool_result",
+                  "artifact",
+                  "attestation"
+                ]
+              },
+              {
+                "$ref": "#/$defs/extName"
+              }
+            ]
+          },
+          "ref_id": {
+            "title": "Reference identifier",
+            "description": "Non-empty identifier of the referenced entity; the referenced record's record_id when ref_type is cpl_record (CPL section 3.3).",
+            "type": "string",
+            "minLength": 1
+          },
+          "hash": {
+            "title": "Reference hash",
+            "description": "The hash binding the referenced input, per PEL section 3.5 (pattern HASH).",
+            "$ref": "#/$defs/hash"
+          }
+        }
+      }
+    },
+    "transformation": {
+      "title": "Transformation",
+      "description": "Closed object describing the operation performed (CPL section 3.4).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation", "parameters_hash"],
+      "properties": {
+        "operation": {
+          "title": "Operation",
+          "description": "One of generate, summarize, translate, plan, route, compose, retrieve, edit, review, verify, build, publish, decide, or an extension value matching EXT (CPL sections 3.4 and 3.9).",
+          "anyOf": [
+            {
+              "enum": [
+                "generate",
+                "summarize",
+                "translate",
+                "plan",
+                "route",
+                "compose",
+                "retrieve",
+                "edit",
+                "review",
+                "verify",
+                "build",
+                "publish",
+                "decide"
+              ]
+            },
+            {
+              "$ref": "#/$defs/extName"
+            }
+          ]
+        },
+        "parameters": {
+          "title": "Model parameters",
+          "description": "Closed object of explicit model parameters (CPL section 3.4). Integers are within the safe-integer range of PEL section 2.2; larger values (such as 64-bit seeds) MUST be carried as strings inside provider_specific.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "temperature": {
+              "title": "Temperature",
+              "description": "Randomness control, a number from 0 to 2 (CPL section 3.4).",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "top_p": {
+              "title": "Top-p",
+              "description": "Nucleus sampling threshold, a number from 0 to 1 (CPL section 3.4).",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "top_k": {
+              "title": "Top-k",
+              "description": "Top-k token selection limit, an integer of at least 0 within the safe-integer range (CPL section 3.4).",
+              "allOf": [{"$ref": "#/$defs/safeInteger"}],
+              "minimum": 0
+            },
+            "max_tokens": {
+              "title": "Max tokens",
+              "description": "Maximum output tokens, an integer of at least 1 within the safe-integer range (CPL section 3.4).",
+              "allOf": [{"$ref": "#/$defs/safeInteger"}],
+              "minimum": 1
+            },
+            "seed": {
+              "title": "Seed",
+              "description": "Random seed for reproducibility attempts, an integer within the safe-integer range (CPL section 3.4).",
+              "$ref": "#/$defs/safeInteger"
+            },
+            "stop_sequences": {
+              "title": "Stop sequences",
+              "description": "Strings that terminate generation (CPL section 3.4).",
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "provider_specific": {
+              "title": "Provider-specific parameters",
+              "description": "Parameters unique to the provider indicated by origin.producer_type and origin.producer_id; the only open object in the record (CPL section 3.4).",
+              "type": "object"
+            }
+          }
+        },
+        "parameters_hash": {
+          "title": "Parameters hash",
+          "description": "H(JCS(parameters)) per PEL section 3.3, EMPTY_HASH when parameters is absent (pattern HASH).",
+          "$ref": "#/$defs/hash"
+        },
+        "system_prompt_hash": {
+          "title": "System prompt hash",
+          "description": "Hash of the system prompt per PEL section 3.6; omitted when there is no system prompt. It matches hmac-sha256: when transformation.hash_alg is \"hmac-sha256\" and the pattern HASH otherwise (CPL section 3.4).",
+          "type": "string"
+        },
+        "input_hash": {
+          "title": "Input hash",
+          "description": "Hash of the user input per PEL section 3.6; omitted when there is no user input. It matches hmac-sha256: when transformation.hash_alg is \"hmac-sha256\" and the pattern HASH otherwise (CPL section 3.4).",
+          "type": "string"
+        },
+        "hash_alg": {
+          "title": "Prompt hash algorithm",
+          "description": "\"sha256\" (the default when absent) or \"hmac-sha256\" (keyed prompt hashing, PEL section 3.6) (CPL section 3.4).",
+          "enum": ["sha256", "hmac-sha256"]
+        },
+        "hash_key_id": {
+          "title": "HMAC key identifier",
+          "description": "Opaque identifier of the producer's HMAC key that MUST NOT reveal the key; present if and only if hash_alg is \"hmac-sha256\" (CPL section 3.4).",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+        },
+        "description": {
+          "title": "Description",
+          "description": "Human-readable description of the transformation (CPL section 3.4).",
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"hash_alg": {"const": "hmac-sha256"}},
+            "required": ["hash_alg"]
+          },
+          "then": {
+            "required": ["hash_key_id"],
+            "properties": {
+              "system_prompt_hash": {"$ref": "#/$defs/hmacHash"},
+              "input_hash": {"$ref": "#/$defs/hmacHash"}
+            }
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "properties": {"hash_alg": {"const": "hmac-sha256"}},
+              "required": ["hash_alg"]
+            }
+          },
+          "then": {
+            "properties": {
+              "hash_key_id": {"not": true},
+              "system_prompt_hash": {"$ref": "#/$defs/hash"},
+              "input_hash": {"$ref": "#/$defs/hash"}
+            }
+          }
+        }
+      ]
+    },
+    "context": {
+      "title": "Context",
+      "description": "Closed object of optional additional metadata; a member not listed MUST NOT appear (CPL section 3.5).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "models_used": {
+          "title": "Models used",
+          "description": "Models that contributed, as model_id@version strings (CPL section 3.5).",
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "datasets": {
+          "title": "Datasets",
+          "description": "Training-data references (CPL section 3.5).",
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "planning_docs": {
+          "title": "Planning documents",
+          "description": "Planning documents used (CPL section 3.5).",
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "memory_sources": {
+          "title": "Memory sources",
+          "description": "Memory systems accessed, as type:identifier strings (CPL section 3.5).",
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "tools_invoked": {
+          "title": "Tools invoked",
+          "description": "Tools called, as tool_id@version strings (CPL section 3.5).",
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "provider_refs": {
+          "title": "Provider references",
+          "description": "Closed entries with exactly provider and request_id (non-empty strings), for correlation with provider logs (CPL section 3.5).",
+          "type": "array",
+          "items": {
+            "title": "Provider reference",
+            "description": "A closed object with exactly the non-empty string members provider and request_id (CPL section 3.5).",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["provider", "request_id"],
+            "properties": {
+              "provider": {
+                "title": "Provider",
+                "description": "Name of the provider, non-empty (CPL section 3.5).",
+                "type": "string",
+                "minLength": 1
+              },
+              "request_id": {
+                "title": "Request identifier",
+                "description": "The provider's request identifier, non-empty (CPL section 3.5).",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "integrity": {
+      "title": "Integrity",
+      "description": "Closed object carrying the cryptographic integrity data for the record (CPL section 3.6). content_hash and record_hash are required; no other members are allowed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["content_hash", "record_hash"],
+      "properties": {
+        "content_hash": {
+          "title": "Content hash",
+          "description": "sha256: of the exact bytes of the output content (PEL section 3.2; pattern HASH).",
+          "$ref": "#/$defs/hash"
+        },
+        "record_hash": {
+          "title": "Record hash",
+          "description": "H(JCS(R')) over the record without integrity.record_hash and integrity.signature (PEL section 3.4; pattern HASH).",
+          "$ref": "#/$defs/hash"
+        },
+        "signature": {
+          "title": "Signature",
+          "description": "Optional signature over the signing input of PEL section 4.3. A record carries at most one signature.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["algorithm", "key_id", "signer_id", "signed_at", "value"],
+          "properties": {
+            "algorithm": {
+              "title": "Signature algorithm",
+              "description": "Non-empty string naming the signature algorithm; v0.2 signers use \"ed25519\" (PEL sections 4.1 and 6.1). Deliberately not an enum: an algorithm the verifier does not support is the verifier's unsupported_algorithm (PEL section 5.2).",
+              "type": "string",
+              "minLength": 1
+            },
+            "key_id": {
+              "title": "Key identifier",
+              "description": "Non-empty key identifier: \"ed25519:\" followed by the 43-character base64url-without-padding encoding of SHA-256 of the 32-byte public key (PEL section 4.2).",
+              "type": "string",
+              "minLength": 1
+            },
+            "signer_id": {
+              "title": "Signer identifier",
+              "description": "The party that signed; it MAY differ from origin.producer_id (the signer attests that it observed the producer produce this record) and MUST be pseudonymous for a human signer (CPL section 3.6).",
+              "type": "string"
+            },
+            "signed_at": {
+              "title": "Signing time",
+              "description": "The signer's claimed signing time in the timestamp format of CPL section 3.1 (pattern TS); it is not a trusted time.",
+              "$ref": "#/$defs/timestamp"
+            },
+            "value": {
+              "title": "Signature value",
+              "description": "The Ed25519 signature value (PEL section 4.4). Deliberately unconstrained: a malformed value is the verifier's malformed_signature (PEL section 4.4), checked at verification time.",
+              "type": "string"
+            },
+            "timestamp_token": {
+              "title": "Time-stamp token",
+              "description": "An RFC 3161 time-stamp token over the signature, as defined in PEL section 7: the base64url encoding without padding of the DER TimeStampToken, at least 64 characters long, matching the pattern of CPL section 3.6. It is excluded from record_hash (PEL section 3.4) and from the signing input (PEL section 4.3); validators do not reject a record because of the token's content (CPL section 3.6, PEL section 7.5).",
+              "type": "string",
+              "pattern": "^(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2,3})?$",
+              "minLength": 64
+            }
+          }
+        }
+      }
+    },
+    "extensions": {
+      "title": "Extensions",
+      "description": "The only open object in a record (CPL section 3.9). Optional; when present it MUST contain at least one member, every member name matches EXT, and values may be any JSON value. A well-formed key a validator does not know produces the warning unknown_extension and does not affect validity. Registered names are constrained; the vendor segment \"hcpl\" is reserved for the specification. Trusted timestamps are NOT an extension (CPL section 3.9, PEL section 7.2): the token is carried in integrity.signature.timestamp_token.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/extName"},
+      "properties": {
+        "x-hcpl-retroactive": {
+          "title": "Retroactive marker",
+          "description": "Registered extension marking a record created after the fact from other evidence (CPL sections 3.9 and 4.3). Such records are valid; verifiers report them distinctly and MUST NOT hide them or treat them as failures. It has exactly the members source and recorded_at.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source", "recorded_at"],
+          "properties": {
+            "source": {
+              "title": "Evidence source",
+              "description": "Non-empty string naming the evidence, for example \"git+board\" (CPL section 3.9).",
+              "type": "string",
+              "minLength": 1
+            },
+            "recorded_at": {
+              "title": "Recorded at",
+              "description": "When the record was created from the evidence, a timestamp in the format of CPL section 3.1 (pattern TS).",
+              "$ref": "#/$defs/timestamp"
+            }
+          }
+        },
+        "x-hcpl-transition": {
+          "title": "State transition",
+          "description": "Registered extension marking the record as one state transition of a long-lived subject (CPL section 3.12). input_refs MUST contain the subject reference, an entry whose ref_type equals subject_type and whose ref_id equals subject_id (not expressible in this schema; record-model validation checks it). transformation.operation SHOULD be a lifecycle operation of CPL section 3.11.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["subject_type", "subject_id", "from", "to"],
+          "properties": {
+            "subject_type": {
+              "title": "Subject type",
+              "description": "The ref_type of the subject reference: a vocabulary value of CPL section 3.3 or an extension value matching EXT, normally a resource reference type of CPL section 3.11.",
+              "type": "string",
+              "minLength": 1
+            },
+            "subject_id": {
+              "title": "Subject identifier",
+              "description": "The ref_id of the subject reference.",
+              "type": "string",
+              "minLength": 1
+            },
+            "from": {
+              "title": "State before",
+              "description": "The state before the transition; null when the subject did not exist before.",
+              "type": ["string", "null"],
+              "minLength": 1
+            },
+            "to": {
+              "title": "State after",
+              "description": "The state after the transition; null when the subject no longer exists.",
+              "type": ["string", "null"],
+              "minLength": 1
+            },
+            "sequence": {
+              "title": "Sequence",
+              "description": "The position of this transition in the subject's history, an integer of at least 1 (CPL section 3.4).",
+              "allOf": [{"$ref": "#/$defs/safeInteger"}],
+              "minimum": 1
+            }
+          }
+        },
+        "x-hcpl-relations": {
+          "title": "Input relations",
+          "description": "Registered extension stating how cpl_record parents relate to the record (CPL section 3.13). Each member name is the ref_id of a cpl_record entry of input_refs (not expressible in this schema; record-model validation checks it); a parent without a member is derived_from. Relations do not change chain verification: every cpl_record input is an edge.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "title": "Relation",
+            "description": "derived_from, triggered_by, supersedes, or an extension value matching EXT.",
+            "anyOf": [
+              {"enum": ["derived_from", "triggered_by", "supersedes"]},
+              {"$ref": "#/$defs/extName"}
+            ]
+          }
+        },
+        "x-hcpl-iteration": {
+          "title": "Loop iteration",
+          "description": "Registered extension placing the record in a pass of a loop (CPL section 3.13).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["loop_id", "iteration"],
+          "properties": {
+            "loop_id": {
+              "title": "Loop identifier",
+              "description": "Non-empty identifier of the loop, stable across its iterations.",
+              "type": "string",
+              "minLength": 1
+            },
+            "iteration": {
+              "title": "Iteration",
+              "description": "The pass of the loop, an integer of at least 1 (CPL section 3.4).",
+              "allOf": [{"$ref": "#/$defs/safeInteger"}],
+              "minimum": 1
+            }
+          }
+        },
+        "x-hcpl-profile": {
+          "title": "Profile",
+          "description": "Registered extension declaring a profile other than the default (CPL section 3.14). A record whose signing is chained-only MUST NOT carry integrity.signature, and content_reason is present only with content digest-only (record-model validation checks both).",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "signing": {
+              "title": "Signing profile",
+              "description": "signed, or chained-only for a record bound only by its chain.",
+              "enum": ["signed", "chained-only"]
+            },
+            "content": {
+              "title": "Content profile",
+              "description": "full, or digest-only for content the producer does not keep or publish.",
+              "enum": ["full", "digest-only"]
+            },
+            "content_reason": {
+              "title": "Content reason",
+              "description": "Non-empty reason the content is digest-only.",
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

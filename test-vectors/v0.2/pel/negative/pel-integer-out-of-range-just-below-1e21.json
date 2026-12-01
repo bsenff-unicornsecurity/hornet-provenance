@@ -1,0 +1,11 @@
+{
+  "id": "pel-integer-out-of-range-just-below-1e21",
+  "description": "PEL 2.2 rule 4: the largest double below 1e21 is still written as an integer literal.",
+  "input": {
+    "utf8": "[9.999999999999999e20]"
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "integer_out_of_range"
+  }
+}

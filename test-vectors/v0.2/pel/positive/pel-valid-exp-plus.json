@@ -1,0 +1,11 @@
+{
+  "id": "pel-valid-exp-plus",
+  "description": "Explicit + exponent collapses to the plain number.",
+  "input": {
+    "utf8": "[1e+2]"
+  },
+  "expected": {
+    "canonical_hex": "5b3130305d",
+    "error_code": null
+  }
+}

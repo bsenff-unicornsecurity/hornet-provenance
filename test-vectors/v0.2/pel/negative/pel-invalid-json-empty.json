@@ -1,0 +1,11 @@
+{
+  "id": "pel-invalid-json-empty",
+  "description": "An empty document is not one JSON text.",
+  "input": {
+    "utf8": ""
+  },
+  "expected": {
+    "canonical_hex": null,
+    "error_code": "invalid_json"
+  }
+}

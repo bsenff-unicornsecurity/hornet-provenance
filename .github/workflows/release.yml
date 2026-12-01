@@ -1,0 +1,366 @@
+# HORNET CPL Framework — Release
+#
+# Triggered by pushing a v* tag. Stages, in order:
+#
+#   1. version-guard — the release tag matches the native version in every
+#      source: src/python/pyproject.toml, hornet_cpl.__version__ in
+#      src/python/hornet_cpl/__init__.py, src/typescript/package.json, both
+#      root version fields of src/typescript/package-lock.json, and
+#      src/rust/Cargo.toml and the root crate in Cargo.lock. Python uses
+#      the PEP 440 spelling of prerelease versions.
+#   2. build         — sdist, wheel and npm tarball; SHA256SUMS; a CycloneDX
+#                      SBOM of the three shipped artifacts only (unpacked);
+#                      a SLSA build-provenance attestation for the three
+#                      artifacts (actions/attest-build-provenance).
+#   3. draft-release — uploads the artifacts, SHA256SUMS and the SBOM to a
+#                      DRAFT GitHub Release.
+#   4. publish       — runs in the `release` environment, which has a required
+#                      reviewer, so the workflow pauses here. During the pause
+#                      the operator composes and signs the release provenance
+#                      chain (see scripts/provenance/README.md) and attaches one
+#                      <artifact>.provenance.json bundle per artifact to the
+#                      draft release. On approval the job re-checks the artifact
+#                      digests against the build, verifies the attestation and
+#                      every bundle, publishes to PyPI (Trusted Publishing) and
+#                      npm (trusted publishing, with provenance), and un-drafts
+#                      the release.
+#
+# No long-lived registry tokens are used: PyPI and npm both authenticate with
+# the job's OIDC token. No caches are used anywhere in this workflow. Every
+# action is pinned to a full commit SHA.
+#
+# Operator setup (once): a `release` environment with a required reviewer and
+# a deployment rule for v* tags; a PyPI trusted publisher for project
+# hornet-cpl (workflow release.yml, environment release); an npm trusted
+# publisher for package hornet-cpl (workflow release.yml).
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ github.ref_name }}
+
+jobs:
+  # ------------------------------------------------------------------
+  # 1. The tag and every version source agree on the version
+  # ------------------------------------------------------------------
+  version-guard:
+    # Enable only after the public release controls and credentials are approved.
+    if: ${{ vars.HORNET_RELEASE_ENABLED == 'true' && github.event.repository.private == false }}
+    name: Version guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      python-version: ${{ steps.check.outputs.python-version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Compare versions
+        id: check
+        run: |
+          python - <<'PY'
+          import json, os, re, sys, tomllib
+          from scripts.release.verify_published import python_release_version
+
+          tag = os.environ["TAG"]
+          if not tag.startswith("v"):
+              sys.exit(f"tag {tag!r} must begin with v")
+          version = tag[1:]
+          try:
+              python_version = python_release_version(version)
+          except ValueError as exc:
+              sys.exit(str(exc))
+          with open("src/python/pyproject.toml", "rb") as f:
+              py = tomllib.load(f)["project"]["version"]
+          with open("src/python/hornet_cpl/__init__.py", encoding="utf-8") as f:
+              init = re.findall(r'^__version__ = "([^"]*)"$', f.read(), re.M)
+          with open("src/typescript/package.json", encoding="utf-8") as f:
+              js = json.load(f)["version"]
+          with open("src/typescript/package-lock.json", encoding="utf-8") as f:
+              lock = json.load(f)
+          with open("src/rust/Cargo.toml", "rb") as f:
+              rs = tomllib.load(f)["package"]["version"]
+          with open("src/rust/Cargo.lock", "rb") as f:
+              cargo = tomllib.load(f)["package"]
+          cargo_versions = [entry["version"] for entry in cargo if entry["name"] == "hornet-cpl"]
+          found = {
+              "src/python/pyproject.toml": (py, python_version),
+              "src/python/hornet_cpl/__init__.py": (init[0] if len(init) == 1 else init, python_version),
+              "src/typescript/package.json": (js, version),
+              "src/typescript/package-lock.json version": (lock.get("version"), version),
+              "src/typescript/package-lock.json packages[''].version":
+                  (lock.get("packages", {}).get("", {}).get("version"), version),
+              "src/rust/Cargo.toml": (rs, version),
+              "src/rust/Cargo.lock": (cargo_versions, [version]),
+          }
+          print(f"tag={version}, python={python_version}")
+          for source, (value, expected) in found.items():
+              print(f"  {source}: {value} (expected {expected})")
+          bad = [source for source, (value, expected) in found.items() if value != expected]
+          if bad:
+              sys.exit("version mismatch: " + ", ".join(bad))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"version={version}\npython-version={python_version}\n")
+          PY
+
+  # ------------------------------------------------------------------
+  # 2. Build, SBOM, attest
+  # ------------------------------------------------------------------
+  build:
+    name: Build, SBOM, attest
+    needs: version-guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write # attest-build-provenance (Sigstore OIDC)
+      attestations: write # attest-build-provenance
+    env:
+      VERSION: ${{ needs.version-guard.outputs.version }}
+      PYTHON_VERSION: ${{ needs.version-guard.outputs.python-version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python (no cache)
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node (no cache)
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install build==1.6.1
+          python -m build --sdist --wheel --outdir dist/ src/python
+
+      - name: Build npm tarball
+        working-directory: src/typescript
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          npm pack --pack-destination ../../dist
+
+      - name: List artifacts and digests
+        working-directory: dist
+        run: |
+          expected=("hornet_cpl-${PYTHON_VERSION}.tar.gz" "hornet_cpl-${PYTHON_VERSION}-py3-none-any.whl" "hornet-cpl-${VERSION}.tgz")
+          for f in "${expected[@]}"; do
+            [ -f "$f" ] || { echo "::error::missing artifact $f"; ls -l; exit 1; }
+          done
+          [ "$(find . -mindepth 1 -maxdepth 1 | wc -l)" -eq 3 ] || { echo "::error::unexpected files in dist/"; ls -l; exit 1; }
+          sha256sum "${expected[@]}" > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Unpack the shipped artifacts for the SBOM
+        run: |
+          stage="$RUNNER_TEMP/sbom-input"
+          rm -rf "$stage"
+          mkdir -p "$stage/wheel" "$stage/sdist" "$stage/npm"
+          python -m zipfile -e "dist/hornet_cpl-${PYTHON_VERSION}-py3-none-any.whl" "$stage/wheel"
+          tar -xzf "dist/hornet_cpl-${PYTHON_VERSION}.tar.gz" -C "$stage/sdist"
+          tar -xzf "dist/hornet-cpl-${VERSION}.tgz" -C "$stage/npm"
+
+      # The SBOM describes only what ships: the unpacked wheel, sdist and npm
+      # tarball, not the repository (which holds dev-only dependencies). syft's
+      # directory scan does not read a bare package.json by default, so the npm
+      # package cataloger is added.
+      - name: SBOM (CycloneDX, syft)
+        uses: anchore/sbom-action@3ad7283483fc7af8ff2b4ea19663c2d5ca935e26 # v0.24.2
+        env:
+          SYFT_SELECT_CATALOGERS: "+javascript-package-cataloger"
+        with:
+          path: ${{ runner.temp }}/sbom-input
+          format: cyclonedx-json
+          output-file: dist/hornet-cpl-${{ env.VERSION }}.cdx.json
+          upload-artifact: false
+          upload-release-assets: false
+
+      - name: Check the SBOM lists exactly the shipped packages
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          version = os.environ["VERSION"]
+          python_version = os.environ["PYTHON_VERSION"]
+          path = f"dist/hornet-cpl-{version}.cdx.json"
+          with open(path, encoding="utf-8") as f:
+              sbom = json.load(f)
+          purls = sorted(c.get("purl", "") for c in sbom.get("components", []) if c.get("type") != "file")
+          expected = sorted([f"pkg:npm/hornet-cpl@{version}"] + [f"pkg:pypi/hornet-cpl@{python_version}"] * 2)
+          print(f"{path}: {purls}")
+          if purls != expected:
+              sys.exit(f"SBOM components {purls} are not the shipped packages {expected}")
+          PY
+
+      - name: Attest build provenance (SLSA)
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/hornet_cpl-${{ env.PYTHON_VERSION }}.tar.gz
+            dist/hornet_cpl-${{ env.PYTHON_VERSION }}-py3-none-any.whl
+            dist/hornet-cpl-${{ env.VERSION }}.tgz
+
+      - name: Upload dist
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+
+  # ------------------------------------------------------------------
+  # 3. Draft GitHub Release
+  # ------------------------------------------------------------------
+  draft-release:
+    name: Draft release
+    needs: [version-guard, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the draft release
+    steps:
+      - name: Download dist
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: dist
+          path: dist
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          prerelease=()
+          if [[ "$TAG" == *-* ]]; then prerelease+=(--prerelease); fi
+          gh release create "$TAG" dist/* "${prerelease[@]}" \
+            --draft --verify-tag \
+            --title "$TAG" \
+            --notes "Draft: publish is paused for the release provenance chain. One <artifact>.provenance.json bundle per artifact is attached before approval."
+
+  # ------------------------------------------------------------------
+  # 4. Publish (paused on the `release` environment's required reviewer)
+  # ------------------------------------------------------------------
+  publish:
+    name: Publish (approval required)
+    needs: [version-guard, draft-release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: release
+      url: https://pypi.org/project/hornet-cpl/${{ needs.version-guard.outputs.python-version }}/
+    permissions:
+      contents: write # read the draft release assets, then un-draft it
+      id-token: write # PyPI Trusted Publishing and npm trusted publishing
+      attestations: read # gh attestation verify
+    env:
+      VERSION: ${{ needs.version-guard.outputs.version }}
+      PYTHON_VERSION: ${{ needs.version-guard.outputs.python-version }}
+    steps:
+      - name: Checkout (for provenance/keys.json)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download dist (the bytes that were built and attested)
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: dist
+          path: dist
+
+      - name: Download the draft release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release download "$TAG" --dir release-assets
+
+      - name: Re-check digests (draft release == build == SHA256SUMS)
+        run: |
+          (cd dist && sha256sum --check --strict SHA256SUMS)
+          (cd release-assets && sha256sum --check --strict ../dist/SHA256SUMS)
+          cmp dist/SHA256SUMS release-assets/SHA256SUMS
+          cmp "dist/hornet-cpl-$VERSION.cdx.json" "release-assets/hornet-cpl-$VERSION.cdx.json"
+          echo "artifact digests match the build"
+
+      - name: Verify the SLSA attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in dist/hornet_cpl-"$PYTHON_VERSION".tar.gz dist/hornet_cpl-"$PYTHON_VERSION"-py3-none-any.whl dist/hornet-cpl-"$VERSION".tgz; do
+            gh attestation verify "$f" --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
+              --source-digest "$GITHUB_SHA" --source-ref "$GITHUB_REF" \
+              --deny-self-hosted-runners
+          done
+
+      - name: Set up Python (no cache)
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Verify the provenance bundles (one per artifact)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e 'src/python[sign]'
+          test -f provenance/keys.json || { echo "::error::provenance/keys.json missing at $TAG"; exit 1; }
+          for name in hornet_cpl-"$PYTHON_VERSION".tar.gz hornet_cpl-"$PYTHON_VERSION"-py3-none-any.whl hornet-cpl-"$VERSION".tgz; do
+            bundle="release-assets/$name.provenance.json"
+            test -f "$bundle" || { echo "::error::missing $name.provenance.json on the draft release"; exit 1; }
+            hornet-cpl verify-chain --bundle "$bundle" --keys provenance/keys.json --artifact "dist/$name"
+          done
+
+      - name: Stage the Python distributions
+        run: |
+          mkdir -p pypi-dist
+          cp dist/hornet_cpl-"$PYTHON_VERSION".tar.gz dist/hornet_cpl-"$PYTHON_VERSION"-py3-none-any.whl pypi-dist/
+
+      - name: Publish to PyPI (Trusted Publishing)
+        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        with:
+          packages-dir: pypi-dist/
+
+      - name: Set up Node (no cache)
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Publish to npm (trusted publishing, with provenance)
+        run: |
+          npm install --global npm@11.20.0
+          dist_tag=latest
+          if [[ "$VERSION" == *-* ]]; then dist_tag=next; fi
+          npm publish "dist/hornet-cpl-${VERSION}.tgz" --provenance --access public --tag "$dist_tag"
+
+      - name: Un-draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release edit "$TAG" --draft=false
