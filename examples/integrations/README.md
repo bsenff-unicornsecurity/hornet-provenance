@@ -178,3 +178,22 @@ persistence reuses the existing signed bytes. The examples use synchronous
 storage. For an async store, enforce these same conditions in the database
 transaction or compare-and-swap rather than placing a remote signing call
 inside a database transaction.
+
+## Signed export inventory
+
+From the repository root with the Python SDK and signing extra installed:
+
+```sh
+python examples/integrations/export_inventory.py /tmp/hornet-inventory
+cd /tmp/hornet-inventory
+hornet-cpl verify-chain --verify-export-inventory --json --keys keys.json \
+  --artifact case.json --bundle complete.provenance.json
+hornet-cpl verify-chain --verify-export-inventory --json --keys keys.json \
+  --artifact case.json --bundle missing.provenance.json
+```
+
+Both bundles have valid signatures and bind the same artifact. The second
+bundle omits one record named in its signed inventory and fails with
+`inventory_mismatch`. The inventory expresses what the exporter declared
+for the case revision. Compare it with the expected event inventory held
+independently by the producer or reviewing system.

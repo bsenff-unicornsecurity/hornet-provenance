@@ -345,6 +345,9 @@ jobs:
       - name: Scoped bundle CLI interop
         run: python tests/interop/run_scope_interop.py
 
+      - name: Export inventory CLI parity
+        run: python tests/interop/run_inventory_interop.py
+
   # ------------------------------------------------------------------
   # Proof demos: the multi-agent pipeline and the tamper campaign, both
   # offline with the stubbed model (no model endpoint variables are set).

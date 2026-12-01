@@ -238,7 +238,7 @@ the normative CPL report and `result.scopePolicy` carries the separate
 application verdict. Check the expected terminal record independently.
 
 The CLI accepts `--scope-extension`, `--scope-field`, and `--scope-value`
-together, with optional `--required-signer`. With these flags, JSON output
+together, with optional `--required-signer`. The signer flag requires all three scope flags. With these flags, JSON output
 is `{valid, chain, scopePolicy}`. The exit status is 0 for an accepted bundle,
 1 for rejection, or 2 for an invalid option or trust file. The default report
 format is compatible with existing consumers.
@@ -252,15 +252,20 @@ signed export receipt under `x-hcpl-export-inventory`. Each entry carries
 `record_id` and `record_hash`. The export receipt itself is outside the
 inventory because its hash depends on the signed inventory.
 
-`buildExportInventory` and `verifyExportInventory` from `hornet-cpl/core`
-implement this opt-in TypeScript convention. The verifier compares the
+Use `verify-chain --verify-export-inventory --json` in the Python, TypeScript,
+or Rust CLI. Add `--artifact` to check the exact exported bytes. The output
+separates the overall `valid` verdict, normative `chain` report, and
+`inventory` result. The SDKs expose `build_export_inventory` and
+`verify_export_inventory` (`buildExportInventory` and `verifyExportInventory`
+in `hornet-cpl/core`). The verifier compares the
 signed declaration to the verified ancestors and reports missing IDs,
 additional IDs, and mismatched hashes. The CPL chain result is reported
 separately. Pass the exact artifact and require its verification when
 accepting a delivered report. To verify completeness against the real
 workflow, compare the signed declaration with the product's independently
 retained material-event inventory. The chain alone cannot detect events
-the producer never recorded in its inventory.
+the producer never recorded in its inventory. Run the [complete and incomplete
+examples](../examples/integrations/README.md#signed-export-inventory) offline.
 
 ### Collecting large bundles
 

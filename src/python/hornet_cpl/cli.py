@@ -692,7 +692,7 @@ def _cmd_bundle(options: dict[str, str]) -> int:
         keys = parse_strict(data)
     name = options.get("--name")
     if name is None:
-        name = out.rsplit("/", 1)[-1]
+        name = os.path.basename(out)
         if name.endswith(_BUNDLE_SUFFIX) and len(name) > len(_BUNDLE_SUFFIX):
             name = name[: -len(_BUNDLE_SUFFIX)]
     try:
@@ -702,7 +702,8 @@ def _cmd_bundle(options: dict[str, str]) -> int:
     try:
         fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
         with os.fdopen(fd, "wb") as handle:
-            os.fchmod(handle.fileno(), 0o644)
+            if os.name != "nt":
+                os.fchmod(handle.fileno(), 0o644)
             handle.write(canonicalize(bundle) + b"\n")
     except OSError:
         raise CliError(f"cannot write {out}") from None

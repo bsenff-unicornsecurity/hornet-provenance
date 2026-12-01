@@ -1114,7 +1114,10 @@ fn cmd_bundle(
     }
     let mut name = opt(options, "--name").unwrap_or("");
     if opt(options, "--name").is_none() {
-        let base = out.rsplit('/').next().unwrap_or(out);
+        let base = std::path::Path::new(out)
+            .file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or(out);
         name = base;
         if name.ends_with(BUNDLE_SUFFIX) && name.len() > BUNDLE_SUFFIX.len() {
             name = &name[..name.len() - BUNDLE_SUFFIX.len()];

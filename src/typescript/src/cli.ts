@@ -32,6 +32,7 @@ import {
   verifyBundle,
   verifyScopedBundle,
 } from './chain-node';
+import { verifyExportInventory } from './export-inventory';
 import * as pel from './pel';
 import {
   generateKeypair,
@@ -66,6 +67,7 @@ export const HELP =
   '      collect a record and its ancestry from DIR into a new CPL 5.1 bundle file\n' +
   '  verify-chain --bundle F|- --keys F|- [--artifact F|-] [--max-LIMIT N]...\n' +
   '               [--accept-profile chained-only] [--build-info] [--json]\n' +
+  '               [--verify-export-inventory]\n' +
   '               [--scope-extension X --scope-field F --scope-value V [--required-signer S]]\n' +
   '      verify a bundle (CPL 5.4) and print the CPL 4.6 report; LIMIT is one of\n' +
   '      bundle-bytes, records, record-bytes, input-refs, nesting-depth (CPL 4.4);\n' +
@@ -144,7 +146,7 @@ const FLAG_OPTIONS: Record<Command, readonly string[]> = {
   emit: [],
   verify: ['--require-signature', '--json'],
   bundle: [],
-  'verify-chain': ['--json', '--build-info'],
+  'verify-chain': ['--json', '--build-info', '--verify-export-inventory'],
 };
 const POSITIONALS: Record<Command, number> = {
   hash: 2,
@@ -564,7 +566,7 @@ class Runner {
     }
     let name = v.get('--name');
     if (name === undefined) {
-      name = out.slice(out.lastIndexOf('/') + 1);
+      name = path.basename(out);
       if (name.endsWith(SUFFIX) && name.length > SUFFIX.length) {
         name = name.slice(0, -SUFFIX.length);
       }
@@ -621,6 +623,13 @@ class Runner {
     const scopeRequested = [extension, field, expectedValue, signerId].some(
       (item) => item !== undefined,
     );
+    const inventoryRequested = p.flags.has('--verify-export-inventory');
+    if (inventoryRequested && profileOption !== undefined) {
+      throw new Fail('--verify-export-inventory cannot be combined with --accept-profile');
+    }
+    if (inventoryRequested && scopeRequested) {
+      throw new Fail('--verify-export-inventory cannot be combined with scope options');
+    }
     if (
       scopeRequested &&
       (extension === undefined || field === undefined || expectedValue === undefined)
@@ -658,17 +667,29 @@ class Runner {
         scopePolicy: { extension, field, expectedValue, signerId },
       });
     }
+    const inventoried = inventoryRequested
+      ? verifyExportInventory(bundle, keys, options)
+      : undefined;
     const report = (
-      scoped?.chain ?? verifyBundle(bundle, keys, options)
+      scoped?.chain ??
+      inventoried?.chain ??
+      verifyBundle(bundle, keys, options)
     ).toDict() as unknown as Json;
+    const evaluated = inventoried ?? scoped;
     if (p.flags.has('--json')) {
       const output = scoped
         ? { valid: scoped.valid, chain: report, scopePolicy: scoped.scopePolicy }
-        : report;
+        : inventoried
+          ? { valid: inventoried.valid, chain: report, inventory: inventoried.inventory }
+          : report;
       this.out(Buffer.concat([pel.canonicalize(output), Buffer.from('\n')]));
     } else {
       const summary: Json = { ...report, records: (report.records as unknown[]).length };
-      if (scoped) {
+      if (inventoried) {
+        this.out(
+          `valid: ${jcs(inventoried.valid)}\nchain: ${jcs(summary)}\ninventory: ${jcs(inventoried.inventory)}\n`,
+        );
+      } else if (scoped) {
         this.out(
           `valid: ${jcs(scoped.valid)}\nchain: ${jcs(summary)}\nscopePolicy: ${jcs(scoped.scopePolicy)}\n`,
         );
@@ -676,7 +697,7 @@ class Runner {
         this.out(CHAIN_SUMMARY.map((member) => `${member}: ${jcs(summary[member])}\n`).join(''));
       }
     }
-    if (scoped ? scoped.valid : report.valid === true) {
+    if (evaluated?.valid ?? report.valid === true) {
       return 0;
     }
     if (report.error_code === 'invalid_key_file') {

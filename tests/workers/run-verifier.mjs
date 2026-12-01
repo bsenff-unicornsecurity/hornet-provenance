@@ -52,6 +52,7 @@ try {
   assert.match(await home.text(), /HORNET Provenance verifier/);
   assert.equal((await json('/healthz')).publisher_enabled, false);
   assert.equal((await json('/v1/openapi.json')).paths['/v1/verify'].post.operationId, 'verify');
+  assert.deepEqual(await json('/provenance/keys.json', {}, 503), { error: 'publisher_profile_unavailable' });
   const sample = await json('/v1/samples/accepted');
   const accepted = await json('/v1/verify', post(sample));
   assert.equal(accepted.valid, true);

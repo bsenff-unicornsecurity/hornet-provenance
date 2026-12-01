@@ -200,6 +200,29 @@
           }
         }
       }
+    },
+    "/provenance/keys.json": {
+      "get": {
+        "operationId": "publisherKeys",
+        "responses": {
+          "200": {
+            "description": "Current publisher PEL key file. Establish trust independently.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The publisher profile has not been configured."
+          }
+        }
+      }
     }
   },
   "components": {

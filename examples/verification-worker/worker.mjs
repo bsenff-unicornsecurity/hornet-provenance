@@ -138,11 +138,14 @@ export default {
       return verify(input);
     }
     const sample = /^\/v1\/(demo|samples)\/(accepted|mixed)$/.exec(pathname);
-    if (!sample && !['/', '/healthz', '/v1/openapi.json'].includes(pathname)) return fail(404, 'not_found');
+    if (!sample && !['/', '/healthz', '/v1/openapi.json', '/provenance/keys.json'].includes(pathname)) return fail(404, 'not_found');
     if (request.method !== 'GET') return fail(405, 'method_not_allowed', { Allow: 'GET' });
     if (sample) {
       const input = envelope(demo[sample[2]].bundle, demo[sample[2]].artifact_b64url);
       return sample[1] === 'demo' ? verify(input) : json(input);
+    }
+    if (pathname === '/provenance/keys.json') {
+      return publisher === null ? fail(503, 'publisher_profile_unavailable') : json(publisher.keys);
     }
     if (pathname === '/v1/openapi.json') return json(openapi);
     if (pathname === '/healthz') return json({ status: 'ok', api_version: '1', publisher_enabled: profiles.publisher !== null });
