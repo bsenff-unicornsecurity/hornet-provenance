@@ -8,9 +8,9 @@
 #      root version fields of src/typescript/package-lock.json, and
 #      src/rust/Cargo.toml and the root crate in Cargo.lock. Python uses
 #      the PEP 440 spelling of prerelease versions.
-#   2. build         — sdist, wheel and npm tarball; SHA256SUMS; a CycloneDX
-#                      SBOM of the three shipped artifacts only (unpacked);
-#                      a SLSA build-provenance attestation for the three
+#   2. build         — sdist, wheel, npm tarball and verifier example ZIP; SHA256SUMS; a CycloneDX
+#                      SBOM of the three SDK distributions (unpacked);
+#                      a SLSA build-provenance attestation for all four
 #                      artifacts (actions/attest-build-provenance).
 #   3. draft-release — uploads the artifacts, SHA256SUMS and the SBOM to a
 #                      DRAFT GitHub Release.
@@ -168,14 +168,20 @@ jobs:
           npm run build
           npm pack --pack-destination ../../dist
 
+      - name: Package the verification Worker example
+        run: |
+          git archive --format=zip --prefix="hornet-verification-worker-${VERSION}/" \
+            --output="dist/hornet-verification-worker-${VERSION}.zip" \
+            "$GITHUB_SHA" LICENSE NOTICE examples/verification-worker
+
       - name: List artifacts and digests
         working-directory: dist
         run: |
-          expected=("hornet_cpl-${PYTHON_VERSION}.tar.gz" "hornet_cpl-${PYTHON_VERSION}-py3-none-any.whl" "hornet-cpl-${VERSION}.tgz")
+          expected=("hornet_cpl-${PYTHON_VERSION}.tar.gz" "hornet_cpl-${PYTHON_VERSION}-py3-none-any.whl" "hornet-cpl-${VERSION}.tgz" "hornet-verification-worker-${VERSION}.zip")
           for f in "${expected[@]}"; do
             [ -f "$f" ] || { echo "::error::missing artifact $f"; ls -l; exit 1; }
           done
-          [ "$(find . -mindepth 1 -maxdepth 1 | wc -l)" -eq 3 ] || { echo "::error::unexpected files in dist/"; ls -l; exit 1; }
+          [ "$(find . -mindepth 1 -maxdepth 1 | wc -l)" -eq 4 ] || { echo "::error::unexpected files in dist/"; ls -l; exit 1; }
           sha256sum "${expected[@]}" > SHA256SUMS
           cat SHA256SUMS
 
@@ -226,6 +232,7 @@ jobs:
             dist/hornet_cpl-${{ env.PYTHON_VERSION }}.tar.gz
             dist/hornet_cpl-${{ env.PYTHON_VERSION }}-py3-none-any.whl
             dist/hornet-cpl-${{ env.VERSION }}.tgz
+            dist/hornet-verification-worker-${{ env.VERSION }}.zip
 
       - name: Upload dist
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -306,13 +313,16 @@ jobs:
           (cd release-assets && sha256sum --check --strict ../dist/SHA256SUMS)
           cmp dist/SHA256SUMS release-assets/SHA256SUMS
           cmp "dist/hornet-cpl-$VERSION.cdx.json" "release-assets/hornet-cpl-$VERSION.cdx.json"
-          echo "artifact digests match the build"
+          diff -u \
+            <({ (cd dist && printf '%s\n' *); awk '{ print $2 ".provenance.json" }' dist/SHA256SUMS; } | LC_ALL=C sort) \
+            <(cd release-assets && printf '%s\n' * | LC_ALL=C sort)
+          echo "artifact digests and draft asset list match the build"
 
       - name: Verify the SLSA attestation
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for f in dist/hornet_cpl-"$PYTHON_VERSION".tar.gz dist/hornet_cpl-"$PYTHON_VERSION"-py3-none-any.whl dist/hornet-cpl-"$VERSION".tgz; do
+          for f in dist/hornet_cpl-"$PYTHON_VERSION".tar.gz dist/hornet_cpl-"$PYTHON_VERSION"-py3-none-any.whl dist/hornet-cpl-"$VERSION".tgz dist/hornet-verification-worker-"$VERSION".zip; do
             gh attestation verify "$f" --repo "$GITHUB_REPOSITORY" \
               --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
               --source-digest "$GITHUB_SHA" --source-ref "$GITHUB_REF" \
@@ -329,7 +339,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e 'src/python[sign]'
           test -f provenance/keys.json || { echo "::error::provenance/keys.json missing at $TAG"; exit 1; }
-          for name in hornet_cpl-"$PYTHON_VERSION".tar.gz hornet_cpl-"$PYTHON_VERSION"-py3-none-any.whl hornet-cpl-"$VERSION".tgz; do
+          for name in hornet_cpl-"$PYTHON_VERSION".tar.gz hornet_cpl-"$PYTHON_VERSION"-py3-none-any.whl hornet-cpl-"$VERSION".tgz hornet-verification-worker-"$VERSION".zip; do
             bundle="release-assets/$name.provenance.json"
             test -f "$bundle" || { echo "::error::missing $name.provenance.json on the draft release"; exit 1; }
             hornet-cpl verify-chain --bundle "$bundle" --keys provenance/keys.json --artifact "dist/$name"

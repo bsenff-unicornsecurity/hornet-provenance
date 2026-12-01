@@ -1,0 +1,180 @@
+{
+  "keys": [
+    {
+      "key_id": "ed25519:AXukyFu4ITbpqPjsoPtldbX2ZtE46_hO8xkbgCIGNUs",
+      "public_key": "dbA6ltoVy6ou5RAQBhvtxaJNZrqG6mSSTJwgGLdjHc0",
+      "algorithm": "ed25519",
+      "signer_id": "example-publisher"
+    }
+  ],
+  "scope": {
+    "extension": "x-example-case-context",
+    "field": "tenant_id",
+    "expectedValue": "tenant-a",
+    "signerId": "example-publisher"
+  },
+  "accepted": {
+    "bundle": {
+      "bundle_version": "0.2",
+      "subject": {
+        "name": "case.txt",
+        "content_hash": "sha256:a1f9aca8ac6455707487ce62f443101872a55c4f6c209378b60f626a1cd16a83"
+      },
+      "records": [
+        {
+          "cpl_version": "0.2",
+          "record_id": "cpl:8ac39972-9fdd-46a9-b7ac-97f6351c491d",
+          "timestamp_utc": "2026-12-01T00:00:00.000Z",
+          "origin": {
+            "producer_type": "tool",
+            "producer_id": "example",
+            "producer_version": "unknown",
+            "execution_environment": "local"
+          },
+          "input_refs": [],
+          "transformation": {
+            "operation": "compose",
+            "parameters_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "integrity": {
+            "content_hash": "sha256:a4258a7620990a47b9d149ec549e87969c586ff6cbf0a74ed43a4f0288d59c0e",
+            "record_hash": "sha256:f17070575b770e33b7ee720747d0830fb21e4ae926c2fc05ed8ab0fcca8a2762",
+            "signature": {
+              "algorithm": "ed25519",
+              "key_id": "ed25519:AXukyFu4ITbpqPjsoPtldbX2ZtE46_hO8xkbgCIGNUs",
+              "signer_id": "example-publisher",
+              "signed_at": "2026-12-01T16:52:39.464Z",
+              "value": "0qr8fHCBr5s0hwtwdhS7UZA_7yw_0gMJIyrXzi4tRMZENTf9oxF1IaXr3vZi_CSU7cjRHv4ZNFBltX3Q-j6cBw"
+            }
+          },
+          "extensions": {
+            "x-example-case-context": {
+              "tenant_id": "tenant-a"
+            }
+          }
+        },
+        {
+          "cpl_version": "0.2",
+          "record_id": "cpl:e7ddfd65-2493-4f16-9183-5583d318b8e4",
+          "timestamp_utc": "2026-12-01T00:00:00.000Z",
+          "origin": {
+            "producer_type": "tool",
+            "producer_id": "example",
+            "producer_version": "unknown",
+            "execution_environment": "local"
+          },
+          "input_refs": [
+            {
+              "ref_type": "cpl_record",
+              "ref_id": "cpl:8ac39972-9fdd-46a9-b7ac-97f6351c491d",
+              "hash": "sha256:f17070575b770e33b7ee720747d0830fb21e4ae926c2fc05ed8ab0fcca8a2762"
+            }
+          ],
+          "transformation": {
+            "operation": "compose",
+            "parameters_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "integrity": {
+            "content_hash": "sha256:a1f9aca8ac6455707487ce62f443101872a55c4f6c209378b60f626a1cd16a83",
+            "record_hash": "sha256:058c66116edb1918cc67d1e4952d798b12226ca82b95eeb387044abc6b0d75bf",
+            "signature": {
+              "algorithm": "ed25519",
+              "key_id": "ed25519:AXukyFu4ITbpqPjsoPtldbX2ZtE46_hO8xkbgCIGNUs",
+              "signer_id": "example-publisher",
+              "signed_at": "2026-12-01T16:52:39.464Z",
+              "value": "7mLfjG8zqtLHAZbfSorGPDfQ0ePPAHynVxDVne22pPkbeNO1fSPJ50AmgbfeF1-A1H2_p5aRI-nYvG2Z3A5qAw"
+            }
+          },
+          "extensions": {
+            "x-example-case-context": {
+              "tenant_id": "tenant-a"
+            }
+          }
+        }
+      ]
+    },
+    "artifact_b64url": "c3ludGhldGljIGluY2lkZW50IHJlcG9ydAo"
+  },
+  "mixed": {
+    "bundle": {
+      "bundle_version": "0.2",
+      "subject": {
+        "name": "case.txt",
+        "content_hash": "sha256:a1f9aca8ac6455707487ce62f443101872a55c4f6c209378b60f626a1cd16a83"
+      },
+      "records": [
+        {
+          "cpl_version": "0.2",
+          "record_id": "cpl:35e3ffbb-9db8-4632-91d1-e842c8b09980",
+          "timestamp_utc": "2026-12-01T00:00:00.000Z",
+          "origin": {
+            "producer_type": "tool",
+            "producer_id": "example",
+            "producer_version": "unknown",
+            "execution_environment": "local"
+          },
+          "input_refs": [],
+          "transformation": {
+            "operation": "compose",
+            "parameters_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "integrity": {
+            "content_hash": "sha256:a4258a7620990a47b9d149ec549e87969c586ff6cbf0a74ed43a4f0288d59c0e",
+            "record_hash": "sha256:5a6777c6cbff2260c27535b669f927c20dce0a9f846e05433f2a676d944b1338",
+            "signature": {
+              "algorithm": "ed25519",
+              "key_id": "ed25519:AXukyFu4ITbpqPjsoPtldbX2ZtE46_hO8xkbgCIGNUs",
+              "signer_id": "example-publisher",
+              "signed_at": "2026-12-01T16:52:39.465Z",
+              "value": "P92zgeLLwK15O0FPuem0HFiZ1Y0F4wC6bejFUbCeVBlMWNdSdCWv5WCExotqQJKy5nBgm-BS4Pmm8zcge8n7BA"
+            }
+          },
+          "extensions": {
+            "x-example-case-context": {
+              "tenant_id": "tenant-b"
+            }
+          }
+        },
+        {
+          "cpl_version": "0.2",
+          "record_id": "cpl:306d12f6-7078-4ebb-a494-aeb583b4dd83",
+          "timestamp_utc": "2026-12-01T00:00:00.000Z",
+          "origin": {
+            "producer_type": "tool",
+            "producer_id": "example",
+            "producer_version": "unknown",
+            "execution_environment": "local"
+          },
+          "input_refs": [
+            {
+              "ref_type": "cpl_record",
+              "ref_id": "cpl:35e3ffbb-9db8-4632-91d1-e842c8b09980",
+              "hash": "sha256:5a6777c6cbff2260c27535b669f927c20dce0a9f846e05433f2a676d944b1338"
+            }
+          ],
+          "transformation": {
+            "operation": "compose",
+            "parameters_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "integrity": {
+            "content_hash": "sha256:a1f9aca8ac6455707487ce62f443101872a55c4f6c209378b60f626a1cd16a83",
+            "record_hash": "sha256:54278d06585e473e3264be8921469d1fa785ed06da946cc5f679b0fcec230989",
+            "signature": {
+              "algorithm": "ed25519",
+              "key_id": "ed25519:AXukyFu4ITbpqPjsoPtldbX2ZtE46_hO8xkbgCIGNUs",
+              "signer_id": "example-publisher",
+              "signed_at": "2026-12-01T16:52:39.465Z",
+              "value": "Q_lkfjiIOzBHY7nci1Ny5LvkrJr6-NDb4Ljxl9Hc4M49muiWghemC_bWpxO53V_UaJn0BdM84PG1PLv6CogADA"
+            }
+          },
+          "extensions": {
+            "x-example-case-context": {
+              "tenant_id": "tenant-a"
+            }
+          }
+        }
+      ]
+    },
+    "artifact_b64url": "c3ludGhldGljIGluY2lkZW50IHJlcG9ydAo"
+  }
+}

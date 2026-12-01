@@ -42,6 +42,7 @@ SOURCE_PATHS = (
     "examples/integrations",
     "examples/model-turn",
     "examples/otel",
+    "examples/verification-worker",
     "schemas",
     "scripts/release/vendor_snapshot.py",
     "scripts/release/VENDOR.md",

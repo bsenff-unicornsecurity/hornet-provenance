@@ -12,6 +12,9 @@ remains `0.2`.
 
 ### Added
 
+- A packaged Cloudflare Worker example offers a browser demo, a versioned OpenAPI
+  contract, and agent recipes for exact-byte verification with pinned trust.
+
 - Reproducible vendor snapshot tooling builds a source ZIP and npm tarball
   from an exact revision, verifies extracted files, and emits artifact digests.
 - Frozen signed CPL v0.2 and external Ed25519 bundles guard compatibility

@@ -1,0 +1,6 @@
+{
+  "name": "hornet-verification-worker-example",
+  "private": true,
+  "type": "module",
+  "dependencies": { "hornet-cpl": "1.0.0" }
+}

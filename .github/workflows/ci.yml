@@ -26,7 +26,6 @@ on:
   push:
     branches: [main, development]
   pull_request:
-    branches: [main, development]
   workflow_dispatch:
 
 permissions:
@@ -288,6 +287,9 @@ jobs:
 
       - name: Run workerd conformance and external signing checks
         run: npm test
+
+      - name: Test the hosted verification API in workerd
+        run: node run-verifier.mjs
 
   # ------------------------------------------------------------------
   # Cross-language chain interop (HCPL-50-2): Python 3.12, Node 20 and
