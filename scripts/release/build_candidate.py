@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import tomllib
 import zipfile
 from pathlib import Path
 
@@ -130,6 +131,10 @@ def assemble(output: Path, commit: str) -> tuple[dict[str, list[str]], dict[str,
 
         bom = f"hornet-cpl-{version}.cdx.json"
         build_sbom(base, output, edges, version, commit, bom)
+        (output / "PAYLOAD-SHA256SUMS").write_text(
+            "".join(f"{sha((output / item).read_bytes())}  {item}\n" for item in sorted(edges)),
+            encoding="ascii",
+        )
         edges[bom] = sorted(edges)
         source_info = {
             "commit": commit,
@@ -192,6 +197,9 @@ def sign_kit(
     (output / catalog_name).write_bytes(json_bytes(catalog))
     edges[catalog_name] = sorted(edges)
     emitter = CPLEmitter()
+    sdk_version = tomllib.loads((REPO / "src/python/pyproject.toml").read_text("utf-8"))["project"][
+        "version"
+    ]
     records = {}
     store = MemoryRecordStore()
     receipts = output / "receipts"
@@ -241,14 +249,16 @@ def sign_kit(
         "Compare the ZIP SHA-256 and the review-key SHA-256 against values received "
         "over a separate authenticated channel before trusting the key in this kit. "
         "Run `sha256sum -c SHA256SUMS`. The key signs private candidate review receipts.\n\n"
-        "Install the supplied wheel with `pip install './hornet_cpl-1.0.0-py3-none-any.whl[sign]'`. "
+        f"Install the supplied wheel with `pip install './hornet_cpl-{sdk_version}-py3-none-any.whl[sign]'`. "
         "For each artifact, run `hornet-cpl verify-chain --keys review-keys.json "
         "--bundle receipts/ARTIFACT.provenance.json --artifact ARTIFACT --json`. "
         "Compare the root content hash to the SHA-256 of SOURCE-MANIFEST.json, and verify "
         "that manifest against the extracted committed-source ZIP using "
         "`python hcpl/scripts/release/vendor_snapshot.py verify hcpl`.\n\n"
         "The payload builds twice before signing in the candidate workflow. Candidate signatures "
-        "and key material are generated after the byte comparison and vary between reviews.\n",
+        "and key material are generated after the byte comparison and vary between reviews.\n\n"
+        "`PAYLOAD-SHA256SUMS` covers the files that the SBOM identifies by hash. "
+        "`SHA256SUMS` covers the complete signed review kit, including the SBOM.\n",
         encoding="utf-8",
     )
     files = {
@@ -276,7 +286,7 @@ def main() -> None:
     parser.add_argument("--sign-kit", action="store_true")
     parser.add_argument("--ci", action="store_true")
     args = parser.parse_args()
-    if sys.version_info[:2] != (3, 12):
+    if sys.platform != "linux" or sys.version_info[:2] != (3, 12):
         parser.error("candidate packaging requires Python 3.12 on Linux")
     commit = git("rev-parse", "HEAD")
     output = args.out.resolve()

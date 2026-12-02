@@ -1,6 +1,6 @@
 import { DEFAULT_LIMITS } from './chain';
 import { EMPTY_HASH, parametersHash, recordHash } from './pel';
-import { b64urlEncode, keyIdFor, signingInput } from './signing';
+import { b64urlDecode, b64urlEncode, keyIdFor, signingInput } from './signing';
 import { CPLRecordError, type CPLRecordData } from './types';
 import { CPLRecord } from './record';
 import { checkRecordModel, parseStrict } from './validator';
@@ -123,4 +123,29 @@ export function prepareSigningRequest(
     inputRefs: frozen.input_refs,
     bytesToSign: () => Buffer.from(bytes),
   });
+}
+
+/** Validate the version 1 JSON transport envelope and its canonical PEL input. */
+export function prepareSigningEnvelope(
+  input: Uint8Array,
+  identity: SigningServiceIdentity | readonly SigningServiceIdentity[],
+  timePolicy: SigningRequestTimePolicy,
+): PreparedSigningRequest {
+  if (!(input instanceof Uint8Array)) throw new TypeError('signing envelope must be bytes');
+  const maxEnvelopeBytes = Math.ceil((DEFAULT_LIMITS.max_record_bytes * 4) / 3) + 256;
+  if (input.byteLength > maxEnvelopeBytes) throw new CPLRecordError('limit_exceeded', '');
+  const envelope = object(parseStrict(input), '');
+  if (envelope.version !== 1) {
+    throw new CPLRecordError('unsupported_signing_request_version', '/version');
+  }
+  if (Object.keys(envelope).length !== 2 || typeof envelope.signing_input !== 'string') {
+    throw new CPLRecordError('invalid_signing_envelope', '');
+  }
+  let decoded: Uint8Array;
+  try {
+    decoded = b64urlDecode(envelope.signing_input);
+  } catch {
+    throw new CPLRecordError('invalid_signing_envelope', '/signing_input');
+  }
+  return prepareSigningRequest(decoded, identity, timePolicy);
 }

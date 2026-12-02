@@ -643,7 +643,11 @@ class Runner {
       expectedValue === '' ||
       signerId === ''
     ) {
-      throw new Fail('scope policy requires an extension name and non-empty string values');
+      throw new Fail(
+        signerId === '' && !extensionRequested
+          ? 'scope policy requires a non-empty signer or extension'
+          : 'scope policy requires an extension name and non-empty string values',
+      );
     }
     const scopePolicy =
       extensionRequested || signerId !== undefined

@@ -123,15 +123,15 @@ and a compatibility date of 2024-09-23 or later.
 
 ### Signing service request contract
 
-The reference transport uses a version 1 JSON envelope with exactly two fields. The transport service enforces the version and its envelope shape before decoding. The SDK helper accepts decoded signing bytes. Set
-`version` to `1` and put the unpadded base64url PEL signing input in
-`signing_input`. Use a transport body limit and authenticate the service
-caller before parsing. Reject an unsupported envelope version. The transport
-and client authentication are the application's responsibility.
-
-On the service, decode the input and call `prepareSigningRequest` from
-`hornet-cpl/core` with the public key and signer ID from the service's own
-configuration. It checks the strict record model, canonical bytes, signing
+The reference JSON transport accepts exactly two fields, `version` set to
+`1`, and `signing_input` containing unpadded base64url PEL signing bytes.
+Authenticate the caller before passing the request bytes to
+`prepareSigningEnvelope` from `hornet-cpl/core`. This helper enforces the
+version and envelope shape, decodes the content, and requires a clock policy.
+Use `prepareSigningRequest` for transports that already enforce their own
+envelope and give the SDK decoded bytes. Supply the signer and active public
+keys from service configuration.
+It checks the strict record model, canonical bytes, signing
 identity, and recomputed record and parameter hashes. Use its returned record
 ID, origin, operation, extensions, input references, and claimed signing time to apply
 application authorization. Check the signed tenant or case against the context

@@ -4,6 +4,7 @@ import {
   generateKeypair,
   keyIdFor,
   pel,
+  prepareSigningEnvelope,
   prepareSigningRequest,
   signingInput,
 } from '../src/core';
@@ -91,4 +92,23 @@ it('uses the service clock and accepts any configured key version for the signer
       prepareSigningRequest(bytes, identities, { now: now + offset, maxSkew: 1000 }),
     ).toThrow('signed_at_outside_skew');
   }
+});
+
+it('enforces version 1 before decoding signing bytes', () => {
+  const signing_input = signingInput(record.withSignature(metadata).toDict()).toString('base64url');
+  const policy = { now: Date.parse(signedAt), maxSkew: 0 };
+  expect(
+    prepareSigningEnvelope(
+      Buffer.from(JSON.stringify({ version: 1, signing_input })),
+      identity,
+      policy,
+    ).keyId,
+  ).toBe(metadata.key_id);
+  expect(() =>
+    prepareSigningEnvelope(
+      Buffer.from(JSON.stringify({ version: 2, signing_input })),
+      identity,
+      policy,
+    ),
+  ).toThrow('unsupported_signing_request_version');
 });

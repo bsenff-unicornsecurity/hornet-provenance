@@ -243,7 +243,9 @@ class MemoryRecordStore:
     def put(self, record: Any) -> None:
         """Store *record* (a ``dict`` or anything with ``to_dict()``).
 
-        The record is keyed by its string ``record_id`` and deep-copied.
+        The record is keyed by its string ``record_id`` and deep-copied. This
+        replaces an existing ID. For an outbox, use an atomic write-once
+        store with the put-if-absent-or-identical rule in the model-turn example.
 
         Raises:
             TypeError: if the record is not a ``dict`` (or an object with a

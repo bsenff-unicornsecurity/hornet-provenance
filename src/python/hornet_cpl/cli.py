@@ -758,7 +758,9 @@ def _cmd_verify_chain(options: dict[str, str], flags: set[str]) -> int:
     if extension_requested or "--required-signer" in options:
         try:
             scope = BundleScopePolicy(
-                *(options.get(option) for option in scope_options),
+                extension=options.get("--scope-extension"),
+                field=options.get("--scope-field"),
+                expected_value=options.get("--scope-value"),
                 signer_id=options.get("--required-signer"),
             )
         except ValueError as exc:

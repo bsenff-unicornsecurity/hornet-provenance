@@ -79,7 +79,11 @@ export {
   CPLRecordData,
 } from './types';
 
-export { prepareSigningRequest, type SigningRequestTimePolicy } from './signing-request';
+export {
+  prepareSigningEnvelope,
+  prepareSigningRequest,
+  type SigningRequestTimePolicy,
+} from './signing-request';
 export type { PreparedSigningRequest, SigningServiceIdentity } from './signing-request';
 export { putIfAbsentOrIdentical, requireStoredParents } from './record-write';
 export { EXPORT_INVENTORY, buildExportInventory, verifyExportInventory } from './export-inventory';

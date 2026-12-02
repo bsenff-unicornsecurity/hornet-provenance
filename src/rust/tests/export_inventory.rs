@@ -219,16 +219,28 @@ fn cli_reports_inventory_and_rejects_incompatible_flags() {
         Some("inventory_mismatch")
     );
 
-    for flags in [
-        ["--required-signer", "example-publisher"],
-        ["--accept-profile", "chained-only"],
-    ] {
-        let (code, stdout, stderr) = run(&flags);
-        assert_eq!(code, 2);
-        assert!(stdout.is_empty());
-        assert!(String::from_utf8(stderr)
+    let (code, stdout, stderr) = run(&["--required-signer", "example-publisher"]);
+    assert_eq!(code, 1);
+    assert!(stderr.is_empty());
+    let checked = parse_strict(&stdout).unwrap();
+    assert_eq!(
+        checked.get("scopePolicy").unwrap().get("valid"),
+        Some(&Value::Bool(true))
+    );
+    assert_eq!(
+        checked
+            .get("inventory")
             .unwrap()
-            .contains("cannot be combined"));
-    }
+            .get("errorCode")
+            .and_then(Value::as_str),
+        Some("inventory_mismatch")
+    );
+
+    let (code, stdout, stderr) = run(&["--accept-profile", "chained-only"]);
+    assert_eq!(code, 2);
+    assert!(stdout.is_empty());
+    assert!(String::from_utf8(stderr)
+        .unwrap()
+        .contains("cannot be combined"));
     fs::remove_file(keyfile).unwrap();
 }

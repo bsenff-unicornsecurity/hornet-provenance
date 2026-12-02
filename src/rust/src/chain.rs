@@ -655,7 +655,9 @@ impl MemoryRecordStore {
     }
 
     /// Store a clone of `record` under its `record_id` (replacing the
-    /// previous record with the same id).
+    /// previous record with the same id). For an outbox, implement the
+    /// put-if-absent-or-identical rule from the model-turn example in the
+    /// backing store so conflict detection and persistence are atomic.
     pub fn put(&mut self, record: &Value) -> Result<(), StoreError> {
         let Some(map) = record.as_object() else {
             return Err(StoreError(

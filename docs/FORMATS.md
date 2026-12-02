@@ -298,3 +298,20 @@ commit. `hornet-cpl verify-chain ... --build-info` writes
 cross-language check shows which builds produced each report. The SDK function is
 `build_info()` / `buildInfo()` / `build_info()`, returning `implementation`,
 `sdk_version`, `cpl_version` and `commit` (null when unknown).
+
+
+## Export acceptance policy
+
+Use `verify-chain` with `--scope-extension`, `--scope-field`, `--scope-value`,
+`--required-signer`, `--verify-export-inventory`, `--expected-terminal-id`,
+and `--expected-terminal-hash` to verify an export in one invocation. Pin the
+expected terminal ID and record hash from the accepted case revision.
+`--required-signer` can also be used by itself. The top-level `valid` says
+whether all requested checks passed. The `chain` result describes the
+underlying CPL verification.
+
+With `--include-unchecked-inputs`, the report lists every external input
+whose bytes were not compared. `--require-checked-content` also requires an
+artifact and fails when the verifier reports any unchecked input. The CLI
+compares the terminal artifact and validates record references. It has no
+external-input byte resolver.

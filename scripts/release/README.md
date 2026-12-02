@@ -47,3 +47,32 @@ python scripts/release/prerelease_audit.py --only guard,links,vectors-python
 The interpreter that runs the script runs the Python checks: the clone's
 `src/python` is put on `PYTHONPATH`, so that interpreter needs `pytest` and
 `cryptography` (the `sign` extra).
+
+
+## Private release candidate
+
+Build with Linux x86-64, Python 3.12, Node 22.14.0 and npm 10.9.2.
+Install the requirements in `candidate-requirements.txt`; for receipt
+signing also install `candidate-signing-requirements.txt` with
+`--require-hashes --only-binary=:all:`. Run from a clean checkout.
+
+```sh
+python scripts/release/build_candidate.py --out /tmp/first
+TZ=America/Phoenix python scripts/release/build_candidate.py --out /tmp/second
+diff -rq /tmp/first /tmp/second
+python scripts/release/build_candidate.py --out /tmp/hornet-1.0-rc2 --sign-kit
+```
+
+The reproducibility comparison covers the manifest, both source ZIPs, the
+wheel, sdist, npm tarball, Worker, walkthrough, SBOM, and digest notes.
+The signing step creates fresh review receipts and a separate
+`.anchor.json` with the kit digest and review-key fingerprint. Provide
+those two values through an authenticated channel outside the ZIP. This
+review key has no authority to approve a stable release.
+
+The `Build private release candidate` Actions workflow compares builds,
+verifies the signed kit's payload against those builds, and can attest the
+ZIP and the separate anchor. Private-repository attestations depend on the
+repository's GitHub plan and explicit `HORNET_PRIVATE_ATTESTATIONS` enablement.
+The workflow uploads review artifacts and never publishes a release.
+The stable publication workflow requires separate approval.
