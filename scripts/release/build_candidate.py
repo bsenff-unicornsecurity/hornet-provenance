@@ -269,14 +269,14 @@ def sign_kit(
     checksums = "".join(f"{sha(data)}  {path}\n" for path, data in sorted(files.items())).encode()
     (output / "SHA256SUMS").write_bytes(checksums)
     files["SHA256SUMS"] = checksums
-    archive = output.with_suffix(".zip")
+    archive = output.with_name(output.name + ".zip")
     zip_files(archive, {f"{output.name}/{path}": data for path, data in files.items()})
     anchor = {
         "zip": archive.name,
         "zip_sha256": sha(archive.read_bytes()),
         "review_keys_sha256": sha(keys),
     }
-    output.with_suffix(".anchor.json").write_bytes(json_bytes(anchor))
+    output.with_name(output.name + ".anchor.json").write_bytes(json_bytes(anchor))
     print(json.dumps(anchor, sort_keys=True))
 
 
