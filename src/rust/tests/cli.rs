@@ -785,7 +785,7 @@ fn verify_chain_scope_preserves_the_cpl_result_and_checks_the_signer() {
     );
     assert_eq!(code, 0);
     assert!(err.is_empty());
-    let signer_only = pel::parse_strict(out.as_bytes()).unwrap();
+    let signer_only = pel::parse_strict(&out).unwrap();
     assert_eq!(signer_only.get("valid"), Some(&Value::Bool(true)));
     fs::remove_dir_all(&dir).unwrap();
 }
