@@ -53,7 +53,8 @@ HELP_TEXT = (
     "  verify-chain --bundle F|- --keys F|- [--artifact F|-] [--max-LIMIT N]...\n"
     "               [--accept-profile chained-only] [--build-info] [--json]\n"
     "               [--scope-extension X --scope-field F --scope-value V [--required-signer S]]\n"
-    "               [--verify-export-inventory]\n"
+    "               [--expected-terminal-id ID --expected-terminal-hash HASH]\n"
+    "               [--verify-export-inventory] [--include-unchecked-inputs] [--require-checked-content]\n"
     "      verify a bundle (CPL 5.4) and print the CPL 4.6 report; LIMIT is one of\n"
     "      bundle-bytes, records, record-bytes, input-refs, nesting-depth (CPL 4.4);\n"
     "      --accept-profile chained-only accepts unsigned records that declare it (CPL 3.14)\n"
@@ -896,10 +897,9 @@ def test_verify_chain_scope_preserves_the_chain_and_rejects_mixed_values(ws: Pat
     wrong, err, code = _chain(ws, *base, *flags, "--required-signer", "wrong")
     assert (err, code) == ("", 1)
     assert json.loads(wrong)["scopePolicy"]["errorCode"] == "signer_mismatch"
-    assert _chain(ws, *base, "--required-signer", "scope-signer")[1:] == (
-        "hornet-cpl: error: scope policy requires --scope-extension, --scope-field and --scope-value",
-        2,
-    )
+    signer_only, err, code = _chain(ws, *base, "--required-signer", "scope-signer")
+    assert (err, code) == ("", 0)
+    assert json.loads(signer_only)["scopePolicy"]["valid"] is True
     invalid, err, code = _chain(ws, *base, *flags, "--max-nesting-depth", "2")
     assert (err, code) == ("", 1)
     assert json.loads(invalid)["scopePolicy"] is None

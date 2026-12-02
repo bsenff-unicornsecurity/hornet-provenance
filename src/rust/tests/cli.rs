@@ -783,10 +783,9 @@ fn verify_chain_scope_preserves_the_cpl_result_and_checks_the_signer() {
         &[base.as_slice(), &["--required-signer", "scope-signer"]].concat(),
         &[],
     );
-    assert!(out.is_empty());
-    assert_eq!(code, 2);
-    assert!(
-        err.contains("scope policy requires --scope-extension, --scope-field and --scope-value")
-    );
+    assert_eq!(code, 0);
+    assert!(err.is_empty());
+    let signer_only = pel::parse_strict(out.as_bytes()).unwrap();
+    assert_eq!(signer_only.get("valid"), Some(&Value::Bool(true)));
     fs::remove_dir_all(&dir).unwrap();
 }

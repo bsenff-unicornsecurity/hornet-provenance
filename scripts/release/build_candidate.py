@@ -95,7 +95,7 @@ def assemble(output: Path, commit: str) -> tuple[dict[str, list[str]], dict[str,
         shutil.copyfile(base / vendor_snapshot.MANIFEST, manifest)
         shutil.copyfile(source_zip, output / source_zip.name)
         vendor_snapshot.build(REPO, commit, output)
-        (vendor,) = output.glob("*[0-9a-f].zip")
+        vendor = output / f"hornet-cpl-vendor-{commit[:12]}.zip"
         (npm,) = output.glob("*.tgz")
         sdist, wheel = build_python(output, work, base, commit)
         version = json.loads((base / "src/typescript/package.json").read_bytes())["version"]

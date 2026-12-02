@@ -160,6 +160,7 @@ class TestPublicApi:
             "x-hcpl-relations",
             "x-hcpl-iteration",
             "x-hcpl-profile",
+            "x-hcpl-release-source",
         }
 
     def test_report_to_dict_members_in_order(self) -> None:
