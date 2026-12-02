@@ -1,0 +1,52 @@
+{
+  "schema": "hornet-release-contribution-v1",
+  "contribution": {
+    "repository": "https://github.com/bsenff-unicornsecurity/hornet-provenance",
+    "pull_request": "https://github.com/bsenff-unicornsecurity/hornet-provenance/pull/8",
+    "base_commit": "3cde002ba8cd5e0e3330f0c1c11af96670726101",
+    "head_commit": "0750d472999e29f747b35b789e9570d1ff02ffab",
+    "file": "README.md",
+    "change": "Rename the section heading to Build and verify a release locally. The recipe and links are unchanged.",
+    "attribution": {
+      "credit": "Sol 6.2",
+      "role": "Codex assistant that prepared the README change and checked the evidence",
+      "basis": "Contribution attribution requested by the maintainer. This is not a provider attestation of model identity."
+    }
+  },
+  "release_candidate": {
+    "version": "1.0.0",
+    "candidate": "RC3",
+    "source_commit": "f26bb22277ea672324569bedfb6d39861a70e177",
+    "archive": "hornet-1.0-rc3-f26bb22277ea.zip",
+    "archive_sha256": "18cb08f495b96663308dcb9ba3a11d5a322cd6d6044b2464ba99987b47733038",
+    "manifest_sha256": "cdd69e50388d0b22264a914b5353034a65cac7087853df4112e2eef33f9cf977",
+    "manifest": "https://github.com/bsenff-unicornsecurity/hornet-provenance/blob/0a0113bab70c318cab8681ee9e3c52303de1b28d/scripts/release/reviewed-1.0.0.json"
+  },
+  "checks": [
+    {
+      "method": "git diff --check from the PR base commit to the PR head commit",
+      "result": "Passed."
+    },
+    {
+      "method": "Compare README.md before and after the heading substitution and inspect the GitHub PR file diff",
+      "result": "One heading changed in one file. The rest of README.md is byte-for-byte identical."
+    },
+    {
+      "method": "Check the public main ref and the RC3 source PR head after opening the docs PR",
+      "result": "main still pointed to the PR base commit and the RC3 source PR still pointed to the pinned candidate commit."
+    },
+    {
+      "method": "Compute SHA-256 of the local RC3 ZIP and compare it to the reviewed manifest and GitHub draft asset digest",
+      "result": "All three digests matched the candidate archive_sha256 in this statement."
+    },
+    {
+      "method": "Run the pinned release staging and authorization commands locally and check the staged SHA256SUMS",
+      "result": "The RC3 artifacts and review receipts passed verification. The separate production release approval verified against the pinned manifest and the staged checksums passed."
+    },
+    {
+      "method": "Read the GitHub Actions conclusion for the release workflow dry run",
+      "evidence": "https://github.com/bsenff-unicornsecurity/hornet-provenance/actions/runs/46934511140",
+      "result": "GitHub reported success. This was a read-only verification run."
+    }
+  ]
+}
