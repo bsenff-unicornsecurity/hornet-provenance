@@ -781,6 +781,38 @@ fn check_profile(ctx: &mut Ctx, value: &Value, integrity: Option<&Value>) {
     }
 }
 
+fn check_release_source(ctx: &mut Ctx, value: &Value) {
+    use ErrorCode::{InvalidField, MissingField, UnknownField};
+    const PATH: &str = "/extensions/x-hcpl-release-source";
+    let Some(source) = value.as_object() else {
+        ctx.error(InvalidField, PATH);
+        return;
+    };
+    let fields = ["commit", "tree", "manifest_sha256"];
+    for (name, _) in source.iter() {
+        if !fields.contains(&name.as_str()) {
+            ctx.error(UnknownField, format!("{PATH}/{}", escape_token(name)));
+        }
+    }
+    for field in fields {
+        match source.get(field) {
+            None => ctx.error(MissingField, format!("{PATH}/{field}")),
+            Some(value)
+                if value.as_str().is_some_and(|text| {
+                    if field == "manifest_sha256" {
+                        is_sha256_hash(text)
+                    } else {
+                        text.len() == 40
+                            && text
+                                .bytes()
+                                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+                    }
+                }) => {}
+            Some(_) => ctx.error(InvalidField, format!("{PATH}/{field}")),
+        }
+    }
+}
+
 fn check_extensions(
     ctx: &mut Ctx,
     extensions: &Value,
@@ -812,8 +844,10 @@ fn check_extensions(
             check_relations(ctx, value, refs);
         } else if name == "x-hcpl-iteration" {
             check_iteration(ctx, value);
-        } else {
+        } else if name == "x-hcpl-profile" {
             check_profile(ctx, value, integrity);
+        } else {
+            check_release_source(ctx, value);
         }
     }
 }

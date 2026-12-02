@@ -387,7 +387,7 @@ The extension names registered in v0.2:
 | `x-hcpl-relations` | an object, [3.13](#313-input-relations-and-iterations) | States how each `cpl_record` parent relates to the record: consumed (`derived_from`), caused it (`triggered_by`) or replaced by it (`supersedes`). |
 | `x-hcpl-iteration` | an object, [3.13](#313-input-relations-and-iterations) | Places the record in a pass of a loop: the loop's identifier and the iteration number. |
 | `x-hcpl-profile` | an object, [3.14](#314-profiles) | Declares a profile other than the default: an unsigned record bound only by its chain (`chained-only`), or content kept only as its digest (`digest-only`). |
-| `x-hcpl-release-source` | an object with `commit`, `tree`, and `manifest_sha256` strings | Binds the release source Git commit and tree object IDs and the PEL SHA-256 digest of the committed-source manifest distributed alongside the release. |
+| `x-hcpl-release-source` | an object with `commit`, `tree`, and `manifest_sha256` strings | Binds the release source Git commit and tree object IDs (40 lowercase hexadecimal digits each) and the PEL SHA-256 digest of the committed-source manifest distributed alongside the release. All three members are required. |
 
 Trusted timestamps (D17) are not carried in `extensions`: `extensions` is covered by `record_hash` and the signature, so a token placed there would change the bytes it attests. They are carried in `integrity.signature.timestamp_token` ([3.6](#36-integrity-block)), as defined in PEL section 7.
 
