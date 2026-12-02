@@ -104,17 +104,19 @@ function verify(input) {
   if (decoded === null) return fail(400, 'invalid_artifact_encoding');
   if (decoded.oversized) return fail(413, 'artifact_too_large');
 
-  const report = chain.verifyBundle(input.bundle_json, selected.trust, {
-    artifact: decoded.bytes,
-    limits,
-    includeUncheckedInputs: true,
-    scopePolicy: selected.scope ?? undefined,
-  });
+  const options = { artifact: decoded.bytes, limits, includeUncheckedInputs: true };
+  const scoped = selected.scope === null
+    ? null
+    : chain.verifyScopedBundle(input.bundle_json, selected.trust, {
+        ...options,
+        scopePolicy: selected.scope,
+      });
+  const report = scoped?.chain ?? chain.verifyBundle(input.bundle_json, selected.trust, options);
 
   return json({
     api_version: '1',
     profile: input.profile,
-    valid: report.valid && (selected.scope === null || report.scopePolicy?.valid === true),
+    valid: scoped?.valid ?? report.valid,
     chain: report.toDict(),
     scope_policy: report.scopePolicy,
     unchecked_inputs: report.uncheckedInputs,

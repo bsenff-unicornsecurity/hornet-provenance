@@ -19,7 +19,8 @@ const runtime = new Miniflare({
   workers: [{
     config: {
       name: config.name,
-      compatibilityDate: config.compatibility_date,
+      compatibilityDate: process.env.HORNET_TEST_COMPATIBILITY_DATE ?? config.compatibility_date,
+      compatibilityFlags: config.compatibility_flags,
       manifest: {
         mainModule: 'worker.mjs',
         modules: { 'worker.mjs': { type: 'esm', contents: result.outputFiles[0].text } },
