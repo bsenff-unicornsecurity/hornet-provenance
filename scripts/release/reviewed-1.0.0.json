@@ -1,0 +1,95 @@
+{
+  "artifacts": [
+    {
+      "bytes": 122002,
+      "name": "SOURCE-MANIFEST.json",
+      "sha256": "cd6e1557e405e3a240fc388500b3caf24f592a11b7a2d321faf3c6b9cf83d701"
+    },
+    {
+      "bytes": 258420,
+      "name": "hornet-cpl-1.0.0.cdx.json",
+      "sha256": "af6420ddabc3d5a18dba5ea6c0d20908616493d1f2b8dc5b261f1379920b396d"
+    },
+    {
+      "bytes": 114291,
+      "name": "hornet-cpl-1.0.0.tgz",
+      "sha256": "d05114ac32941fe74ec7fb75f5b6b2368f0df95ceea69b793dafcd8a238b327c"
+    },
+    {
+      "bytes": 4930703,
+      "name": "hornet-cpl-vendor-f26bb22277ea-source.zip",
+      "sha256": "b9d3ad3103315fdee608c00744307c22209a1532fbbdae3d9cb1adb18a5ada3a"
+    },
+    {
+      "bytes": 5045310,
+      "name": "hornet-cpl-vendor-f26bb22277ea.zip",
+      "sha256": "509cbb4b9bc76d79b08ea3643827a5a4c2f66002d6214de7c457b07cb74d7f1b"
+    },
+    {
+      "bytes": 677380,
+      "name": "hornet-signed-walkthrough-1.0.0.zip",
+      "sha256": "25de0948ebef479c8f142ceb4b12e7c3819dfddfdc8ba8a3f774c822677a3508"
+    },
+    {
+      "bytes": 38099,
+      "name": "hornet-verification-worker-1.0.0.zip",
+      "sha256": "a8034caf69e0771914b4065b1039607b05d3430a8ae07d5f49e086ef4e1b99cb"
+    },
+    {
+      "bytes": 97898,
+      "name": "hornet_cpl-1.0.0-py3-none-any.whl",
+      "sha256": "3aa30ea512f9d54c349e8fbf0b1f248233571a9030448b1157dc253e67f88f7b"
+    },
+    {
+      "bytes": 88733,
+      "name": "hornet_cpl-1.0.0.tar.gz",
+      "sha256": "6d9c44d39ff9372bc89efc71998dc2086972bf485335d2fb3e06ce20ba46763c"
+    }
+  ],
+  "build_provenance": "GitHub Actions build with two matching payload builds and signed CPL evidence",
+  "build_run": {
+    "commit": "f26bb22277ea672324569bedfb6d39861a70e177",
+    "provider": "github-actions",
+    "run_attempt": "1",
+    "run_url": "https://github.com/bsenff-unicornsecurity/hornet-provenance/actions/runs/46931768361",
+    "workflow_ref": "bsenff-unicornsecurity/hornet-provenance/.github/workflows/build-candidate.yml@refs/heads/codex/aisoc-1.0-rc3"
+  },
+  "candidate_archive_root": "hornet-1.0-rc3-f26bb22277ea",
+  "candidate_catalog_sha256": "4f4610d7c726a99b7efd719ab0c843d5acb1905fb9d4f88c3edbfdc4b22ffce9",
+  "candidate_review_keys_sha256": "370d474f39019148e309c8373abccbb14ace96f25977ad879325de7948812f71",
+  "candidate_zip_sha256": "18cb08f495b96663308dcb9ba3a11d5a322cd6d6044b2464ba99987b47733038",
+  "example_key_ids": [
+    "ed25519:AXukyFu4ITbpqPjsoPtldbX2ZtE46_hO8xkbgCIGNUs",
+    "ed25519:LC4EKjC9zWeITQFTHt9_o8NwT-n1MyxpQvWNjtXtOSw",
+    "ed25519:W0fi0h2wJ5PC5R3TAUFHaLjt1OJjBbKW-flFza_dpmU",
+    "ed25519:bx4sQP1L0-ayyUnJJb-R-zSO4K1YlFAqEa3ZM6ADNao",
+    "ed25519:yj2u1Pt-p6av05mT7PLuCGax-jLI0PcmmiRXuEm2yL0"
+  ],
+  "purpose": "Authorize publication of the exact AISOC-approved RC3 artifacts as HORNET 1.0.0",
+  "review_evidence": {
+    "BUILD-AND-CHECKS.json.provenance.json": "d336d1e6cc05c9e57b75b154a85aab2e0b39015bebf1f8a8b85e58ac8b31904d",
+    "SOURCE-MANIFEST.json.provenance.json": "7ba9be50c2ad388aeb4651ed8585dea4698c66ce8626983b5ed1a46cfc069392",
+    "VENDOR-RELEASE.md": "239ba33ddcc40fe7b91f62204e03ca632f379a44d551993d612e2b0e00e64c17",
+    "hornet-cpl-1.0.0.cdx.json.provenance.json": "362723ce8144e506dba81bc91bcdb74e63916e788322af068ce6b24ab68dbc83",
+    "hornet-cpl-1.0.0.tgz.provenance.json": "3a350fae158b4bcdfa7f0a807c98a75cba0abcb290e47fec2de8773e8540ee08",
+    "hornet-cpl-vendor-f26bb22277ea-source.zip.provenance.json": "a4478686acfc5926d13c5d497cd47c96bb7a595c2f880b9d1233b289e80597fd",
+    "hornet-cpl-vendor-f26bb22277ea.zip.provenance.json": "8bd5def75224c5346694e4f7ffa1b91285ca31a640fcb2fa0a612bca77d5cebd",
+    "hornet-signed-walkthrough-1.0.0.zip.provenance.json": "adbe68e39f7efd17e348376ebf294b127fd287a736813f40536769a3683c56ed",
+    "hornet-verification-worker-1.0.0.zip.provenance.json": "080736bd1c88b8e847e475f31233b2086813ec6a95cbb4fc240ef2a8f6fb2164",
+    "hornet_cpl-1.0.0-py3-none-any.whl.provenance.json": "dd7deff039df2b1e379e023a198d5f04ded0528d6c5aa6623ed8dbd09970dd93",
+    "hornet_cpl-1.0.0.tar.gz.provenance.json": "7635fc6b6584cd176a9052a6f3d462f73c8ce9c6cd2adf0715dae5b640a6f8b1",
+    "review-keys.json": "370d474f39019148e309c8373abccbb14ace96f25977ad879325de7948812f71"
+  },
+  "source": {
+    "commit": "f26bb22277ea672324569bedfb6d39861a70e177",
+    "manifest_sha256": "sha256:cd6e1557e405e3a240fc388500b3caf24f592a11b7a2d321faf3c6b9cf83d701",
+    "tree": "a2d2491d976e0a51e56731228e9e837c9f2068b7"
+  },
+  "source_ci": {
+    "conclusion": "success",
+    "passed_jobs": 17,
+    "url": "https://github.com/bsenff-unicornsecurity/hornet-provenance/actions/runs/46931843981"
+  },
+  "tag": "v1.0.0",
+  "version": "1.0.0"
+}

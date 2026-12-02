@@ -1,0 +1,210 @@
+name: Publish reviewed HORNET 1.0
+
+on:
+  push:
+    branches: ['codex/oss-1.0-reviewed-publication']
+  workflow_dispatch:
+    inputs:
+      candidate_asset_id:
+        description: GitHub draft release asset ID of the reviewed ZIP (required for publishing)
+        type: string
+      publish:
+        description: Publish after production approval
+        type: boolean
+        default: false
+      production_keys_asset_id:
+        description: GitHub release asset ID of the approved production public keys
+        type: string
+      operator_approval_asset_id:
+        description: GitHub release asset ID of the operator approval bundle
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: hornet-reviewed-1.0.0
+  cancel-in-progress: false
+
+env:
+  SOURCE_COMMIT: f26bb22277ea672324569bedfb6d39861a70e177
+  SOURCE_TREE: a2d2491d976e0a51e56731228e9e837c9f2068b7
+  RELEASE_TAG: v1.0.0
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'bsenff-unicornsecurity/hornet-provenance' &&
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'push' &&
+         github.ref == 'refs/heads/codex/oss-1.0-reviewed-publication'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - name: Install hash-pinned review verification dependencies
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r scripts/release/reviewed-signing-requirements.txt
+      - name: Verify source revision and every reviewed byte
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse "$SOURCE_COMMIT^{commit}")" = "$SOURCE_COMMIT"
+          test "$(git rev-parse "$SOURCE_COMMIT^{tree}")" = "$SOURCE_TREE"
+          test "$(jq -r .source.commit scripts/release/reviewed-1.0.0.json)" = "$SOURCE_COMMIT"
+          test "$(jq -r .source.tree scripts/release/reviewed-1.0.0.json)" = "$SOURCE_TREE"
+          gh run download 46931768361 --repo "$GITHUB_REPOSITORY" \
+            --name hornet-review-kit --dir "$RUNNER_TEMP/rc3-build"
+          mv "$RUNNER_TEMP/rc3-build/hornet-1.0-rc3-f26bb22277ea.zip" "$RUNNER_TEMP/candidate.zip"
+          python3 scripts/release/promote_reviewed_1_0.py stage "$RUNNER_TEMP/candidate.zip" "$RUNNER_TEMP/reviewed"
+          (cd "$RUNNER_TEMP/reviewed" && sha256sum --strict -c SHA256SUMS)
+          mkdir "$RUNNER_TEMP/reviewed-source"
+          git archive "$SOURCE_COMMIT" src/python | tar -xf - -C "$RUNNER_TEMP/reviewed-source"
+          PYTHONPATH="$RUNNER_TEMP/reviewed-source/src/python" \
+            python3 scripts/release/promote_reviewed_1_0.py verify-review "$RUNNER_TEMP/reviewed"
+
+
+      - name: Confirm independent GitHub release approval is configured
+        if: >-
+          github.event_name == 'workflow_dispatch' &&
+          inputs.publish &&
+          github.ref == 'refs/heads/main' &&
+          github.event.repository.private == false &&
+          vars.HORNET_REVIEWED_1_0_PUBLISH_ENABLED == 'true' &&
+          vars.HORNET_RELEASE_ENABLED == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/environments/release" | jq -e '
+            any(.protection_rules[]?;
+              .type == "required_reviewers" and .prevent_self_review == true and (.reviewers | length) > 0
+            )'
+
+  publish:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.publish &&
+      github.repository == 'bsenff-unicornsecurity/hornet-provenance' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.private == false &&
+      vars.HORNET_REVIEWED_1_0_PUBLISH_ENABLED == 'true' &&
+      vars.HORNET_RELEASE_ENABLED == 'false'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      PROMOTE_SCRIPT: scripts/release/promote_reviewed_1_0.py
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - name: Install hash-pinned Ed25519 verification dependencies
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r scripts/release/reviewed-signing-requirements.txt
+      - name: Set staging path
+        run: printf 'STAGED=%s/reviewed\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Verify reviewed tag, assets, and signed production authorization
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_ID: ${{ inputs.candidate_asset_id }}
+          KEYS_ID: ${{ inputs.production_keys_asset_id }}
+          APPROVAL_ID: ${{ inputs.operator_approval_asset_id }}
+          KEYS_SHA: ${{ vars.HORNET_PRODUCTION_KEYS_SHA256 }}
+        run: |
+          test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$SOURCE_COMMIT"
+          test "$(git rev-parse "$SOURCE_COMMIT^{tree}")" = "$SOURCE_TREE"
+          test "$(jq -r .source.commit scripts/release/reviewed-1.0.0.json)" = "$SOURCE_COMMIT"
+          test "$(jq -r .source.tree scripts/release/reviewed-1.0.0.json)" = "$SOURCE_TREE"
+          test "$(jq -r .tag scripts/release/reviewed-1.0.0.json)" = "$RELEASE_TAG"
+          [[ "$KEYS_SHA" =~ ^[0-9a-f]{64}$ ]]
+          scripts/release/download_reviewed_asset.sh "$CANDIDATE_ID" "$RUNNER_TEMP/candidate.zip"
+          scripts/release/download_reviewed_asset.sh "$KEYS_ID" "$RUNNER_TEMP/production-keys.json"
+          scripts/release/download_reviewed_asset.sh "$APPROVAL_ID" "$RUNNER_TEMP/operator-approval.json"
+          python3 "$PROMOTE_SCRIPT" stage "$RUNNER_TEMP/candidate.zip" "$STAGED"
+          mkdir "$RUNNER_TEMP/reviewed-source"
+          git archive "$SOURCE_COMMIT" src/python | tar -xf - -C "$RUNNER_TEMP/reviewed-source"
+          PYTHONPATH="$RUNNER_TEMP/reviewed-source/src/python" python3 "$PROMOTE_SCRIPT" authorize \
+            "$STAGED" "$RUNNER_TEMP/production-keys.json" "$RUNNER_TEMP/operator-approval.json" \
+            --keys-sha256 "$KEYS_SHA"
+          (cd "$STAGED" && sha256sum --strict -c SHA256SUMS)
+
+      - name: Reconcile registry state
+        id: registry
+        env:
+          HAS_NPM_BOOTSTRAP: ${{ secrets.HORNET_NPM_BOOTSTRAP_TOKEN != '' }}
+        run: |
+          python3 "$PROMOTE_SCRIPT" registry "$STAGED" pypi --list-missing > "$RUNNER_TEMP/pypi-missing"
+          python3 "$PROMOTE_SCRIPT" registry "$STAGED" npm --list-missing > "$RUNNER_TEMP/npm-missing"
+          if [ -s "$RUNNER_TEMP/npm-missing" ]; then
+            test "$HAS_NPM_BOOTSTRAP" = true
+            echo "npm=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -s "$RUNNER_TEMP/pypi-missing" ]; then
+            mkdir "$RUNNER_TEMP/pypi-dist"
+            while IFS= read -r file; do cp "$STAGED/$file" "$RUNNER_TEMP/pypi-dist/"; done < "$RUNNER_TEMP/pypi-missing"
+            echo "pypi=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check or create the exact GitHub draft assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: scripts/release/reviewed_release_assets.sh stage "$STAGED"
+
+      - name: Publish missing PyPI files with trusted publishing
+        if: steps.registry.outputs.pypi == 'true'
+        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        with:
+          packages-dir: ${{ runner.temp }}/pypi-dist/
+          attestations: true
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        if: steps.registry.outputs.npm == 'true'
+        with:
+          node-version: '22.14.0'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Publish the exact npm tarball with the approved bootstrap credential
+        if: steps.registry.outputs.npm == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.HORNET_NPM_BOOTSTRAP_TOKEN }}
+        run: |
+          npm publish "$STAGED/hornet-cpl-1.0.0.tgz" --registry https://registry.npmjs.org \
+            --access public --tag latest --ignore-scripts --provenance=false
+
+      - name: Confirm both registries have the approved files
+        run: |
+          for registry in pypi npm; do
+            verified=false
+            for attempt in 1 2 3 4; do
+              if python3 "$PROMOTE_SCRIPT" registry "$STAGED" "$registry"; then
+                verified=true
+                break
+              fi
+              if [ "$attempt" -lt 4 ]; then sleep 8; fi
+            done
+            test "$verified" = true
+          done
+
+      - name: Publish the exact GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: scripts/release/reviewed_release_assets.sh publish "$STAGED"
