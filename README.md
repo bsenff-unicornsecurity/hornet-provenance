@@ -231,7 +231,7 @@ For real model and tool calls, see the
 the Anthropic Messages API and tool calls), and for a five-step multi-agent pipeline with
 a human approval, see the [proof demos](demos/README.md).
 
-## First open-source release readiness
+## Build and verify a release locally
 
 Before tagging 1.0.0, review the publication tree and intended public Git history,
 package ownership, registry publishing identities, and the required release
