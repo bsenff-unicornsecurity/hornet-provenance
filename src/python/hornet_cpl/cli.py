@@ -101,6 +101,7 @@ HELP: str = (
     "      verify a bundle (CPL 5.4) and print the CPL 4.6 report; LIMIT is one of\n"
     "      bundle-bytes, records, record-bytes, input-refs, nesting-depth (CPL 4.4);\n"
     "      --accept-profile chained-only accepts unsigned records that declare it (CPL 3.14)\n"
+    "      --require-checked-content requires --artifact and rejects any external input references\n"
     "  --version (or version) [--build]\n"
     "      print the SDK version and the CPL version, and with --build the source commit\n"
     "\n"
@@ -844,6 +845,7 @@ def _cmd_verify_chain(options: dict[str, str], flags: set[str]) -> int:
         outcome["coverage_error"] = (
             "unchecked_artifact" if not chain.artifact_checked else "unchecked_inputs"
         )
+        outcome["error_code"] = outcome["coverage_error"]
     members = (
         tuple(outcome)
         if "chain" in outcome

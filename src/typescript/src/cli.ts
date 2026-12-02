@@ -74,6 +74,7 @@ export const HELP =
   '      verify a bundle (CPL 5.4) and print the CPL 4.6 report; LIMIT is one of\n' +
   '      bundle-bytes, records, record-bytes, input-refs, nesting-depth (CPL 4.4);\n' +
   '      --accept-profile chained-only accepts unsigned records that declare it (CPL 3.14)\n' +
+  '      --require-checked-content requires --artifact and rejects any external input references\n' +
   '  --version (or version) [--build]\n' +
   '      print the SDK version and the CPL version, and with --build the source commit\n' +
   '\n' +
@@ -727,6 +728,7 @@ class Runner {
     if (strict && outcome.valid && (!chain.artifactChecked || chain.uncheckedInputs?.length)) {
       outcome.valid = false;
       outcome.coverage_error = chain.artifactChecked ? 'unchecked_inputs' : 'unchecked_artifact';
+      outcome.error_code = outcome.coverage_error;
     }
     if (p.flags.has('--json')) {
       this.out(Buffer.concat([pel.canonicalize(outcome), Buffer.from('\n')]));

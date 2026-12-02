@@ -37,6 +37,18 @@
         "public-keys.json": "sha256:a42d4c51f4d863fae26d08287f36a3566525ce42b421c0f40f33323d98bf84ba",
         "report.json": "sha256:abc88ae6faa562fad4b12332d96adcf5a80e229042da6a1e59148f232101d5e0"
       }
+    },
+    {
+      "id": "aisoc-probe",
+      "signing": "webcrypto-non-extractable-ed25519",
+      "terminal_record_id": "cpl:a15c0000-0000-4000-8000-000000000003",
+      "record_count": 3,
+      "files": {
+        "bundle.json": "sha256:868815eadcc41325f03c34d5f00fa5522609ba2bca9b1cd5dcd7bb7a7c4a48ec",
+        "artifact.json": "sha256:56f6a6af2f4f4e012100f83798f76d7fdfbc514a57ad89c89f1c6b540232a11b",
+        "public-keys.json": "sha256:15b22fabdb9ce579b062504577b838651242ee93130c1864cb8655f8c2174cbc",
+        "report.json": "sha256:02153e984c7943cb2f8a35151994ee1dc577889a0e01d427ba6aa59f5a02f778"
+      }
     }
   ]
 }

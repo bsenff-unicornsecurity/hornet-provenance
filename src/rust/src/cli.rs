@@ -46,6 +46,7 @@ commands:
       verify a bundle (CPL 5.4) and print the CPL 4.6 report; LIMIT is one of
       bundle-bytes, records, record-bytes, input-refs, nesting-depth (CPL 4.4);
       --accept-profile chained-only accepts unsigned records that declare it (CPL 3.14)
+      --require-checked-content requires --artifact and rejects any external input references
   --version (or version) [--build]
       print the SDK version and the CPL version, and with --build the source commit
 
@@ -1397,6 +1398,10 @@ fn cmd_verify_chain(
         fields.push("unchecked_inputs");
     }
     if let Some(code) = coverage_error {
+        if !fields.contains(&"error_code") {
+            fields.push("error_code");
+        }
+        map.insert("error_code", Value::from(code));
         map.insert("coverage_error", Value::from(code));
         fields.push("coverage_error");
     }

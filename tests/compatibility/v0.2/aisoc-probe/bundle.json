@@ -1,0 +1,128 @@
+{
+  "bundle_version": "0.2",
+  "subject": {
+    "name": "case-probe-0001",
+    "content_hash": "sha256:56f6a6af2f4f4e012100f83798f76d7fdfbc514a57ad89c89f1c6b540232a11b"
+  },
+  "records": [
+    {
+      "cpl_version": "0.2",
+      "record_id": "cpl:a15c0000-0000-4000-8000-000000000001",
+      "timestamp_utc": "2026-12-01T09:00:00.000Z",
+      "origin": {
+        "producer_type": "tool",
+        "producer_id": "x-aisoc-probe",
+        "producer_version": "0.0.0-probe",
+        "execution_environment": "remote"
+      },
+      "input_refs": [],
+      "transformation": {
+        "operation": "x-aisoc-case-open",
+        "parameters_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "integrity": {
+        "content_hash": "sha256:fb6fc5bc6c5f8b5201dac19c4545f72e04ebce8666716bed10889efceb7b226e",
+        "record_hash": "sha256:e797d3706de438cdf526ef9f2c61b3aacb864d90cad0611f92b2ffe459100391",
+        "signature": {
+          "algorithm": "ed25519",
+          "key_id": "ed25519:pklVjIBDN_Mm4TF5k_pPOWMDTt_R_P7NL6_dinfhkTM",
+          "signer_id": "x-aisoc-probe-signer",
+          "signed_at": "2026-12-01T09:00:01.000Z",
+          "value": "wRqkGC8XtY948moJ4R9YZKantlEfVNpjDNu2vo2gepnK-pfRlg0Q_NSGuuDy1xY7ASFIoZr2w_hma6DC_AkXAQ"
+        }
+      },
+      "extensions": {
+        "x-aisoc-receipt": {
+          "tenant": "t_probe",
+          "case_id": "CASE-PROBE-0001"
+        }
+      }
+    },
+    {
+      "cpl_version": "0.2",
+      "record_id": "cpl:a15c0000-0000-4000-8000-000000000002",
+      "timestamp_utc": "2026-12-01T09:05:00.000Z",
+      "origin": {
+        "producer_type": "tool",
+        "producer_id": "x-aisoc-probe",
+        "producer_version": "0.0.0-probe",
+        "execution_environment": "remote"
+      },
+      "input_refs": [
+        {
+          "ref_type": "cpl_record",
+          "ref_id": "cpl:a15c0000-0000-4000-8000-000000000001",
+          "hash": "sha256:e797d3706de438cdf526ef9f2c61b3aacb864d90cad0611f92b2ffe459100391"
+        }
+      ],
+      "transformation": {
+        "operation": "x-aisoc-case-triage",
+        "parameters_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "integrity": {
+        "content_hash": "sha256:25d76a9e49754336f117a6c24d0e90a9faaf09e4a4fe7ab06bb2f4e4105b4b2a",
+        "record_hash": "sha256:6b60254d5b01f7ac55af32b74dbd24d924d0e907e067d26d46c24d804775c481",
+        "signature": {
+          "algorithm": "ed25519",
+          "key_id": "ed25519:pklVjIBDN_Mm4TF5k_pPOWMDTt_R_P7NL6_dinfhkTM",
+          "signer_id": "x-aisoc-probe-signer",
+          "signed_at": "2026-12-01T09:05:01.000Z",
+          "value": "nYanNxozhVGW6IJ3QH0_rjnlGjvznfUengTF4d8LFYdMmqCISaGlOmLsRqH53tBvuQs82WbGT9FIqGLQ3yO6AA"
+        }
+      },
+      "extensions": {
+        "x-aisoc-receipt": {
+          "tenant": "t_probe",
+          "case_id": "CASE-PROBE-0001"
+        }
+      }
+    },
+    {
+      "cpl_version": "0.2",
+      "record_id": "cpl:a15c0000-0000-4000-8000-000000000003",
+      "timestamp_utc": "2026-12-01T09:30:00.000Z",
+      "origin": {
+        "producer_type": "tool",
+        "producer_id": "x-aisoc-probe",
+        "producer_version": "0.0.0-probe",
+        "execution_environment": "remote"
+      },
+      "input_refs": [
+        {
+          "ref_type": "cpl_record",
+          "ref_id": "cpl:a15c0000-0000-4000-8000-000000000002",
+          "hash": "sha256:6b60254d5b01f7ac55af32b74dbd24d924d0e907e067d26d46c24d804775c481"
+        }
+      ],
+      "transformation": {
+        "operation": "x-aisoc-case-close",
+        "parameters_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "integrity": {
+        "content_hash": "sha256:56f6a6af2f4f4e012100f83798f76d7fdfbc514a57ad89c89f1c6b540232a11b",
+        "record_hash": "sha256:4ebc6531fa63f8d747d24c268d2006ac7c0451f67ced0001b9b02aa19045388b",
+        "signature": {
+          "algorithm": "ed25519",
+          "key_id": "ed25519:pklVjIBDN_Mm4TF5k_pPOWMDTt_R_P7NL6_dinfhkTM",
+          "signer_id": "x-aisoc-probe-signer",
+          "signed_at": "2026-12-01T09:30:01.000Z",
+          "value": "WmnUf_VvrWu67Jx9KfMqYT36ugtvZ2KD1FHCnp7TiRWKo8-jYfDYVTX2m0sfsWSYFcYZ-0sss30uN9TIeR4uDA"
+        }
+      },
+      "extensions": {
+        "x-aisoc-receipt": {
+          "tenant": "t_probe",
+          "case_id": "CASE-PROBE-0001"
+        }
+      }
+    }
+  ],
+  "keys": [
+    {
+      "algorithm": "ed25519",
+      "key_id": "ed25519:pklVjIBDN_Mm4TF5k_pPOWMDTt_R_P7NL6_dinfhkTM",
+      "public_key": "OZA2-RpmW3iVm8YBAwnMPD4_q9oVcthDToYXRsM9-bY",
+      "signer_id": "x-aisoc-probe-signer"
+    }
+  ]
+}

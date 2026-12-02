@@ -132,6 +132,7 @@ export function prepareSigningEnvelope(
   timePolicy: SigningRequestTimePolicy,
 ): PreparedSigningRequest {
   if (!(input instanceof Uint8Array)) throw new TypeError('signing envelope must be bytes');
+  if (timePolicy == null) throw new TypeError('signing envelope requires a clock policy');
   const maxEnvelopeBytes = Math.ceil((DEFAULT_LIMITS.max_record_bytes * 4) / 3) + 256;
   if (input.byteLength > maxEnvelopeBytes) throw new CPLRecordError('limit_exceeded', '');
   const envelope = object(parseStrict(input), '');

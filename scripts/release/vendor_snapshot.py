@@ -46,7 +46,7 @@ SOURCE_PATHS = (
     "examples/otel",
     "examples/verification-worker",
     "media-kit/logo.png",
-    "media-kit/README.md",
+    "media-kit/VENDOR-LOGO.md",
     "schemas",
     "scripts/release/vendor_snapshot.py",
     "scripts/release/VENDOR.md",

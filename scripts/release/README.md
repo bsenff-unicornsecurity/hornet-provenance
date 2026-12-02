@@ -57,13 +57,11 @@ signing also install `candidate-signing-requirements.txt` with
 `--require-hashes --only-binary=:all:`. Run from a clean checkout.
 
 ```sh
-python scripts/release/build_candidate.py --out /tmp/first
-TZ=America/Phoenix python scripts/release/build_candidate.py --out /tmp/second
-diff -rq /tmp/first /tmp/second
-python scripts/release/build_candidate.py --out /tmp/hornet-1.0-rc2 --sign-kit
+python scripts/release/build_candidate.py --out /tmp/hornet-1.0-rc3 --sign-kit
 ```
 
-The reproducibility comparison covers the manifest, both source ZIPs, the
+Signing automatically compares independent UTC and America/Phoenix builds.
+The signed catalog records the digests of both builds. The comparison covers the manifest, both source ZIPs, the
 wheel, sdist, npm tarball, Worker, walkthrough, SBOM, and digest notes.
 The signing step creates fresh review receipts and a separate
 `.anchor.json` with the kit digest and review-key fingerprint. Provide

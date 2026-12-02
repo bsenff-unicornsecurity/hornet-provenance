@@ -166,6 +166,8 @@ def run_export_cases(commands: dict[str, list[str]], directory: Path) -> None:
                 or report["scopePolicy"]["errorCode"]
                 or (report.get("inventory") or {}).get("errorCode")
             )
+            if strict and report.get("error_code") != expected_code:
+                raise ValueError(f"{implementation}: {label} omitted the primary coverage error")
             if code != expected_code or len(report["unchecked_inputs"]) != 1:
                 raise ValueError(f"{implementation}: {label} returned {report}")
             if expected is not None and report != expected:

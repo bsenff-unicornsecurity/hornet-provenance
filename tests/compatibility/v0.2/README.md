@@ -10,6 +10,9 @@ signing input, then attached the signature. The `python-signed` fixture used Pyt
 signer at the same revision. Each generator keeps the private
 keys in memory until the process exits.
 
+The `aisoc-probe` fixture is a regenerated synthetic Worker probe supplied by
+AISOC in its shuttle PR. It also uses non-extractable WebCrypto signing.
+
 Keep these bytes and their manifest digests in future releases. When the SDK
 implements another wire version, select the record verifier by the declared
 `cpl_version` and the bundle decoder by the declared `bundle_version`. A

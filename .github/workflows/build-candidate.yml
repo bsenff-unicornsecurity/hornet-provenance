@@ -1,6 +1,9 @@
 name: Build private release candidate
 
 on:
+  push:
+    branches:
+      - 'codex/aisoc-1.0-rc3'
   workflow_dispatch:
 
 permissions:
@@ -29,34 +32,35 @@ jobs:
         run: |
           python -m pip install -r scripts/release/candidate-requirements.txt
           python -m pip install --require-hashes --only-binary=:all: -r scripts/release/candidate-signing-requirements.txt
-      - name: Compare candidate payload builds
+      - name: Compare payload builds and sign the private review kit
         run: |
-          python scripts/release/build_candidate.py --out "${RUNNER_TEMP}/first" --ci
-          TZ=America/Phoenix python scripts/release/build_candidate.py --out "${RUNNER_TEMP}/second" --ci
-          diff -rq "${RUNNER_TEMP}/first" "${RUNNER_TEMP}/second"
-      - name: Build the private review kit and independent anchor
+          python scripts/release/build_candidate.py \
+            --out "${RUNNER_TEMP}/hornet-1.0-rc3-${GITHUB_SHA:0:12}" --ci --sign-kit
+      - name: Check the signed comparison against the actual candidate payload
+        working-directory: ${{ runner.temp }}
         run: |
-          python scripts/release/build_candidate.py --out "${RUNNER_TEMP}/hornet-1.0-rc2-${GITHUB_SHA:0:12}" --ci --sign-kit
-          cd "${RUNNER_TEMP}/first"
-          sha256sum -- * > "${RUNNER_TEMP}/payload.sha256"
-          cd "${RUNNER_TEMP}/hornet-1.0-rc2-${GITHUB_SHA:0:12}"
-          sha256sum -c "${RUNNER_TEMP}/payload.sha256"
+          kit="hornet-1.0-rc3-${GITHUB_SHA:0:12}"
+          cd "$kit"
+          sha256sum --strict --check SHA256SUMS
+          jq -e '.ci.commit == env.GITHUB_SHA and .reproducibility.match and
+            (.reproducibility.builds[0].files == .reproducibility.builds[1].files)' BUILD-AND-CHECKS.json
       - name: Attest the review ZIP and separate anchor
         if: ${{ !github.event.repository.private || vars.HORNET_PRIVATE_ATTESTATIONS == 'true' }}
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
-            ${{ runner.temp }}/hornet-1.0-rc2-*.zip
-            ${{ runner.temp }}/hornet-1.0-rc2-*.anchor.json
+            ${{ runner.temp }}/hornet-1.0-rc3-*.zip
+            ${{ runner.temp }}/hornet-1.0-rc3-*.anchor.json
+            ${{ runner.temp }}/hornet-1.0-rc3-*/hornet-cpl-vendor-*.zip
       - name: Upload the kit
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: hornet-review-kit
-          path: ${{ runner.temp }}/hornet-1.0-rc2-*.zip
+          path: ${{ runner.temp }}/hornet-1.0-rc3-*.zip
           if-no-files-found: error
       - name: Upload the review anchor separately
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: hornet-review-anchor
-          path: ${{ runner.temp }}/hornet-1.0-rc2-*.anchor.json
+          path: ${{ runner.temp }}/hornet-1.0-rc3-*.anchor.json
           if-no-files-found: error

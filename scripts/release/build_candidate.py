@@ -150,12 +150,56 @@ def assemble(output: Path, commit: str) -> tuple[dict[str, list[str]], dict[str,
     return edges, source_info
 
 
+def compare_payloads(first: Path, repeat: Path) -> dict[str, object]:
+    """Require identical file sets and byte digests before a key is created."""
+
+    def digests(directory: Path) -> dict[str, str]:
+        return {
+            file.relative_to(directory).as_posix(): "sha256:" + sha(file.read_bytes())
+            for file in sorted(directory.rglob("*"))
+            if file.is_file()
+        }
+
+    first_digests, repeat_digests = digests(first), digests(repeat)
+    if not first_digests or first_digests != repeat_digests:
+        differing = sorted(
+            name
+            for name in first_digests.keys() | repeat_digests.keys()
+            if first_digests.get(name) != repeat_digests.get(name)
+        )
+        raise ValueError(f"candidate payload rebuild differs: {', '.join(differing)}")
+    return {
+        "algorithm": "sha256",
+        "match": True,
+        "builds": [
+            {"timezone": "UTC", "files": first_digests},
+            {"timezone": "America/Phoenix", "files": repeat_digests},
+        ],
+    }
+
+
+def ci_context(enabled: bool, commit: str) -> dict[str, str] | None:
+    if not enabled:
+        return None
+    if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("GITHUB_SHA") != commit:
+        raise ValueError("--ci requires GitHub Actions checked out at GITHUB_SHA")
+    repository_url = os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"]
+    return {
+        "provider": "github-actions",
+        "run_url": repository_url + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
+        "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+        "workflow_ref": os.environ["GITHUB_WORKFLOW_REF"],
+        "commit": commit,
+    }
+
+
 def sign_kit(
     output: Path,
     edges: dict[str, list[str]],
     source: dict[str, str],
     name: str,
-    use_ci: bool,
+    ci: dict[str, str] | None,
+    comparison: dict[str, object],
 ) -> None:
     sys.path.insert(0, str(REPO / "src/python"))
     from hornet_cpl import CPLEmitter
@@ -183,15 +227,8 @@ def sign_kit(
     catalog = {
         "source": source,
         "artifacts": {item: "sha256:" + sha((output / item).read_bytes()) for item in edges},
-        "ci": (
-            os.environ["GITHUB_SERVER_URL"]
-            + "/"
-            + os.environ["GITHUB_REPOSITORY"]
-            + "/actions/runs/"
-            + os.environ["GITHUB_RUN_ID"]
-            if use_ci
-            else None
-        ),
+        "ci": ci,
+        "reproducibility": comparison,
         "scope": "Candidate review",
     }
     (output / catalog_name).write_bytes(json_bytes(catalog))
@@ -212,10 +249,16 @@ def sign_kit(
         ),
         "zip": f"CPython {sys.version.split()[0]} zipfile",
         "git": git("--version"),
+        "sbom": f"CPython {sys.version.split()[0]} candidate_sbom (CycloneDX 1.6)",
+        "catalog": f"CPython {sys.version.split()[0]} build_candidate (SHA-256 comparison)",
     }
     for artifact_name, parents in edges.items():
         if artifact_name == vendor_snapshot.MANIFEST:
             version = versions["git"]
+        elif artifact_name == catalog_name:
+            version = versions["catalog"]
+        elif artifact_name.endswith(".cdx.json"):
+            version = versions["sbom"]
         elif artifact_name.endswith(".tgz"):
             version = versions["npm"]
         elif artifact_name.endswith((".whl", ".tar.gz")):
@@ -229,7 +272,7 @@ def sign_kit(
             "compose",
             data,
             producer_version=version,
-            execution_environment="remote" if use_ci else "local",
+            execution_environment="remote" if ci else "local",
             parent_records=[records[parent] for parent in parents],
             extensions={EXTENSION: source},
             signer=signer,
@@ -255,8 +298,9 @@ def sign_kit(
         "Compare the root content hash to the SHA-256 of SOURCE-MANIFEST.json, and verify "
         "that manifest against the extracted committed-source ZIP using "
         "`python hcpl/scripts/release/vendor_snapshot.py verify hcpl`.\n\n"
-        "The payload builds twice before signing in the candidate workflow. Candidate signatures "
-        "and key material are generated after the byte comparison and vary between reviews.\n\n"
+        "The signed BUILD-AND-CHECKS.json records two separate payload builds and their "
+        "matching digests. The first verified copy is signed after the comparison. "
+        "Candidate signatures and key material vary between reviews.\n\n"
         "`PAYLOAD-SHA256SUMS` covers the files that the SBOM identifies by hash. "
         "`SHA256SUMS` covers the complete signed review kit, including the SBOM.\n",
         encoding="utf-8",
@@ -285,14 +329,27 @@ def main() -> None:
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--sign-kit", action="store_true")
     parser.add_argument("--ci", action="store_true")
+    parser.add_argument("--candidate", default="1.0 RC3")
     args = parser.parse_args()
     if sys.platform != "linux" or sys.version_info[:2] != (3, 12):
         parser.error("candidate packaging requires Python 3.12 on Linux")
     commit = git("rev-parse", "HEAD")
     output = args.out.resolve()
+    ci = ci_context(args.ci, commit)
+    if not args.sign_kit:
+        assemble(output, commit)
+        return
+    os.environ["TZ"] = "UTC"
     edges, source = assemble(output, commit)
-    if args.sign_kit:
-        sign_kit(output, edges, source, "1.0 RC2", args.ci)
+    with tempfile.TemporaryDirectory(prefix="hornet-candidate-repeat-") as temporary:
+        repeat = Path(temporary) / "payload"
+        os.environ["TZ"] = "America/Phoenix"
+        repeat_edges, repeat_source = assemble(repeat, commit)
+        if repeat_edges != edges or repeat_source != source:
+            raise ValueError("candidate rebuild produced different source or lineage")
+        comparison = compare_payloads(output, repeat)
+    os.environ["TZ"] = "UTC"
+    sign_kit(output, edges, source, args.candidate, ci, comparison)
 
 
 if __name__ == "__main__":

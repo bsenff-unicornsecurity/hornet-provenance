@@ -112,3 +112,11 @@ it('enforces version 1 before decoding signing bytes', () => {
     ),
   ).toThrow('unsupported_signing_request_version');
 });
+
+it('fails closed when a JavaScript client omits the envelope clock policy', () => {
+  const signing_input = signingInput(record.withSignature(metadata).toDict()).toString('base64url');
+  const envelope = Buffer.from(JSON.stringify({ version: 1, signing_input }));
+  expect(() => Reflect.apply(prepareSigningEnvelope, undefined, [envelope, identity])).toThrow(
+    'signing envelope requires a clock policy',
+  );
+});
