@@ -1,0 +1,65 @@
+{
+  "artifacts": [
+    {
+      "bytes": 13233,
+      "name": "hornet-cpl-1.0.0.cdx.json",
+      "sha256": "ae1af9e6c33a609dac4c93ff702e3edf5428d08caad42bc1055419b7dc8c9951"
+    },
+    {
+      "bytes": 112700,
+      "name": "hornet-cpl-1.0.0.tgz",
+      "sha256": "3871497172fb03097c681072570574c88d6225a607ebf22dcd5d2eca8714d23a"
+    },
+    {
+      "bytes": 4967515,
+      "name": "hornet-cpl-vendor-3cde002ba8cd.zip",
+      "sha256": "695b2b80ad569a0b8eef29af199970384c47ce70e9156645dadc1f16ac2d7fec"
+    },
+    {
+      "bytes": 532814,
+      "name": "hornet-signed-walkthrough-1.0.0.zip",
+      "sha256": "e42972a06fd149a61545bccd2a4377ed753fcf85a49cca12907319a017d9f732"
+    },
+    {
+      "bytes": 13760,
+      "name": "hornet-verification-worker-1.0.0.zip",
+      "sha256": "309797a9cf054bdfed2adc37a4a13da5164a07f3e87a6a48e8ca884eda445969"
+    },
+    {
+      "bytes": 96218,
+      "name": "hornet_cpl-1.0.0-py3-none-any.whl",
+      "sha256": "ecaa3145953c8036f1e0d8e7415d4c1f4161c7503d90b379d7e7e2d168663408"
+    },
+    {
+      "bytes": 91367,
+      "name": "hornet_cpl-1.0.0.tar.gz",
+      "sha256": "3edeb13104fc58e92fc48aa6f5e4e1f8ec715900e17837b19cbdec3baf830a98"
+    }
+  ],
+  "build_provenance": "local build, with separate GitHub source CI and operator promotion approval",
+  "candidate_catalog_sha256": "08346420ce3015decc56681f1ab61f1a4faccb0debdc51233415f64a16c6590c",
+  "candidate_review_keys_sha256": "41091a161c70e4741da65ac4c39dc4d7af0e54946849fc4de0671b52af013e25",
+  "candidate_zip_sha256": "6d1b55db0faa4309dda5cb3dd6040f190e38f1935942a8df7e64e6f726ea58cc",
+  "example_key_ids": [
+    "ed25519:AXukyFu4ITbpqPjsoPtldbX2ZtE46_hO8xkbgCIGNUs",
+    "ed25519:LC4EKjC9zWeITQFTHt9_o8NwT-n1MyxpQvWNjtXtOSw",
+    "ed25519:W0fi0h2wJ5PC5R3TAUFHaLjt1OJjBbKW-flFza_dpmU",
+    "ed25519:bx4sQP1L0-ayyUnJJb-R-zSO4K1YlFAqEa3ZM6ADNao"
+  ],
+  "purpose": "Authorize publication of these exact reviewed local-build artifacts",
+  "source": {
+    "archive_method": "git archive of exact commit",
+    "commit": "3cde002ba8cd5e0e3330f0c1c11af96670726101",
+    "ref_at_build": "main",
+    "repository": "bsenff-unicornsecurity/hornet-provenance",
+    "source_date_epoch": 1796150073,
+    "tree": "5cb8ce09874acf032fe13f2ade3a761121a5ed11"
+  },
+  "source_ci": {
+    "conclusion": "success",
+    "passed_jobs": 17,
+    "url": "https://github.com/bsenff-unicornsecurity/hornet-provenance/actions/runs/46716364721"
+  },
+  "tag": "v1.0.0",
+  "version": "1.0.0"
+}
