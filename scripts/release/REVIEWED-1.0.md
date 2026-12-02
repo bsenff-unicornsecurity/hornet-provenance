@@ -29,9 +29,11 @@ python3 scripts/release/promote_reviewed_1_0.py stage \
 (cd /path/to/new-reviewed-output && sha256sum --strict -c SHA256SUMS)
 ```
 
-After the workflow is reviewed and present on the default branch, dispatch it
-with `candidate_asset_id` and leave `publish` false. This uses the read-only
-verification job on a private repo. The separate publishing job also requires
+For a manual dry run, dispatch with `publish` false. The read-only job reads
+the pinned original Actions artifact. GitHub withholds the private draft asset
+from that job's read-only token. Provide `candidate_asset_id` for publication.
+The separate protected publishing job downloads and verifies the exact draft
+asset with its release-write token. It also requires
 the public repository, `main`, production approval, and
 `HORNET_REVIEWED_1_0_PUBLISH_ENABLED=true`. Keep `HORNET_RELEASE_ENABLED=false`
 to keep the existing tag build workflow disabled.

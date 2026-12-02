@@ -6,8 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       candidate_asset_id:
-        description: GitHub release asset ID of the reviewed candidate ZIP
-        required: true
+        description: GitHub draft release asset ID of the reviewed ZIP (required for publishing)
         type: string
       publish:
         description: Publish after production approval
@@ -57,20 +56,14 @@ jobs:
       - name: Verify source revision and every reviewed byte
         env:
           GH_TOKEN: ${{ github.token }}
-          CANDIDATE_ID: ${{ inputs.candidate_asset_id }}
-          EVENT_NAME: ${{ github.event_name }}
         run: |
           test "$(git rev-parse "$SOURCE_COMMIT^{commit}")" = "$SOURCE_COMMIT"
           test "$(git rev-parse "$SOURCE_COMMIT^{tree}")" = "$SOURCE_TREE"
           test "$(jq -r .source.commit scripts/release/reviewed-1.0.0.json)" = "$SOURCE_COMMIT"
           test "$(jq -r .source.tree scripts/release/reviewed-1.0.0.json)" = "$SOURCE_TREE"
-          if [ "$EVENT_NAME" = push ]; then
-            gh run download 46931768361 --repo "$GITHUB_REPOSITORY" \
-              --name hornet-review-kit --dir "$RUNNER_TEMP/rc3-build"
-            mv "$RUNNER_TEMP/rc3-build/hornet-1.0-rc3-f26bb22277ea.zip" "$RUNNER_TEMP/candidate.zip"
-          else
-            scripts/release/download_reviewed_asset.sh "$CANDIDATE_ID" "$RUNNER_TEMP/candidate.zip"
-          fi
+          gh run download 46931768361 --repo "$GITHUB_REPOSITORY" \
+            --name hornet-review-kit --dir "$RUNNER_TEMP/rc3-build"
+          mv "$RUNNER_TEMP/rc3-build/hornet-1.0-rc3-f26bb22277ea.zip" "$RUNNER_TEMP/candidate.zip"
           python3 scripts/release/promote_reviewed_1_0.py stage "$RUNNER_TEMP/candidate.zip" "$RUNNER_TEMP/reviewed"
           (cd "$RUNNER_TEMP/reviewed" && sha256sum --strict -c SHA256SUMS)
           mkdir "$RUNNER_TEMP/reviewed-source"
