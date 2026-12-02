@@ -1,11 +1,8 @@
 name: Publish reviewed HORNET 1.0
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - '.github/workflows/publish-reviewed-1.0.yml'
-      - 'scripts/release/**'
+  push:
+    branches: ['codex/oss-1.0-reviewed-publication']
   workflow_dispatch:
     inputs:
       candidate_asset_id:
@@ -39,8 +36,8 @@ jobs:
     if: >-
       github.repository == 'bsenff-unicornsecurity/hornet-provenance' &&
       (github.event_name == 'workflow_dispatch' ||
-        (github.event.pull_request.number == 5 &&
-         github.event.pull_request.head.repo.full_name == github.repository))
+        (github.event_name == 'push' &&
+         github.ref == 'refs/heads/codex/oss-1.0-reviewed-publication'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -67,7 +64,7 @@ jobs:
           test "$(git rev-parse "$SOURCE_COMMIT^{tree}")" = "$SOURCE_TREE"
           test "$(jq -r .source.commit scripts/release/reviewed-1.0.0.json)" = "$SOURCE_COMMIT"
           test "$(jq -r .source.tree scripts/release/reviewed-1.0.0.json)" = "$SOURCE_TREE"
-          if [ "$EVENT_NAME" = pull_request ]; then
+          if [ "$EVENT_NAME" = push ]; then
             gh run download 46931768361 --repo "$GITHUB_REPOSITORY" \
               --name hornet-review-kit --dir "$RUNNER_TEMP/rc3-build"
             mv "$RUNNER_TEMP/rc3-build/hornet-1.0-rc3-f26bb22277ea.zip" "$RUNNER_TEMP/candidate.zip"
