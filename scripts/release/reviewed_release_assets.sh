@@ -7,8 +7,14 @@ existing="$(mktemp -d "$RUNNER_TEMP/hornet-release-assets.XXXXXX")"
 created=false
 if ! release="$(gh release view "$RELEASE_TAG" --json isDraft,assets)"; then
   test "$mode" = stage
-  gh release create "$RELEASE_TAG" --verify-tag --draft \
-    --title "$RELEASE_TAG" --notes "Exact reviewed artifacts from source $SOURCE_COMMIT. The signed operator approval and pinned hashes are attached."
+  notes="$(mktemp "$RUNNER_TEMP/hornet-release-notes.XXXXXX")"
+  {
+    printf 'Exact reviewed RC3 artifacts from source `%s`.\n\n' "$SOURCE_COMMIT"
+    printf -- '- Review ZIP SHA-256 `%s`\n' "$(jq -r .candidate_zip_sha256 "$staged/RELEASE-APPROVAL.json")"
+    printf -- '- Production public-key file SHA-256 `%s`\n' "$(sha256sum "$staged/PRODUCTION-KEYS.json" | cut -d' ' -f1)"
+    printf 'Run the attached SHA256SUMS check. Use PRODUCTION-KEYS.json for the operator approval receipt and review-keys.json for the build receipts.\n'
+  } > "$notes"
+  gh release create "$RELEASE_TAG" --verify-tag --draft --title "$RELEASE_TAG" --notes-file "$notes"
   release="$(gh release view "$RELEASE_TAG" --json isDraft,assets)"
   created=true
 fi

@@ -1,6 +1,11 @@
 name: Publish reviewed HORNET 1.0
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-reviewed-1.0.yml'
+      - 'scripts/release/**'
   workflow_dispatch:
     inputs:
       candidate_asset_id:
@@ -25,13 +30,17 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SOURCE_COMMIT: 3cde002ba8cd5e0e3330f0c1c11af96670726101
-  SOURCE_TREE: 5cb8ce09874acf032fe13f2ade3a761121a5ed11
+  SOURCE_COMMIT: f26bb22277ea672324569bedfb6d39861a70e177
+  SOURCE_TREE: a2d2491d976e0a51e56731228e9e837c9f2068b7
   RELEASE_TAG: v1.0.0
 
 jobs:
   verify:
-    if: github.repository == 'bsenff-unicornsecurity/hornet-provenance'
+    if: >-
+      github.repository == 'bsenff-unicornsecurity/hornet-provenance' &&
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event.pull_request.number == 5 &&
+         github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -42,21 +51,40 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - name: Install hash-pinned review verification dependencies
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r scripts/release/reviewed-signing-requirements.txt
       - name: Verify source revision and every reviewed byte
         env:
           GH_TOKEN: ${{ github.token }}
           CANDIDATE_ID: ${{ inputs.candidate_asset_id }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           test "$(git rev-parse "$SOURCE_COMMIT^{commit}")" = "$SOURCE_COMMIT"
           test "$(git rev-parse "$SOURCE_COMMIT^{tree}")" = "$SOURCE_TREE"
           test "$(jq -r .source.commit scripts/release/reviewed-1.0.0.json)" = "$SOURCE_COMMIT"
           test "$(jq -r .source.tree scripts/release/reviewed-1.0.0.json)" = "$SOURCE_TREE"
-          scripts/release/download_reviewed_asset.sh "$CANDIDATE_ID" "$RUNNER_TEMP/candidate.zip"
+          if [ "$EVENT_NAME" = pull_request ]; then
+            gh run download 46931768361 --repo "$GITHUB_REPOSITORY" \
+              --name hornet-review-kit --dir "$RUNNER_TEMP/rc3-build"
+            mv "$RUNNER_TEMP/rc3-build/hornet-1.0-rc3-f26bb22277ea.zip" "$RUNNER_TEMP/candidate.zip"
+          else
+            scripts/release/download_reviewed_asset.sh "$CANDIDATE_ID" "$RUNNER_TEMP/candidate.zip"
+          fi
           python3 scripts/release/promote_reviewed_1_0.py stage "$RUNNER_TEMP/candidate.zip" "$RUNNER_TEMP/reviewed"
           (cd "$RUNNER_TEMP/reviewed" && sha256sum --strict -c SHA256SUMS)
+          mkdir "$RUNNER_TEMP/reviewed-source"
+          git archive "$SOURCE_COMMIT" src/python | tar -xf - -C "$RUNNER_TEMP/reviewed-source"
+          PYTHONPATH="$RUNNER_TEMP/reviewed-source/src/python" \
+            python3 scripts/release/promote_reviewed_1_0.py verify-review "$RUNNER_TEMP/reviewed"
+
 
       - name: Confirm independent GitHub release approval is configured
         if: >-
+          github.event_name == 'workflow_dispatch' &&
           inputs.publish &&
           github.ref == 'refs/heads/main' &&
           github.event.repository.private == false &&
@@ -72,6 +100,7 @@ jobs:
 
   publish:
     if: >-
+      github.event_name == 'workflow_dispatch' &&
       inputs.publish &&
       github.repository == 'bsenff-unicornsecurity/hornet-provenance' &&
       github.ref == 'refs/heads/main' &&

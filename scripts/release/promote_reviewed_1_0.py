@@ -21,7 +21,7 @@ PYTHON_FILES = (
     f"hornet_cpl-{VERSION}.tar.gz",
 )
 NPM_FILE = f"hornet-cpl-{VERSION}.tgz"
-ARCHIVE_ROOT = "hornet-1.0-rc-" + PLAN["source"]["commit"][:12]
+ARCHIVE_ROOT = PLAN["candidate_archive_root"]
 CATALOG = "BUILD-AND-CHECKS.json"
 
 
@@ -52,7 +52,7 @@ def stage(transport: Path, output: Path) -> None:
         exact = {}
         for asset in PLAN["artifacts"]:
             name = asset["name"]
-            data = read(f"artifacts/{name}")
+            data = read(name)
             if len(data) != asset["bytes"]:
                 raise ValueError(f"{name}: unexpected byte count")
             check_hash(data, asset["sha256"], name)
@@ -60,21 +60,51 @@ def stage(transport: Path, output: Path) -> None:
 
         catalog = read(CATALOG)
         check_hash(catalog, PLAN["candidate_catalog_sha256"], CATALOG)
-        if json.loads(catalog)["source"] != PLAN["source"]:
-            raise ValueError("candidate catalog source differs from pinned source")
-        review_keys = read("review-keys.json")
-        check_hash(review_keys, PLAN["candidate_review_keys_sha256"], "candidate review keys")
-        notes = read("VENDOR-RELEASE.md")
-        check_hash(notes, json.loads(catalog)["vendor_digest_notes"]["sha256"], "vendor notes")
+        claims = json.loads(catalog)
+        if claims["source"] != PLAN["source"] or claims["ci"] != PLAN["build_run"]:
+            raise ValueError("candidate catalog source or build run differs from pinned plan")
+        expected = {name: "sha256:" + sha(data) for name, data in exact.items()}
+        if claims["artifacts"] != expected:
+            raise ValueError("candidate catalog artifacts differ from pinned plan")
+        comparison = claims["reproducibility"]
+        first, second = comparison["builds"]
+        if comparison["match"] is not True or first["files"] != second["files"]:
+            raise ValueError("candidate build digest sets differ")
+        for name, digest in first["files"].items():
+            check_hash(read(name), digest.removeprefix("sha256:"), name)
+
+        exact[CATALOG] = catalog
+        for name, digest in PLAN["review_evidence"].items():
+            member = f"receipts/{name}" if name.endswith(".provenance.json") else name
+            data = read(member)
+            check_hash(data, digest, name)
+            exact[name] = data
+        check_hash(exact["review-keys.json"], PLAN["candidate_review_keys_sha256"], "review keys")
 
     output.mkdir()
+    exact["RELEASE-APPROVAL.json"] = PLAN_BYTES
     for name, data in exact.items():
         (output / name).write_bytes(data)
-    (output / "VENDOR-RELEASE.md").write_bytes(notes)
-    (output / CATALOG).write_bytes(catalog)
-    (output / "RELEASE-APPROVAL.json").write_bytes(PLAN_BYTES)
     sums = "".join(f"{sha(data)}  {name}\n" for name, data in sorted(exact.items()))
     (output / "SHA256SUMS").write_text(sums, encoding="utf-8", newline="\n")
+
+
+def verify_review(staged: Path) -> None:
+    from hornet_cpl import verify_bundle
+
+    keys = (staged / "review-keys.json").read_bytes()
+    check_hash(keys, PLAN["candidate_review_keys_sha256"], "review keys")
+    for name in [*(asset["name"] for asset in PLAN["artifacts"]), CATALOG]:
+        artifact = (staged / name).read_bytes()
+        bundle = (staged / f"{name}.provenance.json").read_bytes()
+        report = verify_bundle(bundle, keys, artifact=artifact)
+        if (
+            not report.valid
+            or not report.artifact_checked
+            or not all(record["signed"] for record in report.records)
+        ):
+            raise ValueError(f"invalid review receipt for {name}: {report.error_code}")
+        print(f"{name}: signed review receipt verified")
 
 
 def authorize(staged: Path, public_keys: Path, bundle: Path, expected_keys_sha: str) -> None:
@@ -173,6 +203,8 @@ def main() -> None:
     verify = sub.add_parser("stage")
     verify.add_argument("archive", type=Path)
     verify.add_argument("output", type=Path)
+    review = sub.add_parser("verify-review")
+    review.add_argument("output", type=Path)
     approve = sub.add_parser("authorize")
     approve.add_argument("output", type=Path)
     approve.add_argument("public_keys", type=Path)
@@ -186,6 +218,8 @@ def main() -> None:
     try:
         if args.command == "stage":
             stage(args.archive, args.output)
+        elif args.command == "verify-review":
+            verify_review(args.output)
         elif args.command == "authorize":
             authorize(args.output, args.public_keys, args.bundle, args.keys_sha256)
         else:

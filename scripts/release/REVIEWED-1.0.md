@@ -1,15 +1,20 @@
 # Publish the reviewed HORNET 1.0 bytes
 
 Use the [separate manual workflow](../../.github/workflows/publish-reviewed-1.0.yml)
-to promote the local review candidate from commit
-`3cde002ba8cd5e0e3330f0c1c11af96670726101`. Its [approval statement](reviewed-1.0.0.json)
-pins the Git tree, original review ZIP, catalog, and all seven artifacts,
-including the Worker ZIP and standalone signed walkthrough. The workflow
+to promote the GitHub Actions RC3 candidate approved by AISOC from commit
+`f26bb22277ea672324569bedfb6d39861a70e177`. Its [approval statement](reviewed-1.0.0.json)
+pins the Git tree, original review ZIP, catalog, nine payload artifacts, and the
+review evidence for each artifact and the catalog. The workflow
 copies verified bytes without invoking any build or repackaging command.
 
 ## Rehearse without publishing
 
-Stage the original review ZIP as a GitHub release asset in separate maintainer
+Updates to PR #5 trigger the read-only verification job. It downloads the
+original RC3 artifact from GitHub Actions run 46931768361 and verifies the
+approved source, digests and review receipts. The publication job requires
+manual dispatch and cannot run on a pull request.
+
+For manual dispatch and long-term staging, keep the original review ZIP as a GitHub release asset in separate maintainer
 storage within this repository. Use a private draft and keep the staging
 release distinct from the final `v1.0.0` release. Record the numeric asset ID.
 The workflow downloads this asset by ID from the same repository and checks
@@ -84,9 +89,10 @@ hornet-cpl verify-chain --bundle operator-approval.json --keys "$PRODUCTION_PUBL
 - npm's first upload takes a short-lived credential in the protected environment
   secret `HORNET_NPM_BOOTSTRAP_TOKEN`. Remove it after the first successful
   publish and configure npm trusted publishing for the workflow adopted for
-  subsequent releases. The approved artifacts were built locally. The npm
-  command does not request a hosted-build provenance statement for those bytes.
-  The release includes the signed operator promotion and review catalog.
+  subsequent releases. RC3 was produced in GitHub Actions run 46931768361. The npm
+  bootstrap command leaves npm provenance disabled because it runs in a
+  separate promotion workflow. The signed build catalog and receipt bundles
+  accompany the release.
   [npm trusted publishing prerequisites](https://docs.npmjs.com/cli/v11/commands/npm-trust/#prerequisites)
   [npm build provenance requirements](https://docs.npmjs.com/generating-provenance-statements/)
 - Preflight checks existing registry bytes. A retry skips files already present
@@ -96,6 +102,9 @@ hornet-cpl verify-chain --bundle operator-approval.json --keys "$PRODUCTION_PUBL
   The Worker ZIP carries the deployable example. Worker deployment has its own
   approval and configuration.
 
-The workflow's PyPI attestations describe publication, while the source CI
-and signed review catalog document the reviewed local build. Production
-approval authenticates the exact manifest of bytes being shipped.
+The workflow's PyPI attestations describe publication. The signed CPL
+catalog records the two matching builds, and the source CI is identified
+in the release approval manifest. The release page gives the production
+public-key fingerprint and original review ZIP digest. Verify the operator
+approval with `PRODUCTION-KEYS.json` and the signed build catalog with
+`review-keys.json`.
