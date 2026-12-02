@@ -78,6 +78,7 @@ REGISTERED_EXTENSIONS = frozenset(
         "x-hcpl-relations",
         "x-hcpl-iteration",
         "x-hcpl-profile",
+        "x-hcpl-release-source",
     }
 )
 

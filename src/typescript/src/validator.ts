@@ -48,6 +48,7 @@ export const REGISTERED_EXTENSIONS: ReadonlySet<string> = new Set([
   'x-hcpl-relations',
   'x-hcpl-iteration',
   'x-hcpl-profile',
+  'x-hcpl-release-source',
 ]);
 
 /** One JSON Pointer token: a member name or an array index. */

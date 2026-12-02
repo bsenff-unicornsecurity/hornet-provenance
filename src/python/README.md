@@ -112,3 +112,14 @@ it does not comply with one. The full list is in the
 ## License
 
 Apache-2.0.
+
+## SDK stability in 1.0
+
+The documented public SDK and CLI follow semantic versioning. The 1.x
+verifiers continue to accept existing CPL wire 0.2 bundles and the frozen
+signed fixtures. Verification dispatches by the declared wire version and
+rejects unsupported versions.
+
+Python CLI emission specs require `origin.producer_version` and
+`origin.execution_environment`. The TypeScript CLI can default these fields.
+Set both explicitly in portable emission specs.

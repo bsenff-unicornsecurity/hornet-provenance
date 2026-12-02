@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import io
 import json
@@ -48,6 +49,8 @@ SOURCE_PATHS = (
     "schemas",
     "scripts/release/vendor_snapshot.py",
     "scripts/release/VENDOR.md",
+    "scripts/release/build_candidate.py",
+    "scripts/release/candidate_sbom.py",
     "scripts/review_bundle_disclosure.py",
     "src/python",
     "src/rust",
@@ -267,6 +270,7 @@ def _notes(commit: str, archive: Path, manifest: bytes, tarball: tuple[str, byte
     if tarball is not None:
         name, data = tarball
         text += f"- npm package: {name} {digest(data)}\n"
+        text += f"- npm uncompressed tar: {digest(gzip.decompress(data))}\n"
         text += f"- Build tools: Node {NODE}, npm {NPM}\n"
     return text
 

@@ -1,4 +1,10 @@
-import { DEFAULT_LIMITS, verifyBundle, type ChainReport, type VerifyBundleOptions } from './chain';
+import {
+  DEFAULT_LIMITS,
+  verifyBundle,
+  verifyScopedBundle,
+  type ChainReport,
+  type VerifyBundleOptions,
+} from './chain';
 import type { CPLRecord } from './record';
 import { RECORD_ID_PATTERN } from './types';
 import { parseStrict } from './validator';
@@ -12,7 +18,7 @@ export interface InventoryEntry {
 }
 
 interface InventoryResult {
-  readonly errorCode: 'invalid_inventory' | 'inventory_mismatch' | null;
+  readonly errorCode: 'invalid_inventory' | 'inventory_mismatch' | 'terminal_mismatch' | null;
   readonly missing: readonly string[];
   readonly extra: readonly string[];
   readonly hashMismatch: readonly string[];
@@ -65,11 +71,32 @@ function readInventory(
 export function verifyExportInventory(
   bundle: Uint8Array,
   trust: unknown,
-  options: Pick<VerifyBundleOptions, 'artifact' | 'limits'> = {},
+  options: Pick<
+    VerifyBundleOptions,
+    'artifact' | 'limits' | 'scopePolicy' | 'includeUncheckedInputs'
+  > & {
+    expectedTerminal?: { id: string; hash: string };
+    requireInventory?: boolean;
+  } = {},
 ): { valid: boolean; chain: ChainReport; inventory: InventoryResult | null } {
   if (!(bundle instanceof Uint8Array)) throw new TypeError('export bundle must be bytes');
   const { artifact, limits } = options;
-  const verificationOptions = { artifact, limits };
+  const verificationOptions = {
+    artifact,
+    limits,
+    includeUncheckedInputs: options.includeUncheckedInputs,
+  };
+  const terminalExpectation = options.expectedTerminal;
+  if (
+    terminalExpectation !== undefined &&
+    (!RECORD_ID_PATTERN.test(terminalExpectation.id) ||
+      !/^sha256:[0-9a-f]{64}$/.test(terminalExpectation.hash))
+  ) {
+    throw new TypeError('expected terminal requires a record ID and SHA-256 record hash');
+  }
+  const terminalId = terminalExpectation?.id;
+  const terminalHash = terminalExpectation?.hash;
+  const requireInventory = options.requireInventory !== false;
   const maxBytes = limits?.max_bundle_bytes ?? DEFAULT_LIMITS.max_bundle_bytes;
   // Do not allocate a snapshot of an input already over the verifier's limit.
   if (bundle.byteLength > maxBytes) {
@@ -80,7 +107,13 @@ export function verifyExportInventory(
     };
   }
   const bytes = Buffer.from(bundle);
-  const chain = verifyBundle(bytes, trust, verificationOptions);
+  const chain =
+    options.scopePolicy === undefined
+      ? verifyBundle(bytes, trust, verificationOptions)
+      : verifyScopedBundle(bytes, trust, {
+          ...verificationOptions,
+          scopePolicy: options.scopePolicy,
+        }).chain;
   if (!chain.valid) return { valid: false, chain, inventory: null };
 
   const { records } = parseStrict(bytes, chain.limits.max_nesting_depth) as {
@@ -90,6 +123,18 @@ export function verifyExportInventory(
     })[];
   };
   const terminal = records[records.length - 1];
+  if (
+    terminalId !== undefined &&
+    (terminal.record_id !== terminalId || terminal.integrity.record_hash !== terminalHash)
+  ) {
+    return {
+      valid: false,
+      chain,
+      inventory: { errorCode: 'terminal_mismatch', missing: [], extra: [], hashMismatch: [] },
+    };
+  }
+  const scopeValid = chain.scopePolicy?.valid !== false;
+  if (!requireInventory) return { valid: scopeValid, chain, inventory: null };
   const expected = readInventory(
     terminal.extensions?.[EXPORT_INVENTORY],
     terminal.record_id,
@@ -113,7 +158,7 @@ export function verifyExportInventory(
     .sort();
   const valid = missing.length + extra.length + hashMismatch.length === 0;
   return {
-    valid,
+    valid: valid && scopeValid,
     chain,
     inventory: { errorCode: valid ? null : 'inventory_mismatch', missing, extra, hashMismatch },
   };

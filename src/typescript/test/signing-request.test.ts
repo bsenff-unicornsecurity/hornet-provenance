@@ -75,3 +75,20 @@ it('rejects non-PEL input, changed hashes and requests for other signer identiti
     ),
   ).toThrow('invalid_signing_input');
 });
+
+it('uses the service clock and accepts any configured key version for the signer', () => {
+  const alternate = generateKeypair();
+  const keyId = keyIdFor(alternate.publicKey);
+  const bytes = signingInput(record.withSignature({ ...metadata, key_id: keyId }).toDict());
+  const identities = [identity, { ...identity, publicKey: alternate.publicKey }];
+  const now = Date.parse(signedAt);
+  expect(prepareSigningRequest(bytes, identities, { now, maxSkew: 0 })).toMatchObject({
+    keyId,
+    inputRefs: [],
+  });
+  for (const offset of [-1001, 1001]) {
+    expect(() =>
+      prepareSigningRequest(bytes, identities, { now: now + offset, maxSkew: 1000 }),
+    ).toThrow('signed_at_outside_skew');
+  }
+});

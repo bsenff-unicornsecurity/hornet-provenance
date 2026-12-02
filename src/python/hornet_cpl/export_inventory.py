@@ -6,7 +6,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Any, Literal, TypedDict
 
-from .chain import ChainReport, verify_bundle
+from .chain import BundleScopePolicy, ChainReport, _verify_bundle_chain
 from .record import CPLRecord
 from .validator import _RECORD_ID_RE, _is_hash, parse_strict
 
@@ -24,7 +24,9 @@ class InventoryEntry(TypedDict):
 class InventoryResult:
     """The policy result for a bundle whose chain verified."""
 
-    error_code: Literal["invalid_inventory", "inventory_mismatch"] | None = None
+    error_code: Literal["invalid_inventory", "inventory_mismatch", "terminal_mismatch"] | None = (
+        None
+    )
     missing: tuple[str, ...] = ()
     extra: tuple[str, ...] = ()
     hash_mismatch: tuple[str, ...] = ()
@@ -93,6 +95,10 @@ def verify_export_inventory(
     *,
     artifact: bytes | bytearray | None = None,
     limits: dict[str, int] | None = None,
+    scope_policy: BundleScopePolicy | None = None,
+    expected_terminal: tuple[str, str] | None = None,
+    include_unchecked_inputs: bool = False,
+    require_inventory: bool = True,
 ) -> ExportInventoryReport:
     """Verify CPL and compare the signed inventory with the export's ancestry.
 
@@ -105,11 +111,25 @@ def verify_export_inventory(
     # Use the actual buffer even if a bytes subclass overrides conversion.
     if type(bundle) is not bytes:
         bundle = memoryview(bundle).tobytes()
-    chain = verify_bundle(bundle, trust, artifact, limits)
+    if expected_terminal is not None and (
+        _RECORD_ID_RE.fullmatch(expected_terminal[0]) is None or not _is_hash(expected_terminal[1])
+    ):
+        raise ValueError("expected terminal requires a record ID and SHA-256 record hash")
+    chain = _verify_bundle_chain(
+        bundle, trust, artifact, limits, None, include_unchecked_inputs, scope_policy
+    )
     if not chain.valid:
         return ExportInventoryReport(False, chain, None)
     records = parse_strict(bundle, chain.limits["max_nesting_depth"])["records"]
     terminal = records[-1]
+    if expected_terminal is not None and expected_terminal != (
+        terminal["record_id"],
+        terminal["integrity"]["record_hash"],
+    ):
+        return ExportInventoryReport(False, chain, InventoryResult("terminal_mismatch"))
+    scope_valid = chain.scope_policy is None or chain.scope_policy.valid
+    if not require_inventory:
+        return ExportInventoryReport(scope_valid, chain, None)
     expected = _read_inventory(
         terminal.get("extensions", {}).get(EXPORT_INVENTORY),
         terminal["record_id"],
@@ -130,7 +150,7 @@ def verify_export_inventory(
     )
     valid = not (missing or extra or hash_mismatch)
     return ExportInventoryReport(
-        valid,
+        valid and scope_valid,
         chain,
         InventoryResult(None if valid else "inventory_mismatch", missing, extra, hash_mismatch),
     )

@@ -27,12 +27,13 @@ use crate::types::{is_extension_name, ExecutionEnvironment, Operation, ProducerT
 use crate::value::{Map, Value};
 
 /// The extension names registered in CPL 3.9.
-pub const REGISTERED_EXTENSIONS: [&str; 5] = [
+pub const REGISTERED_EXTENSIONS: [&str; 6] = [
     "x-hcpl-retroactive",
     "x-hcpl-transition",
     "x-hcpl-relations",
     "x-hcpl-iteration",
     "x-hcpl-profile",
+    "x-hcpl-release-source",
 ];
 
 const TOP_LEVEL_FIELDS: [&str; 9] = [

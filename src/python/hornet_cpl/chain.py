@@ -30,7 +30,7 @@ import heapq
 import json
 import os
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Protocol, runtime_checkable
 
 from . import pel
@@ -670,25 +670,28 @@ class UncheckedInput:
 class BundleScopePolicy:
     """Require a string field in a signed extension of every record."""
 
-    extension: str
-    field: str
-    expected_value: str
+    extension: str | None = None
+    field: str | None = None
+    expected_value: str | None = None
     signer_id: str | None = None
 
     def __post_init__(self) -> None:
-        if (
+        fields = (self.extension, self.field, self.expected_value)
+        scoped = any(value is not None for value in fields)
+        if scoped and (
             not isinstance(self.extension, str)
             or EXT_PATTERN.fullmatch(self.extension) is None
-            or not isinstance(self.field, str)
             or not self.field
-            or not isinstance(self.expected_value, str)
             or not self.expected_value
-            or (
-                self.signer_id is not None
-                and (not isinstance(self.signer_id, str) or not self.signer_id)
-            )
+            or not isinstance(self.field, str)
+            or not isinstance(self.expected_value, str)
         ):
             raise ValueError("scope policy requires an extension name and non-empty string values")
+        if (not scoped and self.signer_id is None) or (
+            self.signer_id is not None
+            and (not isinstance(self.signer_id, str) or not self.signer_id)
+        ):
+            raise ValueError("scope policy requires a non-empty signer or extension")
 
 
 @dataclass(frozen=True)
@@ -779,11 +782,15 @@ def _scope_result(
             return BundleScopeResult(
                 False, "unsigned_record", f"/records/{index}/integrity/signature"
             )
-        extensions = record.get("extensions")
-        extension = extensions.get(policy.extension) if isinstance(extensions, dict) else None
-        if not isinstance(extension, dict) or extension.get(policy.field) != policy.expected_value:
-            path = pointer(("records", index, "extensions", policy.extension, policy.field))
-            return BundleScopeResult(False, "extension_mismatch", path)
+        if policy.extension is not None and policy.field is not None:
+            extensions = record.get("extensions")
+            extension = extensions.get(policy.extension) if isinstance(extensions, dict) else None
+            if (
+                not isinstance(extension, dict)
+                or extension.get(policy.field) != policy.expected_value
+            ):
+                path = pointer(("records", index, "extensions", policy.extension, policy.field))
+                return BundleScopeResult(False, "extension_mismatch", path)
         signer = record["integrity"]["signature"]["signer_id"]
         if policy.signer_id is not None and signer != policy.signer_id:
             return BundleScopeResult(
@@ -1208,8 +1215,8 @@ def verify_bundle(
             input reference in report.unchecked_inputs. The verifier checks
             the reference as part of the record but never compares the
             referenced bytes, even when artifact binding succeeds.
-        scope_policy: Optional signed application scope to report separately
-            after successful CPL verification.
+        scope_policy: Optional signed application scope required after successful
+            CPL verification.
 
     Returns:
         The :class:`ChainReport` with the applied limits, one entry per
@@ -1222,6 +1229,26 @@ def verify_bundle(
             ``bytes``/``bytearray``.
         ValueError: for a malformed *limits* mapping or *accept_profiles*.
     """
+    report = _verify_bundle_chain(
+        bundle, trust, artifact, limits, accept_profiles, include_unchecked_inputs, scope_policy
+    )
+    scope = report.scope_policy
+    if scope is not None and not scope.valid:
+        return replace(
+            report, valid=False, error_code=scope.error_code, error_path=scope.error_path
+        )
+    return report
+
+
+def _verify_bundle_chain(
+    bundle: Any,
+    trust: Any,
+    artifact: bytes | bytearray | None,
+    limits: Any,
+    accept_profiles: Any,
+    include_unchecked_inputs: bool,
+    scope_policy: BundleScopePolicy | None,
+) -> ChainReport:
     # A non-bytes artifact and a malformed limits mapping are caller errors
     # and propagate (CPL 4.4); everything below fails closed into a report.
     if artifact is not None and not isinstance(artifact, (bytes, bytearray)):
@@ -1330,10 +1357,11 @@ def verify_scoped_bundle(
     accept_profiles: Any = None,
     *,
     scope_policy: BundleScopePolicy,
+    include_unchecked_inputs: bool = False,
 ) -> ScopedBundleReport:
     """Verify the CPL bundle and require the signed application scope to pass."""
-    chain = verify_bundle(
-        bundle, trust, artifact, limits, accept_profiles, scope_policy=scope_policy
+    chain = _verify_bundle_chain(
+        bundle, trust, artifact, limits, accept_profiles, include_unchecked_inputs, scope_policy
     )
     scope = chain.scope_policy
     return ScopedBundleReport(chain.valid and scope is not None and scope.valid, chain, scope)

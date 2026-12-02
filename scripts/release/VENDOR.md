@@ -49,7 +49,7 @@ independently obtained digest for authenticity. Verify the tarball digest
 before installing the local package from the application directory.
 
 ```sh
-npm install /path/to/hcpl/packages/hornet-cpl-<version>.tgz
+npm install --ignore-scripts /path/to/hcpl/packages/hornet-cpl-<version>.tgz
 node -e "console.log(require('hornet-cpl/core').CPL_VERSION)"
 ```
 

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77", "wheel"]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -52,7 +52,7 @@ where = ["."]
 include = ["hornet_cpl*"]
 
 [tool.setuptools.package-data]
-hornet_cpl = ["py.typed"]
+hornet_cpl = ["py.typed", "_build_commit.txt"]
 
 [tool.black]
 line-length = 100

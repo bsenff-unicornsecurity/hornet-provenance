@@ -43,8 +43,8 @@ pub mod value;
 
 pub use build::{build_info, BuildInfo};
 pub use chain::{
-    collect, collect_to, verify_bundle, verify_bundle_with, AcceptedProfiles, ChainReport,
-    CollectToError, Limits,
+    collect, collect_to, verify_bundle, verify_bundle_with, verify_export_policy, AcceptedProfiles,
+    ChainReport, CollectToError, ExportPolicy, ExportPolicyReport, Limits,
 };
 pub use emitter::{CPLEmitter, Ed25519Signer, EmitRequest, RecordSigner};
 pub use error::{ErrorCode, PelError};

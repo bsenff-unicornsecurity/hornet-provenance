@@ -117,6 +117,10 @@ With the built-in synchronous `Signer`, pass the saved time as
 and Ed25519 key reproduces the same signed bytes. Prefer retrying persistence
 with the original signed bytes when they already exist.
 
+Cloudflare Workers using `hornet-cpl/core` need Node.js compatibility for
+`Buffer` and `node:crypto`. Set `compatibility_flags = ["nodejs_compat"]`
+and a compatibility date of 2024-09-23 or later.
+
 ### Signing service request contract
 
 The reference transport uses a version 1 JSON envelope with exactly two fields. The transport service enforces the version and its envelope shape before decoding. The SDK helper accepts decoded signing bytes. Set
@@ -129,10 +133,15 @@ On the service, decode the input and call `prepareSigningRequest` from
 `hornet-cpl/core` with the public key and signer ID from the service's own
 configuration. It checks the strict record model, canonical bytes, signing
 identity, and recomputed record and parameter hashes. Use its returned record
-ID, origin, operation, extensions, and claimed signing time to apply
+ID, origin, operation, extensions, input references, and claimed signing time to apply
 application authorization. Check the signed tenant or case against the context
 of the authenticated caller. Permit signing only after authorization succeeds.
-Use `bytesToSign()` to retrieve a copy of the exact checked bytes.
+Use `bytesToSign()` to retrieve a copy of the exact checked bytes. Pass the
+active key versions from service configuration and select the private key by
+the returned `keyId`. Bound the caller's `signed_at` using a service-controlled
+`now` and a nonnegative `maxSkew`, both in milliseconds. Retry a completed
+request by returning its persisted signed bytes, without requesting a new
+signature for the old timestamp.
 
 Publish and configure public keys by key version. Pin the selected key in the
 outbox at the first signing attempt. Reuse already persisted signed bytes on

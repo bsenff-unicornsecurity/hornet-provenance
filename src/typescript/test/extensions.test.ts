@@ -205,7 +205,8 @@ describe('relations and iterations', () => {
   it('registered names include relations and iteration', () => {
     expect(REGISTERED_EXTENSIONS.has(extensions.RELATIONS)).toBe(true);
     expect(REGISTERED_EXTENSIONS.has(extensions.ITERATION)).toBe(true);
-    expect(REGISTERED_EXTENSIONS.size).toBe(5);
+    expect(REGISTERED_EXTENSIONS.has('x-hcpl-release-source')).toBe(true);
+    expect(REGISTERED_EXTENSIONS.size).toBe(6);
   });
 
   it('parents distinguish consumed, trigger and superseded', () => {
