@@ -5,6 +5,17 @@ All notable changes to the HORNET Provenance are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0-rc.3] - 2026-12-02
+
+Private candidate. CPL wire remains `0.2`.
+
+- Require a service clock policy when validating a version 1 signing envelope.
+- Freeze the synthetic AISOC probe as a cross-SDK compatibility fixture.
+- Compare two exact-source payload builds before signing and record both digest
+  sets in the signed candidate catalog.
+- Align the Python signing extra with the pinned cryptography version described
+  in the SBOM.
+
 ## [1.0.0] - Unreleased
 
 First open-source release. SDK versions are `1.0.0` and the CPL wire version

@@ -12,3 +12,9 @@
 | [social-preview.png](social-preview.png) | 1280 x 640 card for announcements and link previews |
 
 The brand palette is midnight ink `#111B2E`, amber `#FFBA3A`, and warm ivory `#FFF8EB`. Use the transparent mark on light backgrounds and the ivory-backed avatar on dark backgrounds. Keep the striped horn and checkmark visible, and preserve the original proportions.
+
+
+## Logo and licensing
+
+See the repository [Apache 2.0 license](../LICENSE). Section 6 covers
+use of the project marks, including the HORNET logo.

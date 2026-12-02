@@ -4,7 +4,7 @@ This example provides a browser-readable starting page and a versioned JSON API 
 
 ## Evaluate locally
 
-From the repository root, run `npm ci --prefix src/typescript`, `npm run build --prefix src/typescript`, and `(cd src/typescript && npm pack)`. Install the resulting tarball in the example directory with `npm install --no-save --package-lock=false /path/to/hornet-cpl-1.0.0.tgz`. When the SDK is published, a standalone release ZIP can use `npm install` in this directory. Use Node 22 and Wrangler 4.169.0 for this recipe.
+From the repository root, run `npm ci --prefix src/typescript`, `npm run build --prefix src/typescript`, and `(cd src/typescript && npm pack)`. Install the resulting tarball in the example directory with `npm install --ignore-scripts --no-save --package-lock=false /path/to/hornet-cpl-1.0.0.tgz`. When the SDK is published, a standalone release ZIP can use `npm install` in this directory. Use Node 22 and Wrangler 4.169.0 for this recipe.
 
 From the example directory, run:
 

@@ -25,6 +25,30 @@
         "public-keys.json": "sha256:ea28767019da1e0f1034d3274f630a1ec23bc7a58420df2775ef0781b2392a43",
         "report.json": "sha256:db59cb664c38f3f70eab6b3d618bea4f42b2212e714d6d5474c3a8ee0ed69a49"
       }
+    },
+    {
+      "id": "python-signed",
+      "signing": "python-sdk-signer",
+      "terminal_record_id": "cpl:950e8400-e29b-41d4-a716-446655440022",
+      "record_count": 2,
+      "files": {
+        "artifact.json": "sha256:98835f19f0ae1d4bac7a62c6ff41a44d6a80ba7b8f19962086709458a8c1d39a",
+        "bundle.json": "sha256:a2815991c6b4d0332dc1269db1abf6013214e2595bd62210400afea173b98091",
+        "public-keys.json": "sha256:a42d4c51f4d863fae26d08287f36a3566525ce42b421c0f40f33323d98bf84ba",
+        "report.json": "sha256:abc88ae6faa562fad4b12332d96adcf5a80e229042da6a1e59148f232101d5e0"
+      }
+    },
+    {
+      "id": "aisoc-probe",
+      "signing": "webcrypto-non-extractable-ed25519",
+      "terminal_record_id": "cpl:a15c0000-0000-4000-8000-000000000003",
+      "record_count": 3,
+      "files": {
+        "bundle.json": "sha256:868815eadcc41325f03c34d5f00fa5522609ba2bca9b1cd5dcd7bb7a7c4a48ec",
+        "artifact.json": "sha256:56f6a6af2f4f4e012100f83798f76d7fdfbc514a57ad89c89f1c6b540232a11b",
+        "public-keys.json": "sha256:15b22fabdb9ce579b062504577b838651242ee93130c1864cb8655f8c2174cbc",
+        "report.json": "sha256:02153e984c7943cb2f8a35151994ee1dc577889a0e01d427ba6aa59f5a02f778"
+      }
     }
   ]
 }

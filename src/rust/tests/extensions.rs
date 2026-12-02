@@ -79,7 +79,8 @@ fn resource_ref_types() {
 fn registered_names() {
     assert!(REGISTERED_EXTENSIONS.contains(&TRANSITION));
     assert!(REGISTERED_EXTENSIONS.contains(&RETROACTIVE));
-    assert_eq!(REGISTERED_EXTENSIONS.len(), 5);
+    assert!(REGISTERED_EXTENSIONS.contains(&"x-hcpl-release-source"));
+    assert_eq!(REGISTERED_EXTENSIONS.len(), 6);
 }
 
 #[test]

@@ -11,15 +11,15 @@ use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::chain::{
-    collect, verify_bundle_with, verify_export_inventory, verify_scoped_bundle, AcceptedProfiles,
-    BundleScopePolicy, CollectError, DirectoryRecordStore, Limits,
+    collect, verify_export_policy, AcceptedProfiles, BundleScopePolicy, CollectError,
+    DirectoryRecordStore, ExportPolicy, Limits,
 };
 use crate::error::ErrorCode;
 use crate::pel::{self, EMPTY_HASH};
 use crate::signing;
 use crate::trust::load_key_file;
 use crate::types::CPL_VERSION;
-use crate::validator::{validate_record_bytes, Trust};
+use crate::validator::{is_record_id, is_sha256_hash, validate_record_bytes, Trust};
 use crate::value::{Map, Value};
 
 /// The exact help text (LF endings, trailing LF).
@@ -41,11 +41,12 @@ commands:
   verify-chain --bundle F|- --keys F|- [--artifact F|-] [--max-LIMIT N]...
                [--accept-profile chained-only] [--build-info] [--json]
                [--scope-extension X --scope-field F --scope-value V [--required-signer S]]
-               [--verify-export-inventory]
+               [--expected-terminal-id ID --expected-terminal-hash HASH]
+               [--verify-export-inventory] [--include-unchecked-inputs] [--require-checked-content]
       verify a bundle (CPL 5.4) and print the CPL 4.6 report; LIMIT is one of
       bundle-bytes, records, record-bytes, input-refs, nesting-depth (CPL 4.4);
       --accept-profile chained-only accepts unsigned records that declare it (CPL 3.14)
-      --verify-export-inventory requires the signed export's ancestor inventory to match
+      --require-checked-content requires --artifact and rejects any external input references
   --version (or version) [--build]
       print the SDK version and the CPL version, and with --build the source commit
 
@@ -108,6 +109,8 @@ const VALUE_OPTIONS: &[(&str, &[&str])] = &[
             "--scope-field",
             "--scope-value",
             "--required-signer",
+            "--expected-terminal-id",
+            "--expected-terminal-hash",
         ],
     ),
 ];
@@ -122,7 +125,13 @@ const FLAG_OPTIONS: &[(&str, &[&str])] = &[
     ("bundle", &[]),
     (
         "verify-chain",
-        &["--json", "--build-info", "--verify-export-inventory"],
+        &[
+            "--json",
+            "--build-info",
+            "--verify-export-inventory",
+            "--include-unchecked-inputs",
+            "--require-checked-content",
+        ],
     ),
 ];
 
@@ -1227,20 +1236,34 @@ fn cmd_verify_chain(
         opt(options, "--required-signer"),
     );
     let inventory_requested = flags.iter().any(|flag| flag == "--verify-export-inventory");
-    if inventory_requested {
-        if scope_options != (None, None, None, None) {
-            return Err(CliError(
-                "--verify-export-inventory cannot be combined with scope options".into(),
-            ));
-        }
-        if opt(options, "--accept-profile").is_some() {
-            return Err(CliError(
-                "--verify-export-inventory cannot be combined with --accept-profile".into(),
-            ));
-        }
+    let terminal =
+        match (
+            opt(options, "--expected-terminal-id"),
+            opt(options, "--expected-terminal-hash"),
+        ) {
+            (None, None) => None,
+            (Some(id), Some(hash)) if is_record_id(id) && is_sha256_hash(hash) => Some((id, hash)),
+            (Some(_), Some(_)) => {
+                return Err(CliError(
+                    "expected terminal requires a record ID and SHA-256 record hash".into(),
+                ))
+            }
+            _ => return Err(CliError(
+                "expected terminal requires --expected-terminal-id and --expected-terminal-hash"
+                    .into(),
+            )),
+        };
+    let export_requested = inventory_requested || terminal.is_some();
+    if export_requested && opt(options, "--accept-profile").is_some() {
+        return Err(CliError(
+            "export policy cannot be combined with --accept-profile".into(),
+        ));
     }
     let scope = match scope_options {
         (None, None, None, None) => None,
+        (None, None, None, Some(signer)) => Some(
+            BundleScopePolicy::signer_only(signer).map_err(|message| CliError(message.into()))?,
+        ),
         (Some(extension), Some(field), Some(value), signer) => Some(
             BundleScopePolicy::new(extension, field, value, signer)
                 .map_err(|message| CliError(message.into()))?,
@@ -1251,6 +1274,11 @@ fn cmd_verify_chain(
             ))
         }
     };
+    let strict = flags.iter().any(|flag| flag == "--require-checked-content");
+    let coverage = strict
+        || flags
+            .iter()
+            .any(|flag| flag == "--include-unchecked-inputs");
     if flags.iter().any(|f| f == "--build-info") {
         out_line(stderr, &format!("hornet-cpl: {}", build_line()));
     }
@@ -1269,36 +1297,34 @@ fn cmd_verify_chain(
     let artifact_bytes = artifact_arg.map(|p| read_file(p, stdin)).transpose()?;
     let trust = Trust::KeyFile(&keys_bytes);
     let artifact = artifact_bytes.as_deref();
-    let (report, valid, policy_result) = if let Some(policy) = &scope {
-        let scoped =
-            verify_scoped_bundle(&bundle_bytes, trust, artifact, &limits, &accepted, policy);
-        (
-            scoped.chain,
-            scoped.valid,
-            Some((
-                "scopePolicy",
-                scoped
-                    .scope_policy
-                    .map_or(Value::Null, |outcome| outcome.to_value()),
-            )),
-        )
-    } else if inventory_requested {
-        let checked = verify_export_inventory(&bundle_bytes, trust, artifact, &limits);
-        (
-            checked.chain,
-            checked.valid,
-            Some((
-                "inventory",
-                checked
-                    .inventory
-                    .map_or(Value::Null, |outcome| outcome.to_value()),
-            )),
-        )
+    let checked = verify_export_policy(
+        &bundle_bytes,
+        trust,
+        artifact,
+        &limits,
+        &accepted,
+        &ExportPolicy {
+            inventory: inventory_requested,
+            terminal,
+            scope: scope.as_ref(),
+            coverage,
+        },
+    );
+    let report = checked.chain;
+    let coverage_error = if strict && checked.valid && !report.artifact_checked {
+        Some("unchecked_artifact")
+    } else if strict
+        && checked.valid
+        && checked
+            .unchecked_inputs
+            .as_ref()
+            .is_some_and(|inputs| !inputs.is_empty())
+    {
+        Some("unchecked_inputs")
     } else {
-        let report = verify_bundle_with(&bundle_bytes, trust, artifact, &limits, &accepted);
-        let valid = report.valid;
-        (report, valid, None)
+        None
     };
+    let valid = checked.valid && coverage_error.is_none();
     let mut value = report.to_value();
     if !huge.is_empty() {
         if let Value::Object(map) = &mut value {
@@ -1310,8 +1336,7 @@ fn cmd_verify_chain(
         }
     }
     let as_json = flags.iter().any(|flag| flag == "--json");
-    let policy_name = policy_result.as_ref().map(|(name, _)| *name);
-    if let Some((name, policy_value)) = policy_result {
+    let mut fields = if scope.is_some() || export_requested {
         if !as_json {
             if let Value::Object(chain) = &mut value {
                 chain.insert(
@@ -1321,40 +1346,81 @@ fn cmd_verify_chain(
             }
         }
         let mut outcome = Map::new();
-        outcome.insert("valid", Value::Bool(valid));
         outcome.insert("chain", value);
-        outcome.insert(name, policy_value);
+        let mut fields = vec!["valid", "chain"];
+        if export_requested {
+            outcome.insert(
+                "inventory",
+                checked
+                    .inventory
+                    .map_or(Value::Null, |result| result.to_value()),
+            );
+            fields.push("inventory");
+        }
+        if scope.is_some() {
+            outcome.insert(
+                "scopePolicy",
+                checked
+                    .scope
+                    .map_or(Value::Null, |result| result.to_value()),
+            );
+            fields.push("scopePolicy");
+        }
         value = Value::Object(outcome);
+        fields
+    } else {
+        CHAIN_SUMMARY.to_vec()
+    };
+    let Value::Object(map) = &mut value else {
+        unreachable!()
+    };
+    map.insert("valid", Value::Bool(valid));
+    if coverage {
+        let inputs = checked.unchecked_inputs.map_or(Value::Null, |inputs| {
+            Value::Array(
+                inputs
+                    .into_iter()
+                    .map(|input| {
+                        let mut entry = Map::new();
+                        entry.insert("record_id", Value::String(input.record_id));
+                        entry.insert(
+                            "input_index",
+                            Value::Int(i64::try_from(input.input_index).unwrap()),
+                        );
+                        entry.insert("ref_type", Value::String(input.ref_type));
+                        entry.insert("ref_id", Value::String(input.ref_id));
+                        Value::Object(entry)
+                    })
+                    .collect(),
+            )
+        });
+        map.insert("unchecked_inputs", inputs);
+        fields.push("unchecked_inputs");
+    }
+    if let Some(code) = coverage_error {
+        if !fields.contains(&"error_code") {
+            fields.push("error_code");
+        }
+        map.insert("error_code", Value::from(code));
+        map.insert("coverage_error", Value::from(code));
+        fields.push("coverage_error");
     }
     if as_json {
         let bytes = pel::canonicalize(&value)
             .map_err(|e| CliError(format!("internal error: {}", e.code.as_str())))?;
         let _ = stdout.write_all(&bytes);
         let _ = stdout.write_all(b"\n");
-        let _ = stdout.flush();
-    } else if let Some(policy_name) = policy_name {
-        let map = value.as_object().unwrap();
-        for member in ["valid", "chain", policy_name] {
-            out_line(
-                stdout,
-                &format!("{member}: {}", jcs(map.get(member).unwrap())),
-            );
-        }
-        let _ = stdout.flush();
     } else {
-        let map = value.as_object().cloned().unwrap_or_default();
-        for member in CHAIN_SUMMARY {
+        for member in fields {
             let display = if member == "records" {
-                map.get("records")
-                    .and_then(Value::as_array)
-                    .map_or("0".to_owned(), |r| r.len().to_string())
+                report.records.len().to_string()
             } else {
                 jcs(map.get(member).unwrap_or(&Value::Null))
             };
             out_line(stdout, &format!("{member}: {display}"));
         }
-        let _ = stdout.flush();
     }
+    let _ = stdout.flush();
     if valid {
         return Ok(0);
     }

@@ -1,3 +1,4 @@
+import { RECORD_ID_PATTERN } from './types';
 /**
  * The `hornet-cpl` command-line interface (CPL/PEL v0.2).
  *
@@ -67,11 +68,13 @@ export const HELP =
   '      collect a record and its ancestry from DIR into a new CPL 5.1 bundle file\n' +
   '  verify-chain --bundle F|- --keys F|- [--artifact F|-] [--max-LIMIT N]...\n' +
   '               [--accept-profile chained-only] [--build-info] [--json]\n' +
-  '               [--verify-export-inventory]\n' +
   '               [--scope-extension X --scope-field F --scope-value V [--required-signer S]]\n' +
+  '               [--expected-terminal-id ID --expected-terminal-hash HASH]\n' +
+  '               [--verify-export-inventory] [--include-unchecked-inputs] [--require-checked-content]\n' +
   '      verify a bundle (CPL 5.4) and print the CPL 4.6 report; LIMIT is one of\n' +
   '      bundle-bytes, records, record-bytes, input-refs, nesting-depth (CPL 4.4);\n' +
   '      --accept-profile chained-only accepts unsigned records that declare it (CPL 3.14)\n' +
+  '      --require-checked-content requires --artifact and rejects any external input references\n' +
   '  --version (or version) [--build]\n' +
   '      print the SDK version and the CPL version, and with --build the source commit\n' +
   '\n' +
@@ -137,6 +140,8 @@ const VALUE_OPTIONS: Record<Command, readonly string[]> = {
     '--scope-field',
     '--scope-value',
     '--required-signer',
+    '--expected-terminal-id',
+    '--expected-terminal-hash',
   ],
 };
 const FLAG_OPTIONS: Record<Command, readonly string[]> = {
@@ -146,7 +151,13 @@ const FLAG_OPTIONS: Record<Command, readonly string[]> = {
   emit: [],
   verify: ['--require-signature', '--json'],
   bundle: [],
-  'verify-chain': ['--json', '--build-info', '--verify-export-inventory'],
+  'verify-chain': [
+    '--json',
+    '--build-info',
+    '--verify-export-inventory',
+    '--include-unchecked-inputs',
+    '--require-checked-content',
+  ],
 };
 const POSITIONALS: Record<Command, number> = {
   hash: 2,
@@ -620,18 +631,9 @@ class Runner {
     const field = v.get('--scope-field');
     const expectedValue = v.get('--scope-value');
     const signerId = v.get('--required-signer');
-    const scopeRequested = [extension, field, expectedValue, signerId].some(
-      (item) => item !== undefined,
-    );
-    const inventoryRequested = p.flags.has('--verify-export-inventory');
-    if (inventoryRequested && profileOption !== undefined) {
-      throw new Fail('--verify-export-inventory cannot be combined with --accept-profile');
-    }
-    if (inventoryRequested && scopeRequested) {
-      throw new Fail('--verify-export-inventory cannot be combined with scope options');
-    }
+    const extensionRequested = [extension, field, expectedValue].some((item) => item !== undefined);
     if (
-      scopeRequested &&
+      extensionRequested &&
       (extension === undefined || field === undefined || expectedValue === undefined)
     ) {
       throw new Fail('scope policy requires --scope-extension, --scope-field and --scope-value');
@@ -642,8 +644,40 @@ class Runner {
       expectedValue === '' ||
       signerId === ''
     ) {
-      throw new Fail('scope policy requires an extension name and non-empty string values');
+      throw new Fail(
+        signerId === '' && !extensionRequested
+          ? 'scope policy requires a non-empty signer or extension'
+          : 'scope policy requires an extension name and non-empty string values',
+      );
     }
+    const scopePolicy =
+      extensionRequested || signerId !== undefined
+        ? { extension, field, expectedValue, signerId }
+        : undefined;
+    const terminalId = v.get('--expected-terminal-id');
+    const terminalHash = v.get('--expected-terminal-hash');
+    if ((terminalId === undefined) !== (terminalHash === undefined)) {
+      throw new Fail(
+        'expected terminal requires --expected-terminal-id and --expected-terminal-hash',
+      );
+    }
+    const expectedTerminal =
+      terminalId !== undefined && terminalHash !== undefined
+        ? { id: terminalId, hash: terminalHash }
+        : undefined;
+    if (
+      expectedTerminal &&
+      (!RECORD_ID_PATTERN.test(expectedTerminal.id) ||
+        !/^sha256:[0-9a-f]{64}$/.test(expectedTerminal.hash))
+    ) {
+      throw new Fail('expected terminal requires a record ID and SHA-256 record hash');
+    }
+    const inventoryRequested = p.flags.has('--verify-export-inventory');
+    if ((inventoryRequested || expectedTerminal) && profileOption !== undefined) {
+      throw new Fail('export policy cannot be combined with --accept-profile');
+    }
+    const strict = p.flags.has('--require-checked-content');
+    const includeUncheckedInputs = strict || p.flags.has('--include-unchecked-inputs');
     if (p.flags.has('--build-info')) {
       this.io.stderr(Buffer.from(`hornet-cpl: ${buildLine()}\n`, 'utf8'));
     }
@@ -659,47 +693,64 @@ class Runner {
       artifact,
       limits: given ? limits : null,
       acceptProfiles: profileOption !== undefined ? ['chained-only'] : null,
+      includeUncheckedInputs,
     };
-    let scoped: ReturnType<typeof verifyScopedBundle> | undefined;
-    if (extension !== undefined && field !== undefined && expectedValue !== undefined) {
-      scoped = verifyScopedBundle(bundle, keys, {
-        ...options,
-        scopePolicy: { extension, field, expectedValue, signerId },
-      });
+    const inventoried =
+      inventoryRequested || expectedTerminal
+        ? verifyExportInventory(bundle, keys, {
+            ...options,
+            scopePolicy,
+            expectedTerminal,
+            requireInventory: inventoryRequested,
+          })
+        : undefined;
+    const scoped =
+      !inventoried && scopePolicy
+        ? verifyScopedBundle(bundle, keys, { ...options, scopePolicy })
+        : undefined;
+    const chain = inventoried?.chain ?? scoped?.chain ?? verifyBundle(bundle, keys, options);
+    const report = chain.toDict();
+    const outcome: Json =
+      inventoried || scoped
+        ? { valid: (inventoried ?? scoped)?.valid, chain: report }
+        : { ...report };
+    if (inventoried) outcome.inventory = inventoried.inventory;
+    if (scopePolicy) outcome.scopePolicy = chain.scopePolicy;
+    if (includeUncheckedInputs) {
+      outcome.unchecked_inputs =
+        chain.uncheckedInputs?.map((input) => ({
+          record_id: input.recordId,
+          input_index: input.inputIndex,
+          ref_type: input.refType,
+          ref_id: input.refId,
+        })) ?? null;
     }
-    const inventoried = inventoryRequested
-      ? verifyExportInventory(bundle, keys, options)
-      : undefined;
-    const report = (
-      scoped?.chain ??
-      inventoried?.chain ??
-      verifyBundle(bundle, keys, options)
-    ).toDict() as unknown as Json;
-    const evaluated = inventoried ?? scoped;
+    if (strict && outcome.valid && (!chain.artifactChecked || chain.uncheckedInputs?.length)) {
+      outcome.valid = false;
+      outcome.coverage_error = chain.artifactChecked ? 'unchecked_inputs' : 'unchecked_artifact';
+      outcome.error_code = outcome.coverage_error;
+    }
     if (p.flags.has('--json')) {
-      const output = scoped
-        ? { valid: scoped.valid, chain: report, scopePolicy: scoped.scopePolicy }
-        : inventoried
-          ? { valid: inventoried.valid, chain: report, inventory: inventoried.inventory }
-          : report;
-      this.out(Buffer.concat([pel.canonicalize(output), Buffer.from('\n')]));
+      this.out(Buffer.concat([pel.canonicalize(outcome), Buffer.from('\n')]));
     } else {
-      const summary: Json = { ...report, records: (report.records as unknown[]).length };
-      if (inventoried) {
-        this.out(
-          `valid: ${jcs(inventoried.valid)}\nchain: ${jcs(summary)}\ninventory: ${jcs(inventoried.inventory)}\n`,
-        );
-      } else if (scoped) {
-        this.out(
-          `valid: ${jcs(scoped.valid)}\nchain: ${jcs(summary)}\nscopePolicy: ${jcs(scoped.scopePolicy)}\n`,
-        );
-      } else {
-        this.out(CHAIN_SUMMARY.map((member) => `${member}: ${jcs(summary[member])}\n`).join(''));
-      }
+      const summary = { ...report, records: chain.records.length };
+      const display: Json =
+        inventoried || scoped
+          ? { ...outcome, chain: summary }
+          : {
+              ...outcome,
+              records: chain.records.length,
+            };
+      const fields =
+        inventoried || scoped
+          ? Object.keys(display)
+          : [
+              ...CHAIN_SUMMARY,
+              ...['unchecked_inputs', 'coverage_error'].filter((key) => key in display),
+            ];
+      this.out(fields.map((member) => `${member}: ${jcs(display[member])}\n`).join(''));
     }
-    if (evaluated?.valid ?? report.valid === true) {
-      return 0;
-    }
+    if (outcome.valid === true) return 0;
     if (report.error_code === 'invalid_key_file') {
       throw new Fail(`invalid key file ${v.get('--keys')}`);
     }

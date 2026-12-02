@@ -523,9 +523,9 @@ export interface UncheckedInput {
 
 /** Application policy for a string field in a signed extension on every record. */
 export interface BundleScopePolicy {
-  readonly extension: string;
-  readonly field: string;
-  readonly expectedValue: string;
+  readonly extension?: string;
+  readonly field?: string;
+  readonly expectedValue?: string;
   /** When supplied, every record must be signed by this signer ID. */
   readonly signerId?: string;
 }
@@ -561,7 +561,7 @@ export class ChainReport {
   readonly uncheckedInputs: readonly UncheckedInput[] | null;
   /**
    * The separate scope result, or null when policy was omitted or CPL
-   * verification failed. Use verifyScopedBundle for a combined verdict.
+   * verification failed. Use verifyScopedBundle for separate chain and policy verdicts.
    */
   readonly scopePolicy: Readonly<BundleScopeResult> | null;
 
@@ -639,7 +639,7 @@ export interface VerifyBundleOptions {
    * referenced bytes, including when artifact binding succeeds.
    */
   includeUncheckedInputs?: boolean;
-  /** Report an expected scope in each record's signed extension separately. */
+  /** Require the expected scope in each signed record. */
   scopePolicy?: BundleScopePolicy;
 }
 
@@ -661,6 +661,15 @@ function parseScopePolicy(input: unknown): BundleScopePolicy | null {
   const field = own(input, 'field');
   const expectedValue = own(input, 'expectedValue');
   const signerId = own(input, 'signerId');
+  if (
+    extension === undefined &&
+    field === undefined &&
+    expectedValue === undefined &&
+    typeof signerId === 'string' &&
+    signerId !== ''
+  ) {
+    return { signerId };
+  }
   if (
     typeof extension !== 'string' ||
     !EXT_PATTERN.test(extension) ||
@@ -689,14 +698,16 @@ function evaluateScopePolicy(
         errorPath: `/records/${i}/integrity/signature`,
       };
     }
-    const extensions = own(records[i], 'extensions');
-    const extension = isPlainObject(extensions) ? own(extensions, policy.extension) : undefined;
-    if (!isPlainObject(extension) || own(extension, policy.field) !== policy.expectedValue) {
-      return {
-        valid: false,
-        errorCode: 'extension_mismatch',
-        errorPath: pointer(['records', i, 'extensions', policy.extension, policy.field]),
-      };
+    if (policy.extension !== undefined && policy.field !== undefined) {
+      const extensions = own(records[i], 'extensions');
+      const extension = isPlainObject(extensions) ? own(extensions, policy.extension) : undefined;
+      if (!isPlainObject(extension) || own(extension, policy.field) !== policy.expectedValue) {
+        return {
+          valid: false,
+          errorCode: 'extension_mismatch',
+          errorPath: pointer(['records', i, 'extensions', policy.extension, policy.field]),
+        };
+      }
     }
     const signature = (records[i].integrity as JsonObject).signature as JsonObject;
     if (policy.signerId !== undefined && signature.signer_id !== policy.signerId) {
@@ -1050,6 +1061,27 @@ export function verifyBundle(
   trust: unknown,
   options: VerifyBundleOptions = {},
 ): ChainReport {
+  const report = verifyBundleChain(bundle, trust, options);
+  const scope = report.scopePolicy;
+  if (scope === null || scope.valid) return report;
+  return new ChainReport(
+    false,
+    scope.errorCode,
+    scope.errorPath,
+    report.records,
+    report.retroactiveRecords,
+    report.artifactChecked,
+    report.limits,
+    report.uncheckedInputs,
+    scope,
+  );
+}
+
+function verifyBundleChain(
+  bundle: unknown,
+  trust: unknown,
+  options: VerifyBundleOptions,
+): ChainReport {
   // A non-bytes artifact and malformed limits are caller errors and throw
   // (as in Python, CPL 4.4); everything below fails closed into a report.
   const artifact = options?.artifact;
@@ -1126,7 +1158,7 @@ export function verifyScopedBundle(
   readonly chain: ChainReport;
   readonly scopePolicy: BundleScopeResult | null;
 } {
-  const chain = verifyBundle(bundle, trust, options);
+  const chain = verifyBundleChain(bundle, trust, options);
   return Object.freeze({
     valid: chain.valid && chain.scopePolicy?.valid === true,
     chain,

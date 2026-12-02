@@ -128,6 +128,9 @@ describe('scoped verification', () => {
     expect(Object.isFrozen(accepted.scopePolicy)).toBe(true);
 
     const mixed = bundle([root, scopedRecord(13, { tenant: 'tenant-b' }, [root])]);
+    const direct = verifyBundle(mixed, KEY_FILE, { scopePolicy: policy });
+    expect(direct.valid).toBe(false);
+    expect(direct.toDict().error_code).toBe('extension_mismatch');
     const rejected = verifyScopedBundle(mixed, KEY_FILE, { scopePolicy: policy });
     expect(rejected.valid).toBe(false);
     expect(rejected.chain.valid).toBe(true);

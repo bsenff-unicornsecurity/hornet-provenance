@@ -48,6 +48,7 @@ export const REGISTERED_EXTENSIONS: ReadonlySet<string> = new Set([
   'x-hcpl-relations',
   'x-hcpl-iteration',
   'x-hcpl-profile',
+  'x-hcpl-release-source',
 ]);
 
 /** One JSON Pointer token: a member name or an array index. */
@@ -1049,6 +1050,24 @@ class Checker {
     }
   }
 
+  releaseSource(value: JsonObject, path: PathToken[]): void {
+    const fields = ['commit', 'tree', 'manifest_sha256'];
+    for (const field of Object.keys(value)) {
+      if (!fields.includes(field)) this.add('unknown_field', [...path, field]);
+    }
+    for (const field of fields) {
+      if (!has(value, field)) {
+        this.add('missing_field', [...path, field]);
+      } else {
+        const member = value[field];
+        const pattern = field === 'manifest_sha256' ? HASH : /^[0-9a-f]{40}$/;
+        if (typeof member !== 'string' || !pattern.test(member)) {
+          this.add('invalid_field', [...path, field]);
+        }
+      }
+    }
+  }
+
   extensions(ext: unknown, rec: JsonObject): void {
     const refs = rec.input_refs;
     const p: PathToken[] = ['extensions'];
@@ -1073,8 +1092,10 @@ class Checker {
         this.relations(value, q, refs);
       } else if (name === 'x-hcpl-iteration') {
         this.iteration(value, q);
-      } else {
+      } else if (name === 'x-hcpl-profile') {
         this.profile(value, q, rec.integrity);
+      } else {
+        this.releaseSource(value, q);
       }
     }
   }

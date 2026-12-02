@@ -4,6 +4,7 @@ import {
   generateKeypair,
   keyIdFor,
   pel,
+  prepareSigningEnvelope,
   prepareSigningRequest,
   signingInput,
 } from '../src/core';
@@ -74,4 +75,48 @@ it('rejects non-PEL input, changed hashes and requests for other signer identiti
       identity,
     ),
   ).toThrow('invalid_signing_input');
+});
+
+it('uses the service clock and accepts any configured key version for the signer', () => {
+  const alternate = generateKeypair();
+  const keyId = keyIdFor(alternate.publicKey);
+  const bytes = signingInput(record.withSignature({ ...metadata, key_id: keyId }).toDict());
+  const identities = [identity, { ...identity, publicKey: alternate.publicKey }];
+  const now = Date.parse(signedAt);
+  expect(prepareSigningRequest(bytes, identities, { now, maxSkew: 0 })).toMatchObject({
+    keyId,
+    inputRefs: [],
+  });
+  for (const offset of [-1001, 1001]) {
+    expect(() =>
+      prepareSigningRequest(bytes, identities, { now: now + offset, maxSkew: 1000 }),
+    ).toThrow('signed_at_outside_skew');
+  }
+});
+
+it('enforces version 1 before decoding signing bytes', () => {
+  const signing_input = signingInput(record.withSignature(metadata).toDict()).toString('base64url');
+  const policy = { now: Date.parse(signedAt), maxSkew: 0 };
+  expect(
+    prepareSigningEnvelope(
+      Buffer.from(JSON.stringify({ version: 1, signing_input })),
+      identity,
+      policy,
+    ).keyId,
+  ).toBe(metadata.key_id);
+  expect(() =>
+    prepareSigningEnvelope(
+      Buffer.from(JSON.stringify({ version: 2, signing_input })),
+      identity,
+      policy,
+    ),
+  ).toThrow('unsupported_signing_request_version');
+});
+
+it('fails closed when a JavaScript client omits the envelope clock policy', () => {
+  const signing_input = signingInput(record.withSignature(metadata).toDict()).toString('base64url');
+  const envelope = Buffer.from(JSON.stringify({ version: 1, signing_input }));
+  expect(() => Reflect.apply(prepareSigningEnvelope, undefined, [envelope, identity])).toThrow(
+    'signing envelope requires a clock policy',
+  );
 });

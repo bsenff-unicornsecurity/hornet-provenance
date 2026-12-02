@@ -290,7 +290,8 @@ absent or whose `record_hash` or parents differ from the first.
 `hornet-cpl version --build` prints the version line and then
 `build: <implementation> <commit>`, where the implementation is `python`, `typescript` or
 `rust` and the commit is the 40-hex source commit, or `unknown`. The Python SDK reads the
-commit of the checkout it runs from (an installed package reports `unknown`); the
+commit embedded in a candidate wheel, or the commit of the checkout it runs from. An
+unstamped installation reports `unknown`. The
 TypeScript SDK records it when `npm run build` runs and the Rust SDK when `cargo build`
 compiles it, so a `dist/` or `target/` built before the last commit reports the older
 commit. `hornet-cpl verify-chain ... --build-info` writes
@@ -298,3 +299,25 @@ commit. `hornet-cpl verify-chain ... --build-info` writes
 cross-language check shows which builds produced each report. The SDK function is
 `build_info()` / `buildInfo()` / `build_info()`, returning `implementation`,
 `sdk_version`, `cpl_version` and `commit` (null when unknown).
+
+
+## Export acceptance policy
+
+Use `verify-chain` with `--scope-extension`, `--scope-field`, `--scope-value`,
+`--required-signer`, `--verify-export-inventory`, `--expected-terminal-id`,
+and `--expected-terminal-hash` to verify an export in one invocation. Pin the
+expected terminal ID and record hash from the accepted case revision.
+`--required-signer` can also be used by itself. The top-level `valid` says
+whether all requested checks passed. The `chain` result describes the
+underlying CPL verification.
+
+With `--include-unchecked-inputs`, the report lists every external input
+whose bytes were not compared. `--require-checked-content` also requires an
+artifact and fails when the verifier reports any unchecked input. The CLI
+compares the terminal artifact and validates record references. It has no
+external-input byte resolver.
+
+
+The combined policy output retains the existing `scopePolicy` and inventory
+member names. The nested `chain` uses CPL's snake_case fields. A strict coverage
+failure also sets the top-level `error_code` alongside `coverage_error`.

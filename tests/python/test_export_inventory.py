@@ -138,10 +138,21 @@ def test_cli_keeps_normative_report_and_emits_inventory_only_when_requested(
     assert main(args) == 0
     assert json.loads(capsysbinary.readouterr().out)["valid"] is True
 
-    for options, message in (
-        (["--required-signer", "example-publisher"], b"scope options"),
-        (["--accept-profile", "chained-only"], b"--accept-profile"),
-    ):
-        assert main(args + options) == 2
-        returned = capsysbinary.readouterr()
-        assert not returned.out and message in returned.err
+    terminal = json.loads(bundle_path.read_bytes())["records"][-1]
+    terminal_args = [
+        "--required-signer",
+        "example-publisher",
+        "--expected-terminal-id",
+        terminal["record_id"],
+        "--expected-terminal-hash",
+        terminal["integrity"]["record_hash"],
+    ]
+    assert main(args + terminal_args) == 0
+    assert json.loads(capsysbinary.readouterr().out)["scopePolicy"]["valid"] is True
+    assert main(args + terminal_args[:-1] + ["sha256:" + "0" * 64]) == 1
+    assert (
+        json.loads(capsysbinary.readouterr().out)["inventory"]["errorCode"] == "terminal_mismatch"
+    )
+    assert main(args + ["--accept-profile", "chained-only"]) == 2
+    returned = capsysbinary.readouterr()
+    assert not returned.out and b"--accept-profile" in returned.err

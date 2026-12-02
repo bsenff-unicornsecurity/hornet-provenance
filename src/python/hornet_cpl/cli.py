@@ -48,6 +48,7 @@ import sys
 import uuid
 from collections import OrderedDict
 from collections.abc import Mapping, Sequence
+from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import Any
 
@@ -73,6 +74,7 @@ from .pel import (
 from .signing import PELError, _is_valid_timestamp
 from .trust import load_key_file
 from .types import CPL_VERSION
+from .validator import _RECORD_ID_RE, _is_hash
 from .validator import parse_strict, validate_record_bytes
 
 HELP: str = (
@@ -94,10 +96,12 @@ HELP: str = (
     "  verify-chain --bundle F|- --keys F|- [--artifact F|-] [--max-LIMIT N]...\n"
     "               [--accept-profile chained-only] [--build-info] [--json]\n"
     "               [--scope-extension X --scope-field F --scope-value V [--required-signer S]]\n"
-    "               [--verify-export-inventory]\n"
+    "               [--expected-terminal-id ID --expected-terminal-hash HASH]\n"
+    "               [--verify-export-inventory] [--include-unchecked-inputs] [--require-checked-content]\n"
     "      verify a bundle (CPL 5.4) and print the CPL 4.6 report; LIMIT is one of\n"
     "      bundle-bytes, records, record-bytes, input-refs, nesting-depth (CPL 4.4);\n"
     "      --accept-profile chained-only accepts unsigned records that declare it (CPL 3.14)\n"
+    "      --require-checked-content requires --artifact and rejects any external input references\n"
     "  --version (or version) [--build]\n"
     "      print the SDK version and the CPL version, and with --build the source commit\n"
     "\n"
@@ -137,6 +141,8 @@ _VALUE_OPTIONS: Mapping[str, tuple[str, ...]] = {
         "--scope-field",
         "--scope-value",
         "--required-signer",
+        "--expected-terminal-id",
+        "--expected-terminal-hash",
     ),
 }
 
@@ -148,7 +154,13 @@ _FLAG_OPTIONS: Mapping[str, tuple[str, ...]] = {
     "emit": (),
     "verify": ("--require-signature", "--json"),
     "bundle": (),
-    "verify-chain": ("--json", "--build-info", "--verify-export-inventory"),
+    "verify-chain": (
+        "--json",
+        "--build-info",
+        "--verify-export-inventory",
+        "--include-unchecked-inputs",
+        "--require-checked-content",
+    ),
 }
 
 # Number of positional arguments each command takes.
@@ -741,29 +753,35 @@ def _cmd_verify_chain(options: dict[str, str], flags: set[str]) -> int:
         accept = ["chained-only"]
     scope = None
     scope_options = ("--scope-extension", "--scope-field", "--scope-value")
-    scope_requested = "--required-signer" in options or any(
-        option in options for option in scope_options
-    )
-    inventory_requested = "--verify-export-inventory" in flags
-    if inventory_requested:
-        if accept is not None:
-            raise CliError("--verify-export-inventory cannot be combined with --accept-profile")
-        if scope_requested:
-            raise CliError("--verify-export-inventory cannot be combined with scope options")
-    if scope_requested:
-        if not all(option in options for option in scope_options):
-            raise CliError(
-                "scope policy requires --scope-extension, --scope-field and --scope-value"
-            )
+    extension_requested = any(option in options for option in scope_options)
+    if extension_requested and not all(option in options for option in scope_options):
+        raise CliError("scope policy requires --scope-extension, --scope-field and --scope-value")
+    if extension_requested or "--required-signer" in options:
         try:
             scope = BundleScopePolicy(
-                options["--scope-extension"],
-                options["--scope-field"],
-                options["--scope-value"],
-                options.get("--required-signer"),
+                extension=options.get("--scope-extension"),
+                field=options.get("--scope-field"),
+                expected_value=options.get("--scope-value"),
+                signer_id=options.get("--required-signer"),
             )
         except ValueError as exc:
             raise CliError(str(exc)) from None
+    terminal_id = options.get("--expected-terminal-id")
+    terminal_hash = options.get("--expected-terminal-hash")
+    if (terminal_id is None) != (terminal_hash is None):
+        raise CliError(
+            "expected terminal requires --expected-terminal-id and --expected-terminal-hash"
+        )
+    if terminal_id is not None and (
+        _RECORD_ID_RE.fullmatch(terminal_id) is None or not _is_hash(terminal_hash)
+    ):
+        raise CliError("expected terminal requires a record ID and SHA-256 record hash")
+    inventory_requested = "--verify-export-inventory" in flags
+    export_requested = inventory_requested or terminal_id is not None
+    if export_requested and accept is not None:
+        raise CliError("export policy cannot be combined with --accept-profile")
+    strict = "--require-checked-content" in flags
+    coverage = strict or "--include-unchecked-inputs" in flags
     if "--build-info" in flags:
         _stderr(f"hornet-cpl: {_build_line()}\n".encode("utf-8"))
     keys_arg = options["--keys"]
@@ -774,30 +792,73 @@ def _cmd_verify_chain(options: dict[str, str], flags: set[str]) -> int:
     bundle_bytes = _read_file(options["--bundle"])
     keys_bytes = _read_file(keys_arg)
     artifact_bytes = _read_file(artifact_arg) if artifact_arg is not None else None
-    members: tuple[str, ...]
-    if inventory_requested:
-        inventory = verify_export_inventory(
-            bundle_bytes, keys_bytes, artifact=artifact_bytes, limits=limits or None
+    if export_requested:
+        checked = verify_export_inventory(
+            bundle_bytes,
+            keys_bytes,
+            artifact=artifact_bytes,
+            limits=limits or None,
+            scope_policy=scope,
+            include_unchecked_inputs=coverage,
+            expected_terminal=(
+                (terminal_id, terminal_hash)
+                if terminal_id is not None and terminal_hash is not None
+                else None
+            ),
+            require_inventory=inventory_requested,
         )
-        outcome = inventory.to_dict()
-        report = outcome["chain"]
-        summary = dict(outcome, chain=dict(report, records=len(report["records"])))
-        members = ("valid", "chain", "inventory")
-    elif scope is None:
-        report = verify_bundle(
-            bundle_bytes, keys_bytes, artifact_bytes, limits or None, accept
-        ).to_dict()
-        outcome = report
-        summary = dict(report, records=len(report["records"]))
-        members = _CHAIN_SUMMARY
+        chain = checked.chain
+        outcome = checked.to_dict()
+        if scope is not None:
+            outcome["scopePolicy"] = chain.scope_policy.to_dict() if chain.scope_policy else None
+    elif scope is not None:
+        checked_scope = verify_scoped_bundle(
+            bundle_bytes,
+            keys_bytes,
+            artifact_bytes,
+            limits or None,
+            accept,
+            scope_policy=scope,
+            include_unchecked_inputs=coverage,
+        )
+        chain = checked_scope.chain
+        outcome = checked_scope.to_dict()
     else:
-        scoped = verify_scoped_bundle(
-            bundle_bytes, keys_bytes, artifact_bytes, limits or None, accept, scope_policy=scope
+        chain = verify_bundle(
+            bundle_bytes,
+            keys_bytes,
+            artifact_bytes,
+            limits or None,
+            accept,
+            include_unchecked_inputs=coverage,
         )
-        outcome = scoped.to_dict()
-        report = outcome["chain"]
-        summary = dict(outcome, chain=dict(report, records=len(report["records"])))
-        members = ("valid", "chain", "scopePolicy")
+        outcome = chain.to_dict()
+    report = chain.to_dict()
+    if coverage:
+        outcome["unchecked_inputs"] = (
+            [asdict(item) for item in chain.unchecked_inputs]
+            if chain.unchecked_inputs is not None
+            else None
+        )
+    if strict and outcome["valid"] and (not chain.artifact_checked or chain.unchecked_inputs):
+        outcome["valid"] = False
+        outcome["coverage_error"] = (
+            "unchecked_artifact" if not chain.artifact_checked else "unchecked_inputs"
+        )
+        outcome["error_code"] = outcome["coverage_error"]
+    members = (
+        tuple(outcome)
+        if "chain" in outcome
+        else (
+            *_CHAIN_SUMMARY,
+            *(key for key in ("unchecked_inputs", "coverage_error") if key in outcome),
+        )
+    )
+    summary = dict(outcome)
+    if "chain" in outcome:
+        summary["chain"] = dict(report, records=len(chain.records))
+    else:
+        summary["records"] = len(chain.records)
     if "--json" in flags:
         _stdout(canonicalize(outcome) + b"\n")
     else:

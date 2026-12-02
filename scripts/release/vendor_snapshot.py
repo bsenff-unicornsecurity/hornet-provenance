@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import io
 import json
@@ -45,9 +46,12 @@ SOURCE_PATHS = (
     "examples/otel",
     "examples/verification-worker",
     "media-kit/logo.png",
+    "media-kit/VENDOR-LOGO.md",
     "schemas",
     "scripts/release/vendor_snapshot.py",
     "scripts/release/VENDOR.md",
+    "scripts/release/build_candidate.py",
+    "scripts/release/candidate_sbom.py",
     "scripts/review_bundle_disclosure.py",
     "src/python",
     "src/rust",
@@ -225,6 +229,8 @@ def _npm_package(files: dict[str, SourceFile], commit: str, work: Path) -> tuple
         }
         if not required <= set(tar.getnames()):
             raise ValueError("npm tarball is missing licenses or the built core entry point")
+        if not tar.getmember("package/bin/hornet-cpl.js").mode & stat.S_IXUSR:
+            raise ValueError("npm tarball CLI is missing its executable bit; build on pinned Linux")
         manifest = tar.extractfile("package/package.json")
         build_info = tar.extractfile("package/dist/build-info.json")
         assert manifest is not None and build_info is not None
@@ -267,6 +273,7 @@ def _notes(commit: str, archive: Path, manifest: bytes, tarball: tuple[str, byte
     if tarball is not None:
         name, data = tarball
         text += f"- npm package: {name} {digest(data)}\n"
+        text += f"- npm uncompressed tar: {digest(gzip.decompress(data))}\n"
         text += f"- Build tools: Node {NODE}, npm {NPM}\n"
     return text
 

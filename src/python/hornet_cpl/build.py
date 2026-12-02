@@ -13,6 +13,7 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+from pathlib import Path
 from typing import Any
 
 __all__ = ["IMPLEMENTATION", "build_info"]
@@ -57,11 +58,19 @@ def _source_commit() -> str | None:
     return commit if commit is not None and _COMMIT_RE.fullmatch(commit) else None
 
 
+def _packaged_commit() -> str | None:
+    try:
+        commit = Path(__file__).with_name("_build_commit.txt").read_text("ascii").strip()
+    except (OSError, UnicodeError):
+        return None
+    return commit if _COMMIT_RE.fullmatch(commit) else None
+
+
 def build_info() -> dict[str, Any]:
     """Return ``{implementation, sdk_version, cpl_version, commit}``.
 
     ``commit`` is the 40-hex commit the SDK runs from, or ``None`` when it
-    cannot be determined (an installed package).
+    cannot be determined (an unstamped build).
     """
     from . import __version__
     from .types import CPL_VERSION
@@ -70,5 +79,5 @@ def build_info() -> dict[str, Any]:
         "implementation": IMPLEMENTATION,
         "sdk_version": __version__,
         "cpl_version": CPL_VERSION,
-        "commit": _source_commit(),
+        "commit": _packaged_commit() or _source_commit(),
     }

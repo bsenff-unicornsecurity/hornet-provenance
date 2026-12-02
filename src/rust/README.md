@@ -283,3 +283,10 @@ API differences that follow from the language:
   `KeyLookup` or `KeyResolver`).
 - `EmitRequest` takes vocabulary values as strings, which covers both the enum
   members and extension values that Python accepts.
+
+## SDK stability in 1.0
+
+The documented public SDK and CLI follow semantic versioning. The 1.x
+verifiers continue to accept existing CPL wire 0.2 bundles and the frozen
+signed fixtures. Verification dispatches by the declared wire version and
+rejects unsupported versions.

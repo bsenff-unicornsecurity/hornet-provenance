@@ -427,9 +427,7 @@ pub struct BundleCoverageReport {
 /// Require a string field in a signed extension of every record.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct BundleScopePolicy<'a> {
-    extension: &'a str,
-    field: &'a str,
-    expected_value: &'a str,
+    scope: Option<(&'a str, &'a str, &'a str)>,
     signer_id: Option<&'a str>,
 }
 
@@ -449,10 +447,19 @@ impl<'a> BundleScopePolicy<'a> {
             return Err("scope policy requires an extension name and non-empty string values");
         }
         Ok(Self {
-            extension,
-            field,
-            expected_value,
+            scope: Some((extension, field, expected_value)),
             signer_id,
+        })
+    }
+
+    /// Require every record to be signed by this signer.
+    pub fn signer_only(signer_id: &'a str) -> Result<Self, &'static str> {
+        if signer_id.is_empty() {
+            return Err("scope policy requires a non-empty signer or extension");
+        }
+        Ok(Self {
+            scope: None,
+            signer_id: Some(signer_id),
         })
     }
 }
@@ -505,8 +512,46 @@ pub struct ScopedBundleReport {
     pub scope_policy: Option<BundleScopeResult>,
 }
 
+/// Optional export checks evaluated on the same verified records.
+#[derive(Default)]
+pub struct ExportPolicy<'a> {
+    /// Require the export's signed inventory.
+    pub inventory: bool,
+    /// Require the expected terminal record ID and SHA-256 record hash.
+    pub terminal: Option<(&'a str, &'a str)>,
+    /// Require the signed application scope and/or signer.
+    pub scope: Option<&'a BundleScopePolicy<'a>>,
+    /// Report external inputs whose bytes were not compared.
+    pub coverage: bool,
+}
+
+/// Combined export verdict and individual evidence.
+pub struct ExportPolicyReport {
+    /// Whether all requested checks passed.
+    pub valid: bool,
+    /// The underlying CPL result.
+    pub chain: ChainReport,
+    /// The signed-scope result.
+    pub scope: Option<BundleScopeResult>,
+    /// The inventory or terminal binding result.
+    pub inventory: Option<InventoryResult>,
+    /// External inputs whose bytes were not compared.
+    pub unchecked_inputs: Option<Vec<UncheckedInput>>,
+}
+
+#[derive(Default)]
+struct ExportChecks {
+    scope: Option<BundleScopeResult>,
+    inventory: Option<InventoryResult>,
+    unchecked_inputs: Option<Vec<UncheckedInput>>,
+}
+
 enum BundleCheck<'a> {
     Default,
+    Export {
+        policy: &'a ExportPolicy<'a>,
+        checks: &'a mut ExportChecks,
+    },
     Coverage(&'a mut Vec<UncheckedInput>),
     Inventory(&'a mut Option<InventoryResult>),
     Scope {
@@ -528,22 +573,18 @@ fn scope_result(
                 &["records", &index, "integrity", "signature"],
             );
         }
-        let scoped = record
-            .get("extensions")
-            .and_then(|extensions| extensions.get(policy.extension))
-            .and_then(|extension| extension.get(policy.field))
-            .and_then(Value::as_str);
-        if scoped != Some(policy.expected_value) {
-            return BundleScopeResult::failed(
-                "extension_mismatch",
-                &[
-                    "records",
-                    &index,
-                    "extensions",
-                    policy.extension,
-                    policy.field,
-                ],
-            );
+        if let Some((extension, field, expected)) = policy.scope {
+            let scoped = record
+                .get("extensions")
+                .and_then(|extensions| extensions.get(extension))
+                .and_then(|value| value.get(field))
+                .and_then(Value::as_str);
+            if scoped != Some(expected) {
+                return BundleScopeResult::failed(
+                    "extension_mismatch",
+                    &["records", &index, "extensions", extension, field],
+                );
+            }
         }
         let signer = record
             .get("integrity")
@@ -614,7 +655,9 @@ impl MemoryRecordStore {
     }
 
     /// Store a clone of `record` under its `record_id` (replacing the
-    /// previous record with the same id).
+    /// previous record with the same id). For an outbox, implement the
+    /// put-if-absent-or-identical rule from the model-turn example in the
+    /// backing store so conflict detection and persistence are atomic.
     pub fn put(&mut self, record: &Value) -> Result<(), StoreError> {
         let Some(map) = record.as_object() else {
             return Err(StoreError(
@@ -1764,6 +1807,35 @@ fn verify_value_store(
     if out.valid {
         match check {
             BundleCheck::Default => {}
+            BundleCheck::Export { policy, checks } => {
+                checks.scope = policy
+                    .scope
+                    .map(|scope| scope_result(records, &out.records, scope));
+                let terminal = records.last().unwrap();
+                let terminal_mismatch = policy.terminal.is_some_and(|(id, hash)| {
+                    record_id_of(terminal) != Some(id)
+                        || record_hash_of(terminal).and_then(Value::as_str) != Some(hash)
+                });
+                if terminal_mismatch {
+                    checks.inventory = Some(InventoryResult {
+                        error_code: Some("terminal_mismatch"),
+                        missing: Vec::new(),
+                        extra: Vec::new(),
+                        hash_mismatch: Vec::new(),
+                    });
+                } else if policy.inventory {
+                    checks.inventory = Some(evaluate_inventory(
+                        records,
+                        &out.records,
+                        limits.max_records() - 1,
+                    ));
+                }
+                if policy.coverage {
+                    let mut inputs = Vec::new();
+                    append_unchecked_inputs(records, &mut inputs);
+                    checks.unchecked_inputs = Some(inputs);
+                }
+            }
             BundleCheck::Scope { policy, result } => {
                 *result = Some(scope_result(records, &out.records, policy))
             }
@@ -1775,26 +1847,30 @@ fn verify_value_store(
                 ));
             }
             BundleCheck::Coverage(unchecked_inputs) => {
-                for record in records {
-                    let record_id = record.get("record_id").and_then(Value::as_str).unwrap();
-                    let refs = record.get("input_refs").and_then(Value::as_array).unwrap();
-                    for (input_index, input) in refs.iter().enumerate() {
-                        let ref_type = input.get("ref_type").and_then(Value::as_str).unwrap();
-                        if ref_type != "cpl_record" {
-                            let ref_id = input.get("ref_id").and_then(Value::as_str).unwrap();
-                            unchecked_inputs.push(UncheckedInput {
-                                record_id: record_id.to_owned(),
-                                input_index,
-                                ref_type: ref_type.to_owned(),
-                                ref_id: ref_id.to_owned(),
-                            });
-                        }
-                    }
-                }
+                append_unchecked_inputs(records, unchecked_inputs);
             }
         }
     }
     out
+}
+
+fn append_unchecked_inputs(records: &[Value], unchecked_inputs: &mut Vec<UncheckedInput>) {
+    for record in records {
+        let record_id = record.get("record_id").and_then(Value::as_str).unwrap();
+        let refs = record.get("input_refs").and_then(Value::as_array).unwrap();
+        for (input_index, input) in refs.iter().enumerate() {
+            let ref_type = input.get("ref_type").and_then(Value::as_str).unwrap();
+            if ref_type != "cpl_record" {
+                let ref_id = input.get("ref_id").and_then(Value::as_str).unwrap();
+                unchecked_inputs.push(UncheckedInput {
+                    record_id: record_id.to_owned(),
+                    input_index,
+                    ref_type: ref_type.to_owned(),
+                    ref_id: ref_id.to_owned(),
+                });
+            }
+        }
+    }
 }
 
 /// The value form of the verification (the public [`crate::chain::verify_bundle_value`]):
@@ -1955,6 +2031,52 @@ pub fn verify_bundle_with_coverage(
     BundleCoverageReport {
         unchecked_inputs: report.valid.then_some(unchecked_inputs),
         report,
+    }
+}
+
+/// Verify the chain and all selected export checks in a single pass.
+pub fn verify_export_policy(
+    bundle: &[u8],
+    trust: Trust<'_>,
+    artifact: Option<&[u8]>,
+    limits: &Limits,
+    accepted: &AcceptedProfiles,
+    policy: &ExportPolicy<'_>,
+) -> ExportPolicyReport {
+    let mut checks = ExportChecks::default();
+    let verification = panic::catch_unwind(AssertUnwindSafe(|| {
+        verify_bytes(
+            bundle,
+            trust,
+            artifact,
+            limits,
+            accepted,
+            BundleCheck::Export {
+                policy,
+                checks: &mut checks,
+            },
+        )
+    }));
+    let chain = verification.unwrap_or_else(|_| {
+        checks = ExportChecks::default();
+        report(
+            false,
+            Some(ErrorCode::InvalidBundle),
+            Some(String::new()),
+            *limits,
+        )
+    });
+    ExportPolicyReport {
+        valid: chain.valid
+            && !checks.scope.as_ref().is_some_and(|scope| !scope.valid)
+            && !checks
+                .inventory
+                .as_ref()
+                .is_some_and(|inventory| inventory.error_code.is_some()),
+        chain,
+        scope: checks.scope,
+        inventory: checks.inventory,
+        unchecked_inputs: checks.unchecked_inputs,
     }
 }
 

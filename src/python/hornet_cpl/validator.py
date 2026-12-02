@@ -78,6 +78,7 @@ REGISTERED_EXTENSIONS = frozenset(
         "x-hcpl-relations",
         "x-hcpl-iteration",
         "x-hcpl-profile",
+        "x-hcpl-release-source",
     }
 )
 
@@ -1224,6 +1225,23 @@ def _check_profile(ctx: _ModelContext, value: Any, integrity: Any) -> None:
             ctx.error("invalid_field", f"{path}/content_reason")
 
 
+def _check_release_source(ctx: _ModelContext, value: Any) -> None:
+    path = "/extensions/x-hcpl-release-source"
+    if not isinstance(value, dict):
+        ctx.error("invalid_field", path)
+        return
+    for name in value.keys() - {"commit", "tree", "manifest_sha256"}:
+        ctx.error("unknown_field", f"{path}/{_esc(name)}")
+    for name in ("commit", "tree", "manifest_sha256"):
+        member = value.get(name)
+        if name not in value:
+            ctx.error("missing_field", f"{path}/{name}")
+        elif not isinstance(member, str) or not (
+            _is_hash(member) if name == "manifest_sha256" else re.fullmatch("[0-9a-f]{40}", member)
+        ):
+            ctx.error("invalid_field", f"{path}/{name}")
+
+
 def _check_extensions(ctx: _ModelContext, extensions: Any, record: dict[str, Any]) -> None:
     """Check the ``extensions`` object (CPL 3.9); open except for names and
     the registered extensions, some of which are checked against other
@@ -1249,8 +1267,10 @@ def _check_extensions(ctx: _ModelContext, extensions: Any, record: dict[str, Any
             _check_relations(ctx, extensions[name], refs)
         elif name == "x-hcpl-iteration":
             _check_iteration(ctx, extensions[name])
-        else:
+        elif name == "x-hcpl-profile":
             _check_profile(ctx, extensions[name], record.get("integrity"))
+        else:
+            _check_release_source(ctx, extensions[name])
 
 
 def check_record_model(value: Any) -> list[Finding]:
